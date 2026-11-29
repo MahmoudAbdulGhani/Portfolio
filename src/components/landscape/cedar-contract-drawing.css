@@ -35,11 +35,14 @@
   font: 500 max(.85rem,.41em)/1.2 var(--mono); letter-spacing: -.035em;
 }
 .cedar-contract .cedar-total > span, .cedar-contract-difference strong { white-space: nowrap; }
-/* At large text sizes, spend the inner gutter before sacrificing a digit.
-   8.5rem accommodates the widest sample, 160,000.00, at the minimum display size. */
+/* Reserve room for the widest sample, 160,000.00, across the supported fonts.
+   At enlarged text sizes spend the inner gutter first, then at most 6px of the
+   outer page margin when a classic scrollbar also takes space. */
 @media (max-width: 719px) {
   .landscape.featured-design-candidate .cedar-boundary[data-contract-drawing] {
-    padding-inline: clamp(4px, calc((100% - 8.5rem) / 2), 16px);
+    --money-gutter: calc((100% - 8.75rem) / 2);
+    padding-inline: clamp(0px, var(--money-gutter), 16px);
+    margin-inline: clamp(-6px, var(--money-gutter), 0px);
   }
 }
 .cedar-contract-stage {

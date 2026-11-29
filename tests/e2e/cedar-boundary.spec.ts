@@ -170,8 +170,10 @@ function readableLabels(figure:Locator){
           range.setStart(node,i);range.setEnd(node,i+1);glyphs.push(range.getBoundingClientRect());
         }
       }
-      return glyphs.length>0 && glyphs.every(r=>r.width>0 && r.left>=frame.left-1 && r.right<=frame.right+1)
-        && Math.min(...glyphs.map(r=>r.bottom))>Math.max(...glyphs.map(r=>r.top));
+      const sameLine=Math.min(...glyphs.map(r=>r.bottom))>Math.max(...glyphs.map(r=>r.top));
+      const right=Math.max(...glyphs.map(r=>r.right)),left=Math.min(...glyphs.map(r=>r.left));
+      return glyphs.length && glyphs.every(r=>r.width>0) && sameLine && left>=frame.left-1 && right<=frame.right+1
+        ? true : {sameLine,left,right,frameLeft:frame.left,frameRight:frame.right};
     };
     return {total:intact('.cedar-total > span'),comparison:intact('.cedar-contract-difference strong')};
   });
@@ -206,6 +208,13 @@ for(const [place,path] of [['Collection',`/?project=${slug}#cedar-engineering`],
         }
       }
     }
+    // A 320px window with a classic scrollbar can have only 310px for the page.
+    // Test that available space independently of the portfolio shell's current minimum.
+    await page.setViewportSize({width:320,height:844});
+    await page.addStyleTag({content:'.landscape { min-width: 0 !important; max-width: 310px; }'});
+    await select.selectOption('25');
+    await expect(figure.locator('.cedar-total')).toHaveText('USD 160,000.00');
+    await expect.poll(()=>readableLabels(figure)).toEqual({total:true,comparison:true});
   });
   test(`contract mark keeps its scale and separates calculation from refresh in the ${place}`,async({page})=>{
     await page.emulateMedia({reducedMotion:'no-preference'});await page.goto(path);
