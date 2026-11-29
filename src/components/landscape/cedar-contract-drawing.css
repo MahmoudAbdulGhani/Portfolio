@@ -24,7 +24,7 @@
   padding-block: 12px;
 }
 .landscape .cedar-contract-caption {
-  display: grid; justify-items: start; gap: 4px; font-size: 14px; line-height: 1.5;
+  display: grid; grid-template-columns: minmax(0,1fr); justify-items: start; gap: 4px; font-size: 14px; line-height: 1.5;
 }
 .landscape .cedar-contract .cedar-total {
   display: flex; align-items: baseline; flex-wrap: wrap; column-gap: .2em;
@@ -34,14 +34,22 @@
 .cedar-contract .cedar-total small {
   font: 500 max(.85rem,.41em)/1.2 var(--mono); letter-spacing: -.035em;
 }
-.cedar-contract .cedar-total > span { overflow-wrap: anywhere; }
+.cedar-contract .cedar-total > span, .cedar-contract-difference strong { white-space: nowrap; }
+/* At large text sizes, spend the inner gutter before sacrificing a digit.
+   8.5rem accommodates the widest sample, 160,000.00, at the minimum display size. */
+@media (max-width: 719px) {
+  .landscape.featured-design-candidate .cedar-boundary[data-contract-drawing] {
+    padding-inline: clamp(4px, calc((100% - 8.5rem) / 2), 16px);
+  }
+}
 .cedar-contract-stage {
-  --art: min(41cqi,10.25rem);
-  position: relative; display: grid; grid-template-columns: 1fr 1fr;
-  align-items: center; min-height: var(--art); margin-top: 4px;
+  --art: min(41cqi,10.25rem); --gutter: .625rem;
+  position: relative; display: flex; flex-flow: row-reverse wrap; justify-content: flex-end;
+  align-items: center; gap: 4px var(--gutter); min-height: var(--art); margin-top: 4px;
 }
 .landscape .cedar-boundary[data-contract-drawing] .cedar-art {
-  width: var(--art); max-width: 100%; grid-area: 1 / 1; align-self: end; justify-self: start; margin: 0;
+  flex: 0 0 var(--art); width: var(--art); max-width: 100%; align-self: end;
+  margin: 0; margin-inline-end: calc(50% - var(--art));
 }
 .landscape .cedar-contract .cedar-art path, .landscape .cedar-contract .cedar-art circle { stroke: var(--beam); }
 .landscape .cedar-contract .cedar-art circle { fill: var(--paper); stroke-width: 1; vector-effect: non-scaling-stroke; }
@@ -49,7 +57,9 @@
   content: ''; position: absolute; left: var(--art); right: 50%; bottom: 0;
   height: calc(var(--art) * .06858); border-top: 1px solid var(--beam); border-right: 1px solid var(--beam);
 }
-.cedar-contract-difference { grid-column: 2; grid-row: 1; display: grid; padding-inline-start: 10px; }
+/* An intact comparison that needs more than its half gets the first full row.
+   The artwork remains the last item, so its bolt still leads into the rail. */
+.cedar-contract-difference { display: grid; flex: 1 0 calc(50% - var(--gutter)); }
 .cedar-contract-difference strong { font: 500 clamp(1rem,5.8cqi,1.55rem)/1.25 "Space Grotesk",sans-serif; letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
 .cedar-contract-difference span { font-size: 14px; line-height: 1.45; color: var(--lead); }
 .cedar-contract-rail { position: relative; height: 34px; overflow: clip; }
