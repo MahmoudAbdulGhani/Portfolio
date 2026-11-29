@@ -155,7 +155,67 @@ async function markPercent(demo:Locator, marker:string){
     return Math.round(100*(mark.x+mark.width/2-box.x)/box.width);
   },marker);
 }
+// A figure can have zero overflow while a final digit sits alone on another line.
+// Check the glyphs, including the smaller cents, against the actual drawing.
+function readableLabels(figure:Locator){
+  return figure.evaluate(el=>{
+    const frame=el.getBoundingClientRect();
+    const intact=(selector:string)=>{
+      const walker=document.createTreeWalker(el.querySelector(selector)!,NodeFilter.SHOW_TEXT);
+      const glyphs:DOMRect[]=[];
+      for(let node=walker.nextNode();node;node=walker.nextNode()){
+        const text=node.textContent!;
+        for(let i=0;i<text.length;i++)if(text[i].trim()){
+          const range=document.createRange();
+          range.setStart(node,i);range.setEnd(node,i+1);glyphs.push(range.getBoundingClientRect());
+        }
+      }
+      const sameLine=Math.min(...glyphs.map(r=>r.bottom))>Math.max(...glyphs.map(r=>r.top));
+      const right=Math.max(...glyphs.map(r=>r.right)),left=Math.min(...glyphs.map(r=>r.left));
+      return glyphs.length && glyphs.every(r=>r.width>0) && sameLine && left>=frame.left-1 && right<=frame.right+1
+        ? true : {sameLine,left,right,frameLeft:frame.left,frameRight:frame.right};
+    };
+    return {total:intact('.cedar-total > span'),comparison:intact('.cedar-contract-difference strong')};
+  });
+}
 for(const [place,path] of [['Collection',`/?project=${slug}#cedar-engineering`],['reader',`/projects/${slug}#engineering`]]) {
+  test(`contract mark keeps the complete price and comparison together as text grows in the ${place}`,async({page})=>{
+    await page.setViewportSize({width:320,height:844});await page.emulateMedia({reducedMotion:'reduce'});
+    await page.goto(path);
+    const demo=region(page), figure=demo.getByRole('figure'), select=demo.getByLabel('Average phase progress');
+    await expect(figure).toBeVisible();await page.evaluate(()=>document.fonts.ready);
+    const normal=await figure.locator('.cedar-total').evaluate(el=>parseFloat(getComputedStyle(el).fontSize));
+    const samples=[
+      ['0','40,000.00','No forecast'],['25','160,000.00','$60,000'],['50','80,000.00','$20,000'],
+      ['75','53,333.33','$46,666.67'],['100','40,000.00','$60,000'],
+    ];
+    for(const [width,scale] of [[320,1],[320,2],[390,2]]){
+      await page.setViewportSize({width,height:844});
+      await page.evaluate(n=>{document.documentElement.style.fontSize=`${n*100}%`;},scale);
+      if(scale===2)await expect.poll(()=>figure.locator('.cedar-total').evaluate(el=>parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThan(normal*1.95);
+      for(const [progress,price,comparison] of samples){
+        await select.selectOption(progress);
+        await expect(figure.locator('.cedar-total')).toHaveText('USD '+price);
+        await expect(figure.locator('.cedar-contract-difference strong')).toHaveText(comparison);
+        await expect.poll(()=>readableLabels(figure),{message:`${place}, ${width}px, ${scale*100}% text, ${progress}% progress`}).toEqual({total:true,comparison:true});
+        if(width===320 && progress==='75'){
+          const art=(await figure.locator('.cedar-art').boundingBox())!;
+          const label=(await figure.locator('.cedar-contract-difference').boundingBox())!;
+          if(scale===1)expect(label.x).toBeGreaterThan(art.x+art.width);
+          else expect(label.y+label.height).toBeLessThanOrEqual(art.y+1);
+          const rail=(await figure.locator('.cedar-contract-rail').boundingBox())!;
+          expect(art.y+art.height).toBeCloseTo(rail.y,0);
+        }
+      }
+    }
+    // A 320px window with a classic scrollbar can have only 310px for the page.
+    // Test that available space independently of the portfolio shell's current minimum.
+    await page.setViewportSize({width:320,height:844});
+    await page.addStyleTag({content:'.landscape { min-width: 0 !important; max-width: 310px; }'});
+    await select.selectOption('25');
+    await expect(figure.locator('.cedar-total')).toHaveText('USD 160,000.00');
+    await expect.poll(()=>readableLabels(figure)).toEqual({total:true,comparison:true});
+  });
   test(`contract mark keeps its scale and separates calculation from refresh in the ${place}`,async({page})=>{
     await page.emulateMedia({reducedMotion:'no-preference'});await page.goto(path);
     const demo=region(page), select=demo.getByLabel('Average phase progress');

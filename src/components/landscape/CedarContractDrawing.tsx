@@ -22,14 +22,14 @@ export function CedarContractDrawing({ total, progress, explained, still }: {
       <strong className="cedar-total" aria-hidden="true"><small>USD </small><span>{integer}<small>.{cents}</small></span></strong>
     </figcaption>
     <div className="cedar-contract-stage">
+      <div className="cedar-contract-difference">{invoiced ? <><strong>No forecast</strong>{' '}<span>at 0% progress</span></> :
+        <><strong>{dollars(Math.abs(difference))}</strong>{' '}<span>{difference > 0 ? 'over' : 'below'} contract</span></>}</div>
       <div className="cedar-art" aria-hidden="true" data-renderer="photographic-svg">
         <svg viewBox="0 0 1254 1254" focusable="false">
           <image href="/landscape/archive-sculpture.webp" width="1254" height="1254" />
           <path d="M1158 995 H1205 V1168 H1254" /><circle cx="1158" cy="995" r="18" />
         </svg>
       </div>
-      <div className="cedar-contract-difference">{invoiced ? <><strong>No forecast</strong>{' '}<span>at 0% progress</span></> :
-        <><strong>{dollars(Math.abs(difference))}</strong>{' '}<span>{difference > 0 ? 'over' : 'below'} contract</span></>}</div>
     </div>
     <div className="cedar-contract-rail" aria-hidden="true">
       <span className="cedar-contract-register" data-marker="contract" />
