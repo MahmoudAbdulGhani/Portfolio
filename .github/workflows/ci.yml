@@ -203,6 +203,8 @@ jobs:
           node --test tests/jobpilot-design-review-build.test.mjs
           npm run build
           node scripts/assert-jobpilot-design-production-build.mjs
+      - name: Open and refresh the compiled case studies through the deployed Express entry
+        run: node --experimental-strip-types --test tests/project-document-browser.test.mjs
       - name: Verify compiled baseline and candidate journeys
         run: npm run test:e2e -- --config=playwright.jobpilot-design.config.ts --workers=1
       - name: Verify opt-in JobPilot motion journey

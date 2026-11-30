@@ -32,6 +32,7 @@ try {
     import app from './api/index.js';
     import { prisma } from './server/src/lib/prisma.js';
     prisma.project.findMany = async () => [{ id: 'fixture', slug: 'runtime-fixture', name: 'Runtime fixture' }];
+    prisma.project.findFirst = async ({where}) => where.slug === 'runtime-fixture' ? {slug:where.slug,name:'Runtime fixture',description:'Public runtime fixture'} : null;
     prisma.profile.findFirst = async () => ({ id: 'fixture-profile', name: 'Runtime fixture', experience: [], socials: [] });
     const server = app.listen(0, '127.0.0.1');
     await new Promise(resolve => server.once('listening', resolve));
@@ -46,7 +47,12 @@ try {
         assert.equal(response.status, 200, path);
         verify(await response.json());
       }
-      console.log('JavaScript-only function startup and health/projects/profile routes passed.');
+      for (const path of ['/projects/runtime-fixture','/api?shareProject=runtime-fixture']) {
+        const response = await fetch(base + path); assert.equal(response.status,200,path);
+        const html = await response.text();assert.ok(html.includes('Runtime fixture | Mahmoud Hussein Abdul Ghani'));
+        assert.ok(html.includes('/assets/project-entry.js'));
+      }
+      console.log('Packaged API health/projects/profile and direct project documents passed without a frontend dist directory.');
     } finally {
       await new Promise(resolve => server.close(resolve));
       await prisma.$disconnect();

@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin
 Disallow: /login
+Sitemap: https://mahmoud-portfolio-omega.vercel.app/sitemap.xml

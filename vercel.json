@@ -6,13 +6,13 @@
     "api/index.js": {
       "maxDuration": 60,
       "includeFiles": "shared/*.js"
-    },
-    "api/share/*.js": {
-      "includeFiles": "dist/share-pages/shell.html",
-      "maxDuration": 10
     }
   },
   "headers": [
+    {
+      "source": "/assets/project-entry.:ext(js|css)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
+    },
     {
       "source": "/review/(.*)",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
@@ -34,14 +34,18 @@
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     }
   ],
+  "redirects": [
+    { "source": "/projects/:slug([a-z0-9-]+)/", "destination": "/projects/:slug", "permanent": true },
+    { "source": "/:page(projects|profile|contact|job-match|cv|terminal)/", "destination": "/:page", "permanent": true }
+  ],
   "rewrites": [
     {
       "source": "/robots.txt",
-      "destination": "/api/robots.txt"
+      "destination": "/api"
     },
     {
       "source": "/sitemap.xml",
-      "destination": "/api/sitemap.xml"
+      "destination": "/api"
     },
     {
       "source": "/",
@@ -52,7 +56,7 @@
           "value": "(?<featured>jobpilot-ai|lobby|construction-project-management-accounting-system)"
         }
       ],
-      "destination": "/api/share/:featured"
+      "destination": "/api?shareProject=:featured"
     },
     {
       "source": "/",
@@ -60,7 +64,7 @@
     },
     {
       "source": "/projects/:slug([a-z0-9-]+)",
-      "destination": "/api/share/:slug"
+      "destination": "/api?shareProject=:slug"
     },
     {
       "source": "/:page(projects|profile|contact|job-match|cv|terminal)",
