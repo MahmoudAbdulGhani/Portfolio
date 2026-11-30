@@ -18,7 +18,8 @@
 
 .landscape {
   margin: 0;
-  min-width: 320px;
+  /* A classic scrollbar can leave less than 320px for the page. */
+  min-width: min(320px, 100%);
   -webkit-font-smoothing: antialiased;
 }
 
