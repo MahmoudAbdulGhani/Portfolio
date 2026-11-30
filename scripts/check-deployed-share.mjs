@@ -31,6 +31,10 @@ if (publicList.status !== 200 || !publicList.headers.get('content-type')?.includ
 const records = await publicList.json(), tasks = [];
 const queue = (name, run) => tasks.push({ name, run });
 for (const path of staticPaths) queue(path, () => cardAt(path, staticCard(path), 'Twitterbot/1.0'));
+for(const path of ['/profile','/projects/lobby']) queue(path+'/',async()=>{
+  const r=await get(path+'/');assert.equal(r.status,308,'Expected a permanent redirect');
+  assert.equal(new URL(r.headers.get('location'),site).href,site+path,'Redirect must retain the project and host');
+});
 for (const row of records) {
   const card = projectCard(row); assert.ok(card, 'Published record missing its card');
   const path = '/projects/'+row.slug;

@@ -34,6 +34,10 @@
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     }
   ],
+  "redirects": [
+    { "source": "/projects/:slug([a-z0-9-]+)/", "destination": "/projects/:slug", "permanent": true },
+    { "source": "/:page(projects|profile|contact|job-match|cv|terminal)/", "destination": "/:page", "permanent": true }
+  ],
   "rewrites": [
     {
       "source": "/robots.txt",

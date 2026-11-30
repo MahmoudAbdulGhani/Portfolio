@@ -2,14 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
-import { resolve } from 'node:path';
-import express from 'express';
 import { chromium, expect } from '@playwright/test';
-import apiEntry from '../api/index.js';
 import { prisma } from '../server/src/lib/prisma.js';
-import { origin, isFeaturedShare, staticPaths } from '../shared/share-cards.js';
+import { origin } from '../shared/share-cards.js';
 import { projectEntry } from '../shared/share-document.js';
 import { caseStudyProjects } from './fixtures/case-study-projects.ts';
+import { compiledShareHost } from './fixtures/share-deployment.mjs';
 
 test('the compiled case document boots on a new visit and on refresh, using the actual HTTP function', async t => {
   const records=caseStudyProjects.map(p=>({...p,updatedAt:new Date(p.updatedAt)}));
@@ -22,9 +20,7 @@ test('the compiled case document boots on a new visit and on refresh, using the 
   mock('siteSection','findMany',async()=>[]);
   t.after(()=>restore.reverse().forEach(f=>f()));
 
-  const host=express();host.use(express.static('dist',{index:false,redirect:false}));
-  host.get(staticPaths,(req,res,next)=>req.path==='/'&&isFeaturedShare(req.query.project)?next():res.sendFile(resolve('dist/share-pages',(req.path.slice(1)||'home')+'.html')));
-  host.use(apiEntry);
+  const host=compiledShareHost();
   const server=host.listen(0,'127.0.0.1');await new Promise(r=>server.once('listening',r));
   t.after(()=>new Promise(r=>server.close(r)));const site='http://127.0.0.1:'+server.address().port;
 
@@ -45,8 +41,10 @@ test('the compiled case document boots on a new visit and on refresh, using the 
       // Real files are parsed by the browser under the API's normal headers.
       await expect.poll(()=>page.evaluate(css=>Array.from(document.styleSheets).some(s=>s.href?.endsWith(css)&&s.cssRules.length>0),projectEntry.css)).toBe(true);
       assert.equal(await page.locator('script[src="'+projectEntry.js+'"]').count(),1);
-      const fresh=await page.goto(site+'/projects/jobpilot-ai',{waitUntil:'domcontentloaded'});
-      assert.equal(fresh.status(),200);await expect(page.locator('.case-heading h1')).toHaveText('JobPilot AI');assert.deepEqual(errors,[]);
+      const fresh=await page.goto(site+'/projects/jobpilot-ai/?utm_source=review',{waitUntil:'domcontentloaded'});
+      assert.equal(fresh.status(),200);assert.equal(new URL(page.url()).pathname,'/projects/jobpilot-ai');
+      assert.equal(new URL(page.url()).searchParams.get('utm_source'),'review');
+      await expect(page.locator('.case-heading h1')).toHaveText('JobPilot AI');assert.deepEqual(errors,[]);
     }finally{await ctx.close();}
   });
 });
