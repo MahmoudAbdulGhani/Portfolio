@@ -228,7 +228,7 @@ for (const width of [320, 390, 430, 768, 1024, 1440]) test(`User Management expo
       await expect(trigger).toBeFocused();
     }
     await expect(page.getByText(/Registration form excerpt/)).toHaveCount(0);
-    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /\/projects\/user-management\/dashboard\.webp/);
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /\/share-cards\/v1\/full-stack-user-management-system\.jpg$/);
     expect(await page.locator('img').evaluateAll(images => images.some(image => image.src.includes('user-management-phone')))).toBe(false);
   expect(requested.some(url => url.includes('user-management-phone'))).toBe(false);
 });

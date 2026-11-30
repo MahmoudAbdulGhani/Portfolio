@@ -369,6 +369,9 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Check initial HTML, public share routes and real card images
+        run: node --test tests/share-document.test.mjs
+
       - name: Test JavaScript-only API package startup
         run: npm run test:api-runtime
 

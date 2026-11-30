@@ -1,0 +1,135 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile, mkdir, mkdtemp, rm, access, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { createServer } from 'node:http';
+import express from 'express';
+import sharp from 'sharp';
+import { art, origin, staticPaths } from '../shared/share-cards.js';
+import { caseStudies } from '../shared/case-study-runtime.js';
+import { writeSharePages } from '../scripts/build-share-pages.mjs';
+import { projectShareHandler } from '../server/src/lib/project-share.js';
+import projectRoute from '../api/share/[slug].js';
+import { prisma } from '../server/src/lib/prisma.js';
+
+const root = 'dist', file = p => readFile(join(root,p), 'utf8');
+const property = (html, key) => {
+  const matches = Array.from(html.matchAll(new RegExp('<meta (?:name|property)="' + key + '" content="([^"]*)"', 'g')), m => m[1]);
+  assert.equal(matches.length, 1, key + ' occurs exactly once in the first response');
+  return matches[0];
+};
+async function appCheck(handler, fn) {
+  const app = express();
+  // Exercise the same handler for both possible incoming Vercel URL forms.
+  app.all(['/projects/:id', '/api/share/:id', '/'], handler);
+  const server = createServer(app); await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  try { await fn('http://127.0.0.1:' + server.address().port); }
+  finally { await new Promise(resolve => server.close(resolve)); }
+}
+const project = slug => ({ slug, name: art[slug].lines.join(' '), github: caseStudies[slug].repository });
+
+test('all public static entries have a single canonical and a complete initial share card; the neutral shell does not', async () => {
+  for (const path of staticPaths) {
+    const html = await file('share-pages/' + (path.slice(1) || 'home') + '.html');
+    assert.equal(property(html,'og:url'), origin + path);
+    assert.equal(property(html,'twitter:title'), property(html,'og:title'));
+    assert.equal(property(html,'twitter:description'), property(html,'og:description'));
+    assert.equal(property(html,'twitter:image'), property(html,'og:image'));
+    assert.equal(property(html,'twitter:card'), 'summary_large_image');
+    assert.equal(property(html,'robots'),'index, follow');
+    assert.match(html, /<script type="module"[^>]*src="\/assets\//);
+    assert.ok(html.includes('<link rel="canonical" href="' + origin + path + '">'));
+  }
+  const base = await file('share-pages/shell.html');
+  assert.equal(property(base,'robots'),'noindex, nofollow');
+  assert.doesNotMatch(base,/property="og:|name="twitter:|rel="canonical"/);
+});
+
+test('the shipped API queries only public projects; title, canonical and a unique real JPEG agree for all eight readers and featured links', async () => {
+  const previous = prisma.project.findFirst, queries = [];
+  prisma.project.findFirst = async ({where,select}) => {
+    assert.deepEqual(select,{slug:true,name:true,description:true,github:true});
+    const {slug} = where; assert.deepEqual(where, {slug,published:true,showOnPortfolio:true}); queries.push(slug);
+    return Object.hasOwn(art, slug) ? project(slug) : null;
+  };
+  try {
+    await appCheck(projectRoute, async host => {
+      const images = new Set(), bots = ['LinkedInBot/1.0','Twitterbot/1.0','Mozilla/5.0'];
+      for (const slug of Object.keys(art)) {
+        const urls = ['/projects/' + slug + '?utm_source=feed&slug=wrong'];
+        if (['jobpilot-ai','lobby','construction-project-management-accounting-system'].includes(slug)) urls.push('/?other=1&project='+slug, '/api/share/'+slug+'?slug=wrong');
+        let baseline;
+        for(const path of urls) for(const agent of bots) {
+          const res = await fetch(host+path,{headers:{'user-agent':agent}});
+          assert.equal(res.status,200); assert.match(res.headers.get('content-type'),/text\/html/);
+          const html=await res.text(), url=origin+'/projects/'+slug, src=property(html,'og:image');
+          assert.equal(property(html,'og:title'),art[slug].lines.join(' ')+' | Mahmoud Hussein Abdul Ghani');
+          assert.ok(property(html,'og:description').length>35);
+          assert.equal(property(html,'og:description'),property(html,'twitter:description'));
+          assert.equal(property(html,'og:type'),'article'); assert.equal(property(html,'og:url'),url);
+          assert.ok(html.includes('<link rel="canonical" href="'+url+'">'));
+          assert.equal(src,origin+'/share-cards/v1/'+slug+'.jpg');
+          assert.equal(property(html,'twitter:image'),src); assert.equal(property(html,'og:image:type'),'image/jpeg');
+          assert.equal(property(html,'og:image:width'),'1200'); assert.equal(property(html,'og:image:height'),'630');
+          assert.equal(property(html,'og:image:alt'),property(html,'twitter:image:alt'));
+          assert.ok(property(html,'og:image:alt').length>24); images.add(src);
+          if(baseline) assert.equal(html,baseline); baseline=html;
+        }
+      }
+      assert.equal(images.size,8); assert.equal(new Set(queries).size,8);
+      const head=await fetch(host+'/api/share/lobby',{method:'HEAD'});assert.equal(head.status,200);assert.equal(await head.text(),'');
+    });
+  }finally{prisma.project.findFirst=previous;}
+  for(const name of ['collection', ...Object.keys(art)]) {
+    const jpg=await readFile(join(root,'share-cards/v1',name+'.jpg'));
+    const meta=await sharp(jpg).metadata();assert.equal(meta.format,'jpeg');
+    assert.deepEqual([meta.width,meta.height],[1200,630]);assert.ok(jpg.length<300000);
+    await sharp(jpg).resize(90).raw().toBuffer();
+  }
+});
+
+test('unpublished/missing, malformed and unavailable projects never return another card or a cacheable error', async()=>{
+  const visited=[];
+  await appCheck(projectShareHandler({lookupTimeoutMs:30,getProject:async slug=>{
+    if(slug==='delayed')return new Promise(()=>{});
+    visited.push(slug);if(slug==='unavailable')throw new Error('temporarily unavailable');
+    if(slug==='unpublished')return {...project('lobby'),published:false};
+    if(slug==='hidden')return {...project('lobby'),showOnPortfolio:false};
+    return null;
+  }}),async host=>{
+    for(const [path,status] of [['/projects/does-not-exist',404],['/projects/unpublished',404],['/projects/hidden',404],['/projects/unavailable',503],['/projects/delayed',503],['/?slug=bad!slug',404]]){
+      const res=await fetch(host+path),body=await res.text();assert.equal(res.status,status);
+      assert.equal(res.headers.get('cache-control'),'no-store');assert.equal(res.headers.get('x-robots-tag'),'noindex, nofollow');
+      assert.doesNotMatch(body,/property="og:|name="twitter:|rel="canonical"/);assert.match(body,/\/assets\/index-/);
+    }
+    const post=await fetch(host+'/projects/lobby',{method:'POST'});assert.equal(post.status,405);
+    assert.deepEqual(visited,['does-not-exist','unpublished','hidden','unavailable']);
+  });
+});
+
+test('a newly published project gets its CMS identity and safe generic artwork; unrelated replacements do not inherit the original case',async()=>{
+  await appCheck(projectShareHandler({getProject:async slug=>({slug,name:'A & B <demo>',description:'Use "simple" controls & review.',github:null})}),async host=>{
+    for(const slug of ['new-project','lobby']){
+      const r=await fetch(host+'/projects/'+slug);assert.equal(r.status,200);const html=await r.text();
+      assert.equal(property(html,'og:title'),'A &amp; B &lt;demo&gt; | Mahmoud Hussein Abdul Ghani');
+      assert.equal(property(html,'og:description'),'Use &quot;simple&quot; controls &amp; review.');
+      assert.equal(property(html,'og:image'),origin+'/share-cards/v1/collection.jpg');assert.doesNotMatch(html,/<demo>/);
+    }
+  });
+});
+
+test('the Vercel package gives the root query rules room to run and ships the file read by the function', async()=>{
+  const dir=await mkdtemp(join(tmpdir(),'portfolio-share-build-'));
+  try{
+    await mkdir(join(dir,'share-pages'),{recursive:true});await writeFile(join(dir,'index.html'),await file('share-pages/shell.html'));
+    await writeSharePages(dir,true);await assert.rejects(access(join(dir,'index.html')),{code:'ENOENT'});
+    await access(join(dir,'share-pages/home.html'));await access(join(dir,'share-pages/shell.html'));
+    const conf=JSON.parse(await readFile('vercel.json','utf8')), rules=conf.rewrites, featured=rules.find(r=>r.source==='/'&&r.has);
+    assert.equal(conf.buildCommand,'npm run build:vercel');assert.equal(conf.functions['api/share/*.js'].includeFiles,'dist/share-pages/shell.html');
+    const q=new RegExp('^(?:'+featured.has[0].value+')$');assert.equal(featured.has[0].key,'project');
+    for(const slug of Object.keys(art))assert.equal(q.test(slug),['jobpilot-ai','lobby','construction-project-management-accounting-system'].includes(slug));
+    assert.equal(featured.destination,'/api/share/:featured');assert.ok(rules.indexOf(featured)<rules.findIndex(r=>r.source==='/'&&!r.has));
+    assert.ok(rules.some(r=>r.destination==='/api/share/:slug'));assert.equal(rules.at(-1).destination,'/share-pages/shell.html');
+  }finally{await rm(dir,{recursive:true,force:true});}
+});
