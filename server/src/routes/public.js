@@ -7,8 +7,11 @@ import { createHash } from "node:crypto";
 import { getClientIp } from "../lib/client-ip.js";
 import { apiCache } from "../lib/cache.js";
 import { sendContactAlerts } from "../lib/contact-alerts.js";
+import { origin, staticPaths } from "../../../shared/share-cards.js";
 
 const router = Router();
+export const discoveryRouter = Router();
+router.use(discoveryRouter);
 
 const xml = (value) =>
   String(value).replace(
@@ -43,8 +46,7 @@ async function sendCachedJson(req, res, cacheKey, fetcher, ttlMs = 0) {
   return res.json(data);
 }
 
-router.get("/robots.txt", (req, res) => {
-  const origin = `${req.protocol}://${req.get("host")}`;
+discoveryRouter.get("/robots.txt", (_req, res) => {
   res
     .type("text/plain")
     .set("Cache-Control", "public, max-age=3600, s-maxage=86400")
@@ -60,16 +62,14 @@ router.get("/robots.txt", (req, res) => {
     );
 });
 
-router.get("/sitemap.xml", async (req, res, next) => {
+discoveryRouter.get("/sitemap.xml", async (_req, res, next) => {
   try {
-    const origin = `${req.protocol}://${req.get("host")}`;
     const projects = await prisma.project.findMany({
       where: { published: true, showOnPortfolio: true },
       select: { slug: true, updatedAt: true },
     });
-    const fixed = ["/", "/projects", "/contact", "/job-match", "/cv"];
     const urls = [
-      ...fixed.map((path) => ({ path })),
+      ...staticPaths.map((path) => ({ path })),
       ...projects.map((project) => ({
         path: `/projects/${project.slug}`,
         updatedAt: project.updatedAt,

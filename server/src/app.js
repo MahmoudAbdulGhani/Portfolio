@@ -3,11 +3,12 @@ import express from "express";
 import cors from "cors";
 import helmet from "helmet";
 import { prisma } from "./lib/prisma.js";
-import publicRouter from "./routes/public.js";
+import publicRouter, { discoveryRouter } from "./routes/public.js";
 import adminRouter from "./routes/admin.js";
 import assistantRouter from "./routes/assistant.js";
 import jobMatchRouter from "./routes/job-match.js";
 import { validateProductionEnvironment } from "./lib/env.js";
+import { mountProjectDocuments } from "./lib/project-share.js";
 
 validateProductionEnvironment();
 
@@ -79,6 +80,8 @@ app.get("/api/health", (_req, res) => {
   res.json({ ok: true, time: new Date().toISOString() });
 });
 
+mountProjectDocuments(app);
+app.use(discoveryRouter);
 app.use("/api/assistant", assistantRouter);
 app.use("/api/job-match", jobMatchRouter);
 app.use("/api", publicRouter);
