@@ -209,9 +209,9 @@ for(const [place,path] of [['Collection',`/?project=${slug}#cedar-engineering`],
       }
     }
     // A 320px window with a classic scrollbar can have only 310px for the page.
-    // Test that available space independently of the portfolio shell's current minimum.
+    // Constrain the containing block; keep the real shell sizing in effect.
     await page.setViewportSize({width:320,height:844});
-    await page.addStyleTag({content:'.landscape { min-width: 0 !important; max-width: 310px; }'});
+    await page.addStyleTag({content:'#root { max-width: 310px; }'});
     await select.selectOption('25');
     await expect(figure.locator('.cedar-total')).toHaveText('USD 160,000.00');
     await expect.poll(()=>readableLabels(figure)).toEqual({total:true,comparison:true});
