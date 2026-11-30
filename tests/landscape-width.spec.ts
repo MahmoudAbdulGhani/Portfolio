@@ -30,10 +30,10 @@ async function expectNoSidewaysScroll(page: Page) {
     await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
     const travel = window.scrollX;
     window.scrollTo({ left: 0, behavior: 'instant' });
-    return { available, pageWidth: root.scrollWidth, right, travel };
+    return { available, pageWidth: root.scrollWidth, visual: window.visualViewport!.width, right, travel };
   });
   expect(sizes, 'the page must fit even when a scrollbar takes space').toEqual({
-    available: sizes.available, pageWidth: sizes.available, right: sizes.available, travel: 0,
+    available: sizes.available, pageWidth: sizes.available, visual: sizes.available, right: sizes.available, travel: 0,
   });
   return sizes.available;
 }
@@ -43,15 +43,26 @@ for (const [name, path, ready] of [
   ['Lobby', '/projects/lobby', '.lobby-boundary'],
   ['Contact', '/contact', '.contact-form'],
 ]) {
-  test(name + ' fits a narrow desktop viewport with a scrollbar', async ({ page }) => {
+  test(name + ' fits the usable viewport without sideways travel', async ({ page, isMobile }) => {
     await page.goto(path);
     await expect(page.locator(ready)).toBeVisible();
     await page.evaluate(() => document.fonts.ready);
-    if (await expectNoSidewaysScroll(page) === 320) {
+    const available = await expectNoSidewaysScroll(page);
+    if (isMobile) {
+      // Mobile WebKit can pan an untouched page even when scrollWidth equals
+      // clientWidth. Check the actual visible viewport at ordinary scale too.
+      await page.setViewportSize({ width: 390, height: 760 });
+      await expectNoSidewaysScroll(page);
+    } else if (available === 320) {
       // Overlay scrollbars leave all 320px usable; exercise the classic case's
       // 310px reading width too, without overriding the component or hiding overflow.
       await page.setViewportSize({ width: 310, height: 760 });
       expect(await expectNoSidewaysScroll(page)).toBeLessThan(320);
+    }
+    if (path === '/contact') {
+      const send = page.getByRole('button', { name: 'Send message', exact: true });
+      await send.scrollIntoViewIfNeeded();
+      await expect(send).toBeInViewport();
     }
   });
 }
