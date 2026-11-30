@@ -1,11 +1,15 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "npm run build",
+  "buildCommand": "npm run build:vercel",
   "outputDirectory": "dist",
   "functions": {
     "api/index.js": {
       "maxDuration": 60,
       "includeFiles": "shared/*.js"
+    },
+    "api/share/*.js": {
+      "includeFiles": "dist/share-pages/shell.html",
+      "maxDuration": 10
     }
   },
   "headers": [
@@ -40,12 +44,35 @@
       "destination": "/api/sitemap.xml"
     },
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "project",
+          "value": "(?<featured>jobpilot-ai|lobby|construction-project-management-accounting-system)"
+        }
+      ],
+      "destination": "/api/share/:featured"
+    },
+    {
+      "source": "/",
+      "destination": "/share-pages/home.html"
+    },
+    {
+      "source": "/projects/:slug([a-z0-9-]+)",
+      "destination": "/api/share/:slug"
+    },
+    {
+      "source": "/:page(projects|profile|contact|job-match|cv|terminal)",
+      "destination": "/share-pages/:page.html"
+    },
+    {
       "source": "/api/:path*",
       "destination": "/api"
     },
     {
       "source": "/:path*",
-      "destination": "/index.html"
+      "destination": "/share-pages/shell.html"
     }
   ]
 }

@@ -5,7 +5,7 @@ import { PageMeta } from "../components/PageMeta";
 export function NotFound() {
   return (
     <>
-      <PageMeta title="Page not found" />
+      <PageMeta title="Page not found" noIndex />
       <main className="flex min-h-screen flex-col items-center justify-center gap-5 px-6 text-center">
         <span className="font-mono text-6xl font-bold text-gradient">404</span>
         <h1 className="heading">This page wandered off.</h1>

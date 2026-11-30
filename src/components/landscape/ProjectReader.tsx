@@ -21,7 +21,7 @@ import { useSupportingDesign, useSupportingCompact } from './supporting-design-c
 import { JobPilotObjectDetail } from './JobPilotPreviewComposition';
 import type { BoundaryState } from './profile-boundary-state';
 import './jobpilot-handoff.css';
-import { completeScreenSource, isRegistrationExcerpt, mediaPresentation, screenColumnWidth, screenGeometry, screenOriginalSource, screenSizes, type DetailScreen } from "../../lib/project-detail-screens";
+import { completeScreenSource, mediaPresentation, screenColumnWidth, screenGeometry, screenOriginalSource, screenSizes, type DetailScreen } from "../../lib/project-detail-screens";
 
 function CaseOpening({ review, children }: { review?: boolean; children: ReactNode }) {
   return review ? <div className="supporting-opening">{children}</div> : <>{children}</>;
@@ -84,6 +84,8 @@ export function ProjectReader() {
   if (record.isLoading || record.isError || !project)
     return (
         <main className="page-surface" id="main-content" tabIndex={-1} ref={root}>
+        <PageMeta title={record.isLoading ? "Loading project" : "Project unavailable"}
+          pendingProjectSlug={record.isLoading ? slug : undefined} noIndex={!record.isLoading || Boolean(design || supporting)} />
         <PublicDataState
           loading={record.isLoading}
           error={record.isError}
@@ -142,7 +144,7 @@ export function ProjectReader() {
       <PageMeta
         title={displayName}
         description={study?.summary || project.description || undefined}
-        image={isRegistrationExcerpt(project.coverImage ?? '') ? screens[0]?.src : project.coverImage}
+        project={project}
         canonicalPath={`/projects/${slug}`}
         noIndex={Boolean(design || supporting)}
       />

@@ -1,0 +1,47 @@
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { prisma } from './prisma.js';
+import { slugSchema } from './validation.js';
+import { isFeaturedShare, projectCard } from '../../../shared/share-cards.js';
+import { renderShareDocument } from '../../../shared/share-document.js';
+
+let template;
+const loadShell = () => template ??= readFile(join(process.cwd(), 'dist/share-pages/shell.html'), 'utf8').catch(error => { template = undefined; throw error; });
+const lookup = slug => prisma.project.findFirst({
+  where: { slug, published: true, showOnPortfolio: true },
+  select: { slug: true, name: true, description: true, github: true },
+});
+
+export function projectShareHandler({ getProject = lookup, getShell = loadShell, lookupTimeoutMs = 3500 } = {}) {
+  return async (req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    if (!['GET', 'HEAD'].includes(req.method)) {
+      res.setHeader('Allow', 'GET, HEAD'); return res.status(405).end();
+    }
+    let shell;
+    try { shell = await getShell(); } catch { return res.status(503).end(); }
+    // The route segment wins over tracking/query parameters, including ?slug=.
+    const url = new URL(req.url ?? '/', 'http://route.local');
+    const pathSlug = /^\/(?:projects|api\/share)\/([a-z0-9-]+)\/?$/.exec(url.pathname)?.[1];
+    const selection = url.pathname === '/' ? url.searchParams.get('project') : null;
+    const slug = slugSchema.safeParse(pathSlug ?? (isFeaturedShare(selection) ? selection : req.query?.slug));
+    let card = null, status = 404;
+    if (slug.success) {
+      let timer;
+      try {
+        const row = await Promise.race([getProject(slug.data), new Promise((_, reject) => {
+          timer = setTimeout(() => reject(new Error('Project lookup timed out')), lookupTimeoutMs);
+        })]);
+        card = projectCard(row);
+        if (card) status = 200;
+      } catch { status = 503; res.setHeader('Retry-After', '30'); }
+      finally { clearTimeout(timer); }
+    }
+    if (card) {
+      res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
+      res.setHeader('Vercel-CDN-Cache-Control', 'public, s-maxage=60');
+    } else res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.status(status).end(req.method === 'HEAD' ? undefined : renderShareDocument(shell, card));
+  };
+}
