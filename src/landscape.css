@@ -30,6 +30,12 @@
   color: inherit;
 }
 
+/* These paper-colored demos use dark ink even when the document theme is dark. */
+.landscape .cedar-input-control select,
+.landscape .lobby-participant-control select {
+  color-scheme: light;
+}
+
 .landscape button,
 .landscape a {
   -webkit-tap-highlight-color: transparent;
