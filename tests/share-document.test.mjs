@@ -8,7 +8,7 @@ import express from 'express';
 import sharp from 'sharp';
 import { art, origin, staticPaths } from '../shared/share-cards.js';
 import { caseStudies } from '../shared/case-study-runtime.js';
-import { writeSharePages } from '../scripts/build-share-pages.mjs';
+import { prepareVercelRoot, writeSharePages } from '../scripts/build-share-pages.mjs';
 import { projectShareHandler } from '../server/src/lib/project-share.js';
 import projectRoute from '../api/share/[slug].js';
 import { prisma } from '../server/src/lib/prisma.js';
@@ -123,7 +123,8 @@ test('the Vercel package gives the root query rules room to run and ships the fi
   const dir=await mkdtemp(join(tmpdir(),'portfolio-share-build-'));
   try{
     await mkdir(join(dir,'share-pages'),{recursive:true});await writeFile(join(dir,'index.html'),await file('share-pages/shell.html'));
-    await writeSharePages(dir,true);await assert.rejects(access(join(dir,'index.html')),{code:'ENOENT'});
+    await writeSharePages(dir);assert.equal(await readFile(join(dir,'index.html'),'utf8'),await readFile(join(dir,'share-pages/home.html'),'utf8'));
+    await prepareVercelRoot(dir);await assert.rejects(access(join(dir,'index.html')),{code:'ENOENT'});
     await access(join(dir,'share-pages/home.html'));await access(join(dir,'share-pages/shell.html'));
     const conf=JSON.parse(await readFile('vercel.json','utf8')), rules=conf.rewrites, featured=rules.find(r=>r.source==='/'&&r.has);
     assert.equal(conf.buildCommand,'npm run build:vercel');assert.equal(conf.functions['api/share/*.js'].includeFiles,'dist/share-pages/shell.html');

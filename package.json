@@ -7,7 +7,7 @@
     "dev": "node scripts/dev.mjs",
     "dev:client": "vite",
     "dev:server": "npm --prefix server run dev",
-    "build": "vite build && node scripts/build-share-pages.mjs",
+    "build": "vite build",
     "build:portrait-review": "vite build --mode portrait-review",
     "postinstall": "prisma generate --schema=server/prisma/schema.prisma",
     "typecheck": "tsc --noEmit",
