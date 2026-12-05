@@ -30,3 +30,17 @@ test('production service bindings are present without local comparison mocks', (
   assert.match(approvedDocument('/profile'), /caption[^>]+\.vtt/);
   assert.match(approvedDocument('/projects/jobpilot-ai'), /jobpilot-profile-after\.webp/);
 });
+
+test('the introduction is opt-in and reuses its opening portrait as the video poster', async () => {
+  const profile = approvedDocument('/profile');
+  const cover = /<img class="portrait-still"[^>]+src="([^"]+)"/.exec(profile)?.[1];
+  const video = /<video class="intro-video"[^>]+>/.exec(profile)?.[0];
+  assert.equal(cover, '/approved-assets/media/profile/intro-cover.webp');
+  assert.ok(video?.includes('poster="' + cover + '"'));
+  assert.match(video, /\bpreload="none"\s+poster=.*\bhidden\b/);
+  assert.doesNotMatch(video, /\bautoplay\b/);
+  assert.match(profile, /Play introduction/);
+  assert.match(profile, /Read transcript/);
+  assert.match(profile, /kind="captions"/);
+  await access('public' + cover);
+});
