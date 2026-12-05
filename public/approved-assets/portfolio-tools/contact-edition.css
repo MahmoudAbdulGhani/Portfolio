@@ -1,0 +1,22 @@
+.rt-body[data-tool-page=contact] .contact-layout{background:#f5f0e6;grid-template-columns:minmax(0,.95fr) minmax(0,1.2fr);grid-template-rows:auto 1fr;align-items:start}
+.rt-body .contact-layout:before{display:none}
+.rt-body[data-tool-page=contact] .contact-intro{background:#252a3e;padding:clamp(30px,4.6vw,76px) clamp(23px,4.2vw,72px) 1.1rem;align-self:stretch}
+.rt-body[data-tool-page=contact] .contact-intro h1{max-width:5.7em;letter-spacing:-.06em;font-size:clamp(3.8rem,7vw,7.6rem)}
+.rt-body[data-tool-page=contact] .contact-description{font-size:clamp(1.11rem,1.5vw,1.45rem);max-width:28ch;line-height:1.4;margin:.95em 0}
+.rt-body[data-tool-page=contact] .contact-direct{display:inline-block;color:#ffca9e;font-size:clamp(1.02rem,1.62vw,1.5rem);font-weight:570;max-width:100%;overflow-wrap:anywhere;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em}
+.rt-body[data-tool-page=contact] .contact-place{font-size:.96rem;color:#dbdde7;margin:.65em 0 .25em}
+.rt-body[data-tool-page=contact] .contact-details{background:#252a3e;align-self:stretch;padding:0 clamp(23px,4.2vw,72px) clamp(26px,4vw,58px)}
+.contact-directory>div{display:grid;grid-template-columns:.85fr 1.2fr;align-items:baseline;gap:.5em 1em;border-top:1px solid #5b6076;padding:.85rem 0}
+.rt-body .contact-directory h2{margin:0;font:560 .86rem/1.4 var(--rt-sans);color:#dedce1;letter-spacing:0}
+.contact-directory>div>div{display:flex;gap:.4em 1em;flex-wrap:wrap}.rt-body .contact-directory a{font-weight:530;color:#fff1dd;text-decoration:underline;text-decoration-color:#a39488;text-underline-offset:.23em}
+.rt-body .contact-directory>p{margin-top:.85em;color:#d9d9e1;font-size:.9rem;line-height:1.5}
+.rt-body[data-tool-page=contact] .contact-form-column{padding:clamp(26px,4.7vw,76px) clamp(23px,4.8vw,84px)}
+.rt-body .contact-form .field-label{font-weight:620}
+.rt-body .contact-form :is(input:not([type=hidden]),textarea){background:#fcf9f1}
+@media(max-width:760px){.rt-body[data-tool-page=contact] .contact-layout{grid-template-columns:1fr;grid-template-areas:"intro" "form" "details"}
+.rt-body[data-tool-page=contact] .contact-intro{padding:1.65rem var(--rt-gutter) 1.45rem}
+.rt-body[data-tool-page=contact] .contact-intro h1{font-size:clamp(3.15rem,12vw,5rem);max-width:100%}
+.rt-body[data-tool-page=contact] .contact-description{max-width:38ch;margin:.6em 0}.rt-body[data-tool-page=contact] .contact-form-column{padding:1.5rem var(--rt-gutter)}
+.rt-body[data-tool-page=contact] .contact-details{padding:1.4rem var(--rt-gutter);background:#eee7da;color:#252a3e}
+.rt-body .contact-directory h2,.rt-body .contact-directory a,.rt-body .contact-directory>p{color:#303547}.contact-directory>div{border-color:#b6b1a4}
+}

@@ -1,0 +1,285 @@
+/* Review candidate only: one studio photograph across all screen widths. */
+@media (max-width:720px), (min-width:721px) and (max-width:900px) and (orientation:portrait) {
+  .collection-refinement[data-page="collection"] .scene-window {
+    width:100%;max-width:none;aspect-ratio:1536/842;
+  }
+  .collection-refinement[data-page="collection"] .scene-inner {top:-5.73cqw;aspect-ratio:1536/1024}
+  .collection-refinement[data-page="collection"] .fascia.wide {display:block}
+  .collection-refinement[data-page="collection"] .fascia.phone {display:none}
+  .collection-refinement[data-page="collection"] .scene-inner .plate {
+    flex-direction:row;align-items:center;gap:.2rem;min-height:44px;
+    padding:.14rem .2rem;
+    text-shadow:0 1px 4px #101725,0 0 8px #151927b0;
+  }
+  .collection-refinement[data-page="collection"] .plate-job {left:6.7%;top:auto;bottom:13%;width:47%}
+  .collection-refinement[data-page="collection"] .plate-lobby {left:63%;top:auto;bottom:12.5%;width:33%}
+  .collection-refinement[data-page="collection"] .plate-cedar {left:70.8%;top:41%;width:28.1%}
+  .collection-refinement[data-page="collection"] .plate-no {display:none}
+  .collection-refinement[data-page="collection"] .plate-title {
+    text-decoration:underline;text-underline-offset:.16em;text-decoration-color:#eac09ca6;text-decoration-thickness:1px;
+  }
+  .collection-refinement[data-page="collection"] .plate:is(:hover,:focus-visible) .plate-title {
+    text-decoration:underline;text-decoration-color:#f6d3b1;
+  }
+  .collection-refinement[data-page="collection"] .plate-job .plate-title {font-size:clamp(1.13rem,5.35cqw,2.6rem);line-height:1}
+  .collection-refinement[data-page="collection"] .plate-lobby .plate-title {font-size:clamp(1.03rem,4.35cqw,2.1rem);line-height:1}
+  .collection-refinement[data-page="collection"] .plate-cedar .plate-title {font-size:clamp(.88rem,3.35cqw,1.65rem);line-height:.97}
+  .collection-refinement[data-page="collection"] .plate-desc {font-size:clamp(.73rem,1.52cqw,.91rem);margin-top:.19rem}
+  .collection-refinement[data-page="collection"] .plate-cedar .plate-desc,
+  .collection-refinement[data-page="collection"] .plate .plate-link {display:none}
+  .collection-refinement[data-page="collection"] .plate:focus-visible {outline-offset:0}
+  .collection-refinement[data-page="collection"] .lb-hit.job {left:12%;top:17%;width:39%;height:55%}
+  .collection-refinement[data-page="collection"] .lb-hit.lobby {left:65%;top:51%;width:24%;height:26%}
+  .collection-refinement[data-page="collection"] .lb-hit.cedar {left:63%;top:16%;width:26%;height:24%}
+}
+@media(max-width:430px) {
+  .collection-refinement[data-page="collection"] .plate-desc {display:none}
+}
+@media(min-width:530px) and (max-width:720px), (min-width:721px) and (max-width:900px) and (orientation:portrait) {
+  .collection-refinement[data-page="collection"] .plate-cedar .plate-desc {display:block}
+  .collection-refinement[data-page="collection"] .plate-title {text-underline-offset:.18em}
+}
+/* The regular workshop-robot header and composer stay; only the desktop card is fitted to smaller viewports. */
+@media(max-width:40rem) {
+  .rt-assistant-host .assistant-modal {
+    --as-hero-sheet:min(40rem,calc(var(--rt-vh,100dvh) - 1rem));
+    inset:calc(var(--rt-vtop,0px) + var(--rt-vh,100dvh) - var(--as-hero-sheet) - .5rem) max(.45rem,env(safe-area-inset-right)) auto max(.45rem,env(safe-area-inset-left));
+    width:auto;height:var(--as-hero-sheet);max-width:none;
+    border:1px solid #9b8071;border-radius:10px;
+  }
+  .rt-assistant-host textarea{font-size:1rem}
+  .rt-assistant-host .assistant-form {padding-bottom:max(.72rem,env(safe-area-inset-bottom))}
+}
+@media(max-width:40rem) and (max-height:29rem) {
+  .rt-assistant-host .assistant-modal {--as-hero-sheet:calc(var(--rt-vh,100dvh) - .5rem);top:calc(var(--rt-vtop,0px) + .25rem)}
+  .rt-assistant-host .assistant-header {min-height:5.8rem}
+  .rt-assistant-host .assistant-optic-station {width:4.9rem}
+}
+@media(forced-colors:active) {
+  .collection-refinement[data-page="collection"] .scene-inner .plate {background:Canvas;color:LinkText;text-shadow:none}
+  .collection-refinement[data-page="collection"] .plate-title {text-decoration-color:LinkText}
+  .rt-assistant-host .assistant-modal {border-color:CanvasText}
+}
+
+/* Final phone finish. Shadow the lettering, not the sculpture, and bring the
+   numbered plaque treatment across only where all three labels have room. */
+@media(max-width:720px), (min-width:721px) and (max-width:900px) and (orientation:portrait) {
+  .collection-refinement[data-page="collection"] .scene-inner .plate {
+    --plaque-rule:#e9b58c;
+    -webkit-tap-highlight-color:#dca78145;
+    text-shadow:0 1px 2px #121722,0 0 6px #141b2c,0 0 10px #101725;
+  }
+  .collection-refinement[data-page="collection"] .scene-inner .plate-body {position:relative;z-index:1}
+  .collection-refinement[data-page="collection"] .scene-inner .plate-title {
+    text-decoration-color:color-mix(in srgb,var(--plaque-rule),transparent 12%);
+    text-decoration-thickness:1px;text-underline-offset:.2em;
+  }
+  .collection-refinement[data-page="collection"] .scene-inner .plate-lobby {--plaque-rule:#bfc9aa}
+  .collection-refinement[data-page="collection"] .scene-inner .plate-cedar {--plaque-rule:#c6d6b6}
+  .collection-refinement[data-page="collection"] .scene-inner .plate-job .plate-title {font-size:clamp(1.2rem,5.45cqw,2.65rem)}
+  .collection-refinement[data-page="collection"] .scene-inner .plate-lobby .plate-title {font-size:clamp(1.09rem,4.52cqw,2.18rem)}
+  .collection-refinement[data-page="collection"] .scene-inner .plate-lobby .plate-body {transform:translateY(4px)}
+  .collection-refinement[data-page="collection"] .scene-inner .plate-cedar .plate-title {line-height:1.03}
+  .collection-refinement[data-page="collection"] .scene-inner .plate-cedar .plate-body .unit {white-space:nowrap}
+  .collection-refinement[data-page="collection"] .scene-inner .plate:is(:active,:focus-visible) .plate-title {text-decoration-color:#fff0d7}
+}
+@media(min-width:500px) and (max-width:720px), (min-width:721px) and (max-width:900px) and (orientation:portrait) {
+  .collection-refinement[data-page="collection"] .scene-inner .plate {gap:.38rem}
+  .collection-refinement[data-page="collection"] .scene-inner .plate .plate-no {
+    display:inline-flex;align-self:center;padding:0;color:#f1c7a7;
+    font:600 clamp(.625rem,1.55cqw,.76rem)/1 system-ui,sans-serif;
+  }
+  .collection-refinement[data-page="collection"] .scene-inner .plate .plate-no::after {display:none}
+}
+@media(forced-colors:active) {
+  .collection-refinement[data-page="collection"] .scene-inner .plate-title {text-decoration-color:LinkText}
+}
+
+/* Give narrow phones a little more of the same raking-light floor. The art,
+   its existing crop, and every link remain at the same scale and location. */
+.scene-phone-floor {display:none}
+@media (max-width:540px) {
+  .collection-refinement[data-page="collection"] .scene-window {aspect-ratio:1536/995}
+  .collection-refinement[data-page="collection"] .scene-inner {clip-path:inset(0 0 6.05cqw 0)}
+  .scene-phone-floor {
+    display:block;position:absolute;top:54.295cqw;left:0;width:100%;height:10.48cqw;
+    overflow:hidden;pointer-events:none;
+  }
+}
+@media(max-width:540px) and (forced-colors:active) {
+  .scene-phone-floor {display:none}
+}
+
+/* Phone plaques: Cedar is one line in the dark space just below its own
+   sculpture, above the first Lobby ribbon. Its original 44px hit target stays. */
+@media(max-width:540px) {
+  .collection-refinement[data-page="collection"] .scene-inner .plate-cedar {
+    left:58%;top:34.5%;width:40%;justify-content:flex-end;
+    padding-right:clamp(.28rem,1.25cqw,.64rem);
+  }
+  .collection-refinement[data-page="collection"] .scene-inner .plate-cedar .plate-title {
+    font-size:clamp(.83rem,3.61cqw,1.24rem);line-height:1.05;
+    white-space:nowrap;text-align:right;
+  }
+  .collection-refinement[data-page="collection"] .scene-inner .plate-cedar .plate-title .unit {display:inline}
+  .collection-refinement[data-page="collection"] .scene-inner .plate-cedar :is(.plate-no,.plate-caption) {display:none}
+}
+
+/* Phone Selected Work: a short three-way switch, then one evidence panel. */
+@media(max-width:540px) {
+  .collection-refinement[data-page="collection"] #index {
+    gap:.86rem;padding-block:1.55rem 1.7rem;
+  }
+  .collection-refinement[data-page="collection"] #index .study-kicker {margin-bottom:.46rem}
+  .collection-refinement[data-page="collection"] #index h2 {
+    margin:0 0 .9rem;font-size:clamp(2.25rem,8.85vw,2.85rem);line-height:.96
+  }
+  .collection-refinement[data-page="collection"] #index .study-picker:not([hidden]) {
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.29rem;border:0;
+  }
+  .collection-refinement[data-page="collection"] #index .study-picker button {
+    grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;align-content:start;
+    align-items:start;column-gap:0;row-gap:.29rem;min-height:56px;
+    padding:.42rem .42rem .48rem;border:1px solid #bcb0a0;border-bottom-width:2px;
+    background:#f6f0e5;
+  }
+  .collection-refinement[data-page="collection"] #index .study-picker button[aria-pressed="true"] {
+    background:var(--selected-tint);border-color:var(--selected-rule);
+    box-shadow:inset 0 -1px var(--selected-rule);
+  }
+  .collection-refinement[data-page="collection"] #index .study-picker button span {font-size:.68rem;line-height:1}
+  .collection-refinement[data-page="collection"] #index .study-picker button b {font-size:.84rem;line-height:1.15;overflow-wrap:normal}
+  .collection-refinement[data-page="collection"] #index .study-plate {
+    border-inline:1px solid var(--line);padding:clamp(.75rem,3.1vw,1rem);
+  }
+  .collection-refinement[data-page="collection"] #index .decision-detail {
+    grid-template-columns:minmax(0,1fr);align-items:start;gap:.7rem;margin-top:.62rem;
+  }
+  .collection-refinement[data-page="collection"] #index .detail-evidence img {
+    width:100%;max-height:150px;object-fit:contain;object-position:center;
+  }
+  .collection-refinement[data-page="collection"] #index .detail-evidence figcaption {font-size:.73rem;margin-top:.27rem}
+  .collection-refinement[data-page="collection"] #index :is(.detail-job,.detail-lobby) .detail-result {
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto 1fr;
+    column-gap:.62rem;row-gap:.1rem;
+    padding:.55rem 0 0;border:0;border-top:1px solid var(--line);
+  }
+  .collection-refinement[data-page="collection"] #index :is(.detail-job,.detail-lobby) .detail-result>span {grid-column:1;grid-row:1}
+  .collection-refinement[data-page="collection"] #index :is(.detail-job,.detail-lobby) .detail-result>strong {grid-column:1;grid-row:2}
+  .collection-refinement[data-page="collection"] #index :is(.detail-job,.detail-lobby) .detail-change {
+    grid-column:2;grid-row:1/3;margin:0;padding:0 0 0 .63rem;
+    border:0;border-inline-start:1px solid var(--line);
+  }
+  .collection-refinement[data-page="collection"] #index .detail-result strong {
+    font-size:clamp(1.03rem,4.35vw,1.29rem);line-height:1.1;
+  }
+  .collection-refinement[data-page="collection"] #index :is(.detail-result,.detail-fixed,.detail-change)>span {font-size:.71rem}
+  .collection-refinement[data-page="collection"] #index .detail-cedar .detail-fixed {
+    padding-left:.62rem;border-left:2px solid var(--line);
+  }
+  .collection-refinement[data-page="collection"] #index .detail-cedar .detail-result {
+    border:0;border-top:1px solid var(--line);padding:.55rem 0 0;
+  }
+  .collection-refinement[data-page="collection"] #index .study-description {
+    display:grid;gap:.1rem;padding:.72rem 0 0;
+  }
+  .collection-refinement[data-page="collection"] #index .study-description h3 {font-size:1.48rem}
+  .collection-refinement[data-page="collection"] #index .study-description p {font-size:.91rem;line-height:1.4}
+  .collection-refinement[data-page="collection"] #index .study-description a {
+    width:max-content;display:inline-flex;align-items:center;min-height:44px;
+  }
+  .collection-refinement[data-page="collection"] #index .study-actions {margin-top:0}
+}
+@media(max-width:540px) and (forced-colors:active) {
+  .collection-refinement[data-page="collection"] #index .study-picker button[aria-pressed="true"] {border:2px solid Highlight}
+}
+
+/* Engraved phone labels. The lettering sits on the plinth and the transparent
+   44px link behind it stays independent of the photographed edge. */
+@media(max-width:540px) {
+  .collection-refinement[data-page="collection"] .scene-inner :is(.plate-job,.plate-lobby,.plate-cedar) {
+    --plaquedip:4px;--plate-metal:#e1b08b;
+    gap:clamp(.24rem,1.3cqw,.47rem);justify-content:flex-start;
+    padding-inline:.19rem .12rem;isolation:isolate;color:#fff3e3;
+    text-shadow:0 1px 3px #171b25,0 0 8px #131b28c4;
+  }
+  .collection-refinement[data-page="collection"] .scene-inner .plate-lobby {
+    --plaquedip:10px;--plate-metal:#ced8b9;left:63.8%;
+  }
+  .collection-refinement[data-page="collection"] .scene-inner .plate-cedar {
+    --plaquedip:4px;--plate-metal:#ccd7bc;left:59%;width:39.5%;justify-content:flex-end;
+    padding-inline:0 .22rem;
+  }
+  .collection-refinement[data-page="collection"] .scene-inner .plate-cedar .plate-body {flex-shrink:0}
+  .collection-refinement[data-page="collection"] .scene-inner .plate :is(.plate-body,.plate-no) {
+    transform:translateY(var(--plaquedip));z-index:1;
+  }
+  .collection-refinement[data-page="collection"] .scene-inner .plate .plate-no {
+    display:inline-flex;align-self:center;align-items:center;gap:.22rem;padding:0;
+    flex:none;color:var(--plate-metal);letter-spacing:.05em;
+    font:650 clamp(.61rem,2.55cqw,.72rem)/1 system-ui,sans-serif;
+  }
+  .collection-refinement[data-page="collection"] .scene-inner .plate .plate-no::after {
+    display:block!important;width:1px;height:.75rem;margin-left:.06rem;opacity:.57;
+  }
+  .collection-refinement[data-page="collection"] .scene-inner .plate .plate-caption {display:none}
+  .collection-refinement[data-page="collection"] .scene-inner .plate .plate-title {
+    text-decoration:none;line-height:1.08;letter-spacing:-.025em;color:inherit;
+  }
+  .collection-refinement[data-page="collection"] .scene-inner .plate .plate-title .mc-ink {color:inherit}
+  .collection-refinement[data-page="collection"] .scene-inner .plate-job .plate-title {
+    font-size:clamp(1.13rem,5.32cqw,1.72rem);
+  }
+  .collection-refinement[data-page="collection"] .scene-inner .plate-lobby .plate-title {
+    font-size:clamp(1.04rem,4.45cqw,1.43rem);
+  }
+  .collection-refinement[data-page="collection"] .scene-inner .plate-cedar .plate-title {
+    font-size:clamp(.8rem,3.56cqw,1.13rem);font-weight:535;
+  }
+  .collection-refinement[data-page="collection"] .scene-inner .plate::before {
+    content:"";position:absolute;pointer-events:none;z-index:0;left:0;right:0;top:50%;height:2rem;
+    transform:translateY(calc(-50% + var(--plaquedip)));
+    background:linear-gradient(90deg,#151d2a70,#161d2b38 59%,transparent);
+    mask-image:linear-gradient(transparent,#000 25%,#000 78%,transparent);
+  }
+  .collection-refinement[data-page="collection"] .scene-inner .plate-cedar::before {
+    background:linear-gradient(90deg,transparent,#151d2a6b 40%,#161d2b6b);
+  }
+  .collection-refinement[data-page="collection"] .scene-inner .plate:is(:hover,:active,:focus-visible) .plate-title {
+    text-decoration:underline;text-decoration-color:var(--plate-metal);
+  }
+}
+@media(max-width:355px) {
+  .collection-refinement[data-page="collection"] .scene-inner .plate-cedar {left:57.3%;width:41.2%}
+  .collection-refinement[data-page="collection"] .scene-inner .plate .plate-no {display:none}
+}
+@media(max-width:540px) and (forced-colors:active) {
+  .collection-refinement[data-page="collection"] .scene-inner .plate {color:LinkText;text-shadow:none}
+  .collection-refinement[data-page="collection"] .scene-inner .plate::before {display:none}
+  .collection-refinement[data-page="collection"] .scene-inner .plate .plate-no {color:LinkText}
+}
+
+/* Phones have a dedicated fixed launcher rail. Keep the document's root
+   scroller and leave enough trailing room to clear every footer link. */
+.assistant-dock-background {display:none}
+@media(max-width:540px) {
+  html:has(body.collection-refinement[data-page="collection"]>.assistant-pinned) {
+    --collection-dock-height:calc(54px + env(safe-area-inset-bottom,0px));
+    scroll-padding-bottom:calc(var(--collection-dock-height) + .75rem);
+  }
+  .collection-refinement[data-page="collection"]>.assistant-dock-background {
+    display:block;position:fixed;inset:auto 0 0;z-index:25;height:var(--collection-dock-height,54px);
+    background:#232a38;border-top:1px solid #9c8070;box-sizing:border-box;pointer-events:none;
+  }
+  .collection-refinement[data-page="collection"]>.assistant-pinned {
+    bottom:calc(5px + env(safe-area-inset-bottom,0px));right:max(10px,env(safe-area-inset-right,0px));
+    background:#2b3242;box-shadow:none;
+  }
+  .collection-refinement[data-page="collection"]:has(>.assistant-pinned[aria-expanded="true"])>.assistant-dock-background {display:none}
+  .collection-refinement[data-page="collection"] .quiet-folio .colophon-inner {
+    padding-bottom:calc(var(--collection-dock-height,54px) + 1.2rem);
+  }
+}
+@media(max-width:540px) and (forced-colors:active) {
+  .collection-refinement[data-page="collection"]>.assistant-dock-background {background:Canvas;border-top-color:CanvasText}
+}

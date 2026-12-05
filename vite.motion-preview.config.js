@@ -1,6 +1,9 @@
 import { readFileSync } from 'node:fs';
 import baseConfig from './vite.config.js';
 import { reviewFixtures } from './scripts/review-fixtures.mjs';
+import { approvedDocument } from './shared/approved-documents.js';
+import { renderShareDocument } from './shared/share-document.js';
+import { projectCard, staticCard } from './shared/share-cards.js';
 const config = baseConfig({ mode: 'development', command: 'serve' });
 
 // Explicit review mode: public CMS snapshot only; no requests reach production.
@@ -45,7 +48,7 @@ config.plugins.push({ name: 'readonly-motion-preview',
       const wide = params.get('viewport') === 'wide';
       const compact = params.get('viewport') === 'compact';
       const portrait = params.get('viewport') === 'tablet-portrait';
-      const allowed = ['/', '/projects', '/contact', '/job-match', ...JSON.parse(readFileSync('.motion-preview/public-content.json', 'utf8'))['/api/projects'].map(project => `/projects/${project.slug}`)];
+      const allowed = ['/', '/projects', '/profile', '/contact', '/job-match', '/cv', '/terminal', ...JSON.parse(readFileSync('.motion-preview/public-content.json', 'utf8'))['/api/projects'].map(project => `/projects/${project.slug}`)];
       const route = allowed.includes(requested) ? requested : req.url.includes('projects') ? '/projects' : '/';
       const fixture = ['success', 'failure'].includes(params.get('fixture')) ? params.get('fixture') : '';
       const reduced = params.get('motion') === 'reduced';
@@ -59,7 +62,17 @@ config.plugins.push({ name: 'readonly-motion-preview',
       res.setHeader('Content-Type', 'text/html');
       res.end(`<html><head><meta charset="utf-8"><style>body{margin:0;background:#ddd;font:14px system-ui}p{text-align:center;margin:10px}.review-frame{width:${width * scale}px;height:${height * scale}px;margin:auto}iframe{display:block;border:0;width:${width}px;height:${height}px;transform:scale(${scale});transform-origin:top left}</style></head><body><p>${reduced ? "LOCAL REDUCED-MOTION FIXTURE · " : ""}${fixture ? `LOCAL TEST FIXTURE: ${fixture} — no production requests · ` : ""}${wide ? '1920×640' : compact ? '1366×640' : tablet ? 'Tablet width' : 'Mobile width'} review — live frontend in a viewport</p><div class="review-frame"><iframe title="Portfolio responsive review" src="${source}"></iframe></div></body></html>`); return;
     }
-    if (!req.url?.startsWith('/api/')) return next();
+    if (!req.url?.startsWith('/api/')) {
+      const route = new URL(req.url ?? '/', 'http://localhost').pathname;
+      const document = approvedDocument(route);
+      if (!document || !['GET','HEAD'].includes(req.method)) return next();
+      const records = JSON.parse(readFileSync('.motion-preview/public-content.json', 'utf8'))['/api/projects'];
+      const card = route.startsWith('/projects/') ? projectCard(records.find(row => row.slug === route.slice('/projects/'.length))) : staticCard(route);
+      if (!card) return next();
+      res.setHeader('Content-Type', 'text/html; charset=utf-8');
+      res.end(req.method === 'HEAD' ? undefined : renderShareDocument(document, card));
+      return;
+    }
     if (reviewFixtures(req, res)) return;
     if (req.url.split('?')[0] === '/api/cv.pdf' && (req.method === 'GET' || req.method === 'HEAD')) {
       try {

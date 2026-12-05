@@ -1,0 +1,236 @@
+.rt-assistant-host .assistant-launcher,.rt-assistant-host dialog:not([open]){display:none}
+.rt-assistant-host{--as-ink:#292e40;--as-night:var(--material-night,#252a3e);--as-paper:var(--material-paper,#f5f0e6);--as-copper:#9b3f21;--as-rule:#ccbfa8;--as-serif:'RT Newsreader',Georgia,serif;--as-sans:'RT Source',Arial,sans-serif}
+.rt-assistant-host .assistant-modal{position:fixed;inset:var(--rt-vtop,0px) 0 auto auto;box-sizing:border-box;width:min(29rem,100%);height:var(--rt-vh,100dvh);max-height:none;max-width:none;margin:0;padding:0;overflow:hidden;color:var(--as-ink);background:var(--as-paper);border:0;border-left:1px solid var(--as-rule);font:400 1rem/1.45 var(--as-sans);text-align:left;box-shadow:-12px 0 54px #13172836}
+.rt-assistant-host dialog::backdrop{background:#1c213582}
+.rt-assistant-host .assistant-drawer{display:grid;grid-template-rows:auto auto auto minmax(0,1fr) auto auto;position:relative;width:100%;height:100%;box-sizing:border-box;isolation:isolate;overflow:hidden}
+.rt-assistant-host .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.rt-assistant-host .assistant-header,.rt-assistant-host .assistant-context{background:var(--as-night);color:#fff6e4;padding-inline:clamp(1rem,3vw,1.7rem)}
+.rt-assistant-host .assistant-header{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding-block:1.1rem .65rem;border-top:4px solid #c37a50}
+.rt-assistant-host .assistant-header h2{margin:0;color:inherit;font:450 clamp(2rem,4vw,2.85rem)/1 var(--as-serif);letter-spacing:-.045em}
+.rt-assistant-host button{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:44px;color:inherit;font:inherit;border-radius:0}
+.rt-assistant-host :is(a,button,textarea,summary):focus-visible{outline:3px solid #b66036;outline-offset:2px}
+.rt-assistant-host .assistant-close{background:transparent;border:1px solid #a7adbd;color:#fff5e2;padding:0 .65rem}
+.rt-assistant-host .assistant-context{display:flex;align-items:center;gap:.55rem;padding-block:0 .95rem;color:#d8dbe4;font-size:.95rem}
+.rt-assistant-host .assistant-context svg{width:15px;height:15px}
+.rt-assistant-host .assistant-log{grid-row:4;overflow:auto;overscroll-behavior:contain;padding:1.25rem clamp(1rem,3vw,1.7rem);scrollbar-gutter:stable}
+.rt-assistant-host p,.rt-assistant-host ul,.rt-assistant-host h3{margin:0 0 .65rem;overflow-wrap:anywhere}
+.rt-assistant-host .assistant-welcome>p{font:450 1.5rem/1.2 var(--as-serif);margin-bottom:1.3rem}
+.rt-assistant-host .eyebrow{display:block;font:650 .7rem/1.4 var(--as-sans);letter-spacing:.11em;color:#565d6b;margin-bottom:.45rem}
+.rt-assistant-host .assistant-suggestions{display:grid;gap:0;border-top:1px solid var(--as-rule)}
+.rt-assistant-host .assistant-suggestions button{justify-content:space-between;text-align:left;background:none;padding:.55rem .1rem;border:0;border-bottom:1px solid var(--as-rule)}
+.rt-assistant-host .assistant-suggestions button:hover{color:var(--as-copper)}
+.rt-assistant-host .assistant-message{padding:.95rem 0;border-bottom:1px solid var(--as-rule)}
+.rt-assistant-host .assistant-message.user{margin-left:1.5rem;padding:.7rem .9rem;background:#e6e5e5;border:0}
+.rt-assistant-host .assistant-message.has-error{border-inline-start:2px solid var(--as-copper);padding-inline-start:.7rem}
+.rt-assistant-host a{color:var(--as-copper);text-decoration:underline;text-underline-offset:3px}
+.rt-assistant-host .assistant-message ul{list-style:disc;padding-left:1.1rem}
+.rt-assistant-host .assistant-retry{border:1px solid var(--as-rule);background:transparent;padding:0 .6rem}
+.rt-assistant-host .assistant-form{grid-row:5;border-top:1px solid var(--as-rule);background:#f1e9d8;padding:.8rem clamp(1rem,3vw,1.7rem) .2rem}
+.rt-assistant-host .assistant-composer{display:flex;align-items:flex-end;gap:.45rem;padding:.35rem;border:1px solid #91929b;background:#fffcf4}
+.rt-assistant-host .assistant-composer:focus-within{border-color:var(--as-copper)}
+.rt-assistant-host textarea{width:100%;min-width:0;flex:1;max-height:6rem;background:transparent;color:var(--as-ink);border:0;padding:.25rem;resize:vertical;font:1rem/1.4 var(--as-sans)}
+.rt-assistant-host .assistant-composer button{width:44px;flex:0 0 44px;min-height:44px;background:var(--as-night);color:#fff5e4;border:0}
+.rt-assistant-host .assistant-composer button:disabled{opacity:.55}
+.rt-assistant-host .assistant-form-note{display:flex;justify-content:space-between;gap:.45rem;margin:.3rem 0;color:#505666;font-size:.78rem}
+.rt-assistant-host .rt-review-controls{grid-row:6;background:#f1e9d8;padding:0 clamp(1rem,3vw,1.7rem) max(.3rem,env(safe-area-inset-bottom));color:#535969;font-size:.79rem;max-height:8rem;overflow:auto}
+.rt-assistant-host .rt-review-controls summary{width:fit-content;min-height:32px;align-content:center;text-decoration:underline;text-underline-offset:3px}
+.rt-assistant-host .rt-review-controls button{min-height:36px;background:transparent;border:1px solid var(--as-rule);padding:0 .6rem;margin-right:.5rem}
+@media(max-width:40rem){.rt-assistant-host .assistant-modal{inset:auto 0 auto;top:calc(var(--rt-vtop,0px) + min(2.5rem,5dvh));width:100%;height:calc(var(--rt-vh,100dvh) - min(2.5rem,5dvh));border:0}.rt-assistant-host .assistant-header{padding-block:.7rem .3rem}.rt-assistant-host .assistant-header h2{font-size:2rem}.rt-assistant-host .assistant-context{padding-bottom:.55rem}.rt-assistant-host .assistant-log{padding-block:.8rem}}
+@media(prefers-reduced-motion:no-preference){.rt-assistant-host .assistant-modal[open]{animation:rt-drawer-in .22s cubic-bezier(.17,.67,.26,1)}@keyframes rt-drawer-in{from{transform:translateX(18px);opacity:.7}to{transform:none;opacity:1}}}
+@media(max-width:40rem) and (prefers-reduced-motion:no-preference){.rt-assistant-host .assistant-modal[open]{animation-name:rt-sheet-in}@keyframes rt-sheet-in{from{transform:translateY(15px);opacity:.8}to{transform:none;opacity:1}}}
+
+/* Portfolio edition: one copper instrument, paper index, and a quiet composer. */
+.rt-assistant-host {
+  --as-ink:#242b36;
+  --as-night:#202635;
+  --as-paper:#f5efe3;
+  --as-copper:#783c27;
+  --as-rule:#c6b7a6;
+  --as-pad:clamp(1rem,4vw,1.7rem);
+}
+.rt-assistant-host .assistant-modal {
+  inset:auto clamp(.8rem,2.15vw,2rem) clamp(.8rem,2.15vw,2rem) auto;
+  width:min(30rem,calc(100% - 2rem));
+  height:min(41.5rem,calc(var(--rt-vh,100dvh) - 3rem));
+  border:1px solid #9b8071;
+  border-radius:10px;
+  box-shadow:0 24px 82px #10142370;
+}
+.rt-assistant-host dialog::backdrop {background:#10182792;backdrop-filter:blur(2px)}
+.rt-assistant-host .assistant-drawer {grid-template-rows:auto minmax(0,1fr) auto auto}
+.rt-assistant-host .assistant-header {
+  isolation:isolate;position:relative;overflow:hidden;
+  display:block;min-height:0;padding:1.65rem var(--as-pad) 1.4rem;
+  border:0;border-bottom:2px solid #ae765c;
+  background:linear-gradient(122deg,#30394b 0%,var(--as-night) 64%);
+}
+.rt-assistant-host .assistant-mast {position:relative;z-index:1}
+.rt-assistant-host .assistant-kicker {
+  color:#edb995;font:650 .72rem/1.4 system-ui,sans-serif;
+  letter-spacing:.085em;text-transform:uppercase;
+  margin:0 4.1rem .6rem 0;max-width:32ch;
+}
+.rt-assistant-host .assistant-header h2 {
+  font:450 clamp(2.02rem,6vw,3rem)/.98 var(--as-serif);
+  text-wrap:balance;max-width:100%;padding-right:2.5rem;outline:none;
+  text-shadow:0 1px 6px #161823;
+}
+.rt-assistant-host .assistant-close {
+  position:absolute;z-index:2;top:.55rem;right:.55rem;
+  border:0;border-radius:4px;padding:.4rem .65rem;
+  background:transparent;color:#f5ecdf;
+  font:600 .84rem/1 system-ui,sans-serif;
+  text-decoration:underline;text-decoration-color:#c29982;text-underline-offset:.28em;
+}
+.rt-assistant-host .assistant-close:is(:hover,:focus-visible) {background:#e9bea327}
+/* Keep the robot in its own low slot underneath the dismiss control. */
+.rt-assistant-host .assistant-header {min-height:7.95rem}
+.rt-assistant-host .assistant-close {top:.3rem}
+.rt-assistant-host .assistant-optic-station {
+  display:grid;place-items:center;position:absolute;right:.75rem;bottom:-.08rem;z-index:0;
+  width:7.2rem;aspect-ratio:150/119;pointer-events:none;
+}
+.rt-assistant-host .assistant-optic-station::before {
+  content:"";position:absolute;inset:14% -4% 10% 10%;
+  background:radial-gradient(ellipse,#9c745a45,transparent 69%);
+}
+.rt-assistant-host .assistant-optical-robot {position:relative;display:block;width:100%;height:auto;overflow:visible}
+/* Each joint uses coordinates in the shared SVG view box. */
+.rt-assistant-host .assistant-robot-head {transform-origin:50% 48%;transform-box:view-box}
+.rt-assistant-host .assistant-robot-reaction {transform-origin:50% 53%;transform-box:view-box}
+.rt-assistant-host .assistant-robot-suspension {transform-origin:50% 78%;transform-box:view-box}
+.rt-assistant-host .assistant-robot-arm-left {transform-origin:36.7% 55.5%;transform-box:view-box}
+.rt-assistant-host .assistant-robot-arm-right {transform-origin:62% 55.5%;transform-box:view-box}
+.rt-assistant-host .assistant-robot-iris {transform-origin:51.4% 34.9%;transform-box:view-box}
+.rt-assistant-host .assistant-robot-shadow {transform-origin:50% 90%;transform-box:view-box}
+.rt-assistant-host .assistant-robot-signal {opacity:.74}
+.rt-assistant-host .assistant-header[data-optic="focusing"] .assistant-robot-signal {fill:#ffe0a6;opacity:1}
+.rt-assistant-host .assistant-header[data-optic="focusing"] .assistant-robot-eye {fill:#f9ba8b}
+.rt-assistant-host .assistant-header[data-optic="ready"] :is(.assistant-robot-signal,.assistant-robot-eye) {fill:#cde4ce;opacity:.98}
+.rt-assistant-host .assistant-header h2 {padding-right:5.7rem}
+@media(max-width:40rem) {
+  .rt-assistant-host .assistant-header {min-height:7rem}
+  .rt-assistant-host .assistant-optic-station {width:5.7rem;right:.65rem}
+  .rt-assistant-host .assistant-header h2 {padding-right:4.5rem}
+}
+@media(max-width:22rem) {
+  .rt-assistant-host .assistant-optic-station {width:5.2rem;right:.57rem}
+  .rt-assistant-host .assistant-header h2 {font-size:1.85rem;padding-right:3.9rem}
+}
+.rt-assistant-host .assistant-log {
+  grid-row:2;padding:1.4rem var(--as-pad) .8rem;scrollbar-gutter:auto;
+  background:linear-gradient(140deg,#fbf7ee,var(--as-paper) 48%);
+}
+.rt-assistant-host .assistant-log:focus {outline:none}
+.rt-assistant-host .assistant-welcome>p {
+  max-width:31ch;margin:0 0 1.35rem;color:#303745;
+  font:460 clamp(1.35rem,5.6vw,1.76rem)/1.14 var(--as-serif);
+  text-wrap:pretty;
+}
+.rt-assistant-host .assistant-topic-title {
+  margin:0 0 .55rem;color:#75513f;
+  font:650 .74rem/1.25 system-ui,sans-serif;
+  text-transform:uppercase;letter-spacing:.095em;
+}
+.rt-assistant-host .assistant-suggestions {border-top-color:var(--as-rule)}
+.rt-assistant-host .assistant-suggestions button {
+  padding:.24rem .52rem;min-height:46px;cursor:pointer;
+  color:var(--as-ink);font:600 .94rem/1.25 system-ui,sans-serif;
+}
+.rt-assistant-host .assistant-topic-action {
+  color:var(--as-copper);font-size:.75rem;flex:none;
+  text-decoration:underline;text-underline-offset:.27em;text-decoration-color:#9f654f;
+}
+.rt-assistant-host .assistant-suggestions button:is(:hover,:focus-visible) {
+  color:var(--as-copper);background:#ecdece;
+  box-shadow:inset 2px 0 #9e6148;
+}
+.rt-assistant-host .assistant-form {
+  grid-row:3;background:#ede4d5;border-top-color:#baa997;
+  padding:.8rem var(--as-pad) max(.57rem,env(safe-area-inset-bottom));
+}
+.rt-assistant-host .assistant-composer {border:1px solid #8c7968;border-radius:6px;gap:.5rem}
+.rt-assistant-host .assistant-composer:focus-within {outline:2px solid #955f46;outline-offset:1px}
+.rt-assistant-host textarea {min-height:2.75rem;padding:.42rem .35rem;scrollbar-width:thin}
+.rt-assistant-host textarea:focus-visible {outline:none}
+.rt-assistant-host .assistant-composer button {
+  width:auto;flex:0 0 auto;min-width:3.4rem;border-radius:4px;padding:0 .8rem;
+  font:650 .85rem/1 system-ui,sans-serif;cursor:pointer;
+}
+.rt-assistant-host .assistant-composer button:disabled {opacity:1;background:#e1d8cc;color:#685d52;cursor:default}
+.rt-assistant-host .assistant-composer button:not(:disabled):hover {background:#3c3c4d}
+/* The artwork doubles as the accessible motion toggle. No extra label or badge. */
+.rt-assistant-host .assistant-optic-station {z-index:2}
+.rt-assistant-host .assistant-form-note {
+  display:block;text-align:right;margin:.32rem 0 0;color:#625346;font:500 .72rem/1.45 system-ui,sans-serif;
+}
+.rt-assistant-host .assistant-motion-toggle {
+  position:absolute;right:16%;bottom:.42rem;z-index:1;
+  width:68%;height:55%;min-height:44px;min-width:44px;padding:0;border:0;border-radius:5px;
+  background:transparent;cursor:pointer;pointer-events:auto;
+}
+@media(prefers-reduced-motion:reduce),(forced-colors:active) {
+  .rt-assistant-host .assistant-motion-toggle {display:none}
+}
+.rt-assistant-host .rt-review-controls {grid-row:4}
+.rt-assistant-host .assistant-message.user {margin:0 0 .55rem;padding:.85rem 1rem;background:#e8dece;border-left:2px solid #996046}
+.rt-assistant-host .assistant-message.assistant {padding:1rem .03rem .95rem}
+.rt-assistant-host .assistant-message .eyebrow {color:#79513c;text-transform:uppercase;font-family:system-ui,sans-serif}
+.rt-assistant-host .assistant-message h3 {color:var(--as-ink);font:500 1.35rem/1.13 var(--as-serif)}
+.rt-assistant-host .assistant-pending::after {
+  content:"";display:block;width:100%;height:2px;margin-top:.7rem;
+  background:linear-gradient(90deg,#baa58d,#96563d 45%,#baa58d 70%);background-size:210% 100%;
+}
+@media(max-width:40rem) {
+  .rt-assistant-host .assistant-modal {
+    --as-sheet-height:min(36rem,calc(var(--rt-vh,100dvh) - min(.75rem,3dvh)));
+    inset:calc(var(--rt-vtop,0px) + var(--rt-vh,100dvh) - var(--as-sheet-height)) 0 auto;
+    width:100%;height:var(--as-sheet-height);
+    border-radius:10px 10px 0 0;border-inline:0;border-bottom:0;
+  }
+  .rt-assistant-host .assistant-header {padding-block:1.25rem 1.16rem}
+  .rt-assistant-host .assistant-log {padding-block:1.1rem .6rem}
+}
+@media(max-height:31rem) {
+  .rt-assistant-host .assistant-header {padding-block:.75rem}
+  .rt-assistant-host .assistant-kicker {margin-bottom:.23rem}
+  .rt-assistant-host .assistant-form {padding-top:.42rem}
+  .rt-assistant-host .assistant-log {padding-block:.62rem}
+}
+@media(prefers-reduced-motion:no-preference) and (forced-colors:none) {
+  .rt-assistant-host .assistant-modal[open] {animation:as-paper-in .31s cubic-bezier(.18,.76,.3,1) both}
+  .rt-assistant-host .assistant-modal[open] .assistant-robot-suspension {animation:as-robot-balance 3.8s ease-in-out -1.05s infinite}
+  .rt-assistant-host .assistant-modal[open] .assistant-robot-head {animation:as-robot-look 5.1s ease-in-out -.35s infinite}
+  .rt-assistant-host .assistant-modal[open] .assistant-robot-arm-left {animation:as-robot-arm-left 3.8s ease-in-out -.85s infinite}
+  .rt-assistant-host .assistant-modal[open] .assistant-robot-arm-right {animation:as-robot-arm-right 3.8s ease-in-out -1.15s infinite}
+  .rt-assistant-host .assistant-modal[open] .assistant-robot-iris {animation:as-robot-eyes 5.1s ease-in-out -.35s infinite}
+  .rt-assistant-host .assistant-modal[open] .assistant-robot-shadow {animation:as-robot-shadow 3.8s ease-in-out -1.05s infinite}
+  .rt-assistant-host .assistant-header[data-optic="focusing"] .assistant-robot-reaction {animation:as-robot-inspect .95s ease-in-out infinite}
+  .rt-assistant-host .assistant-header[data-optic="ready"] .assistant-robot-reaction {animation:as-robot-nod .55s cubic-bezier(.18,.75,.32,1) both}
+  .rt-assistant-host .assistant-robot-signal,.rt-assistant-host .assistant-robot-eye {transition:fill .24s ease,opacity .24s ease}
+  .rt-assistant-host .assistant-modal[open] .assistant-drawer[data-robot-motion="paused"] .assistant-optical-robot * {animation-play-state:paused}
+  .rt-assistant-host .assistant-modal[open] .assistant-welcome {animation:as-reveal .29s .10s ease-out both}
+  .rt-assistant-host .assistant-suggestions button {transition:color .15s,background-color .15s,box-shadow .19s}
+  .rt-assistant-host .assistant-suggestions .assistant-topic-action {transition:transform .17s ease-out}
+  .rt-assistant-host .assistant-suggestions button:is(:hover,:focus-visible) .assistant-topic-action {transform:translateX(-3px)}
+  .rt-assistant-host .assistant-message {animation:as-reveal .23s ease-out both}
+  .rt-assistant-host .assistant-message.assistant>:not(.eyebrow):not(.assistant-pending) {animation:as-reveal .23s ease-out both}
+  .rt-assistant-host .assistant-pending::after {animation:as-read 1.16s linear infinite}
+}
+@keyframes as-paper-in {from{opacity:0;transform:translate(8px,13px) scale(.986)}to{opacity:1;transform:none}}
+@keyframes as-robot-balance {0%,100%{transform:translate(-1.4px,0) rotate(-1.2deg)}50%{transform:translate(1.4px,-2px) rotate(1.2deg)}}
+@keyframes as-robot-look {0%,100%{transform:translateX(-1px) rotate(-4deg)}28%{transform:translateX(2.1px) rotate(6deg)}51%{transform:translateX(.9px) rotate(2.3deg)}76%{transform:translateX(-2px) rotate(-6.4deg)}}
+@keyframes as-robot-arm-left {0%,100%{transform:rotate(-7deg)}44%{transform:rotate(14deg)}72%{transform:rotate(1deg)}}
+@keyframes as-robot-arm-right {0%,100%{transform:rotate(8deg)}48%{transform:rotate(-13deg)}73%{transform:rotate(2deg)}}
+@keyframes as-robot-eyes {0%,100%{transform:translateX(-1px)}28%{transform:translateX(1.8px)}51%{transform:translateX(.6px)}74%,80%{transform:translateX(-1.8px)}77%{transform:translateX(-1.8px) scaleY(.17)}}
+@keyframes as-robot-shadow {0%,100%{transform:scaleX(1);opacity:.56}50%{transform:scaleX(.94);opacity:.45}}
+@keyframes as-robot-inspect {0%,100%{transform:translate(.8px,1px) rotate(-4deg)}50%{transform:translate(1.15px,2.1px) rotate(3deg)}}
+@keyframes as-robot-nod {0%{transform:rotate(-3deg)}45%{transform:translateY(2.2px) rotate(9deg)}100%{transform:none}}
+@keyframes as-reveal {from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes as-read {to{background-position:-210% center}}
+@media(forced-colors:active) {
+  .rt-assistant-host .assistant-modal,.rt-assistant-host .assistant-suggestions button,.rt-assistant-host .assistant-composer {border-color:CanvasText}
+  .rt-assistant-host .assistant-topic-action,.rt-assistant-host .assistant-close {text-decoration-color:currentColor}
+  .rt-assistant-host .assistant-optic-station {display:none}
+  .rt-assistant-host .assistant-header h2 {padding-right:0}
+}

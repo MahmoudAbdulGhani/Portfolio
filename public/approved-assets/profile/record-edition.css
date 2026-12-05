@@ -1,0 +1,73 @@
+/* Reading order, portfolio introduction and the three kinds of professional record. */
+body[data-edition=color] .rl-hero{
+ grid-template-columns:minmax(0,1.3fr) minmax(0,.76fr);grid-template-areas:"name portrait" "bio portrait";grid-template-rows:auto 1fr;
+ gap:clamp(12px,1.4vw,22px) clamp(24px,8.5vw,125px);padding-block:clamp(30px,4.8vw,74px);
+ background:#252a3e;border-bottom:0
+}
+body[data-edition=color] .rl-hero .rl-name{align-self:end}
+body[data-edition=color] .rl-name h1{font-size:clamp(3.6rem,6.5vw,7rem);letter-spacing:-.062em;line-height:.9}
+body[data-edition=color] .rl-name .rl-role{font-size:clamp(.94rem,1.2vw,1.1rem);margin-bottom:1.2rem;color:#ffca9e}
+body[data-edition=color] .rl-name .rl-role:before{width:1.8rem;height:1px}
+body[data-edition=color] .rl-hero .rl-family{display:block}
+body[data-edition=color] .rl-hero .rl-portrait{align-self:center;box-shadow:8px 8px 0 #373e54;border-bottom:0}
+body[data-edition=color] .rl-bio .rl-intro{font-size:clamp(1.18rem,1.65vw,1.6rem);line-height:1.43;max-width:41ch}
+body[data-edition=color] .rl-bio .rl-details{margin-top:1.35rem;display:flex;flex-wrap:wrap;align-items:center;gap:0 1.5rem;padding-top:.45rem;font-size:.92rem}
+body[data-edition=color] .rl-details p{margin:0}
+body[data-edition=color] .rl-record{margin-block:clamp(35px,5vw,79px);color:#272c3d}
+body[data-edition=color] .rl-record>h2{font:450 clamp(2.85rem,5.5vw,5.8rem)/.95 var(--rl-serif);letter-spacing:-.055em;margin:0 0 .45em}
+body[data-edition=color] .rl-record .record-tabs{display:flex;align-items:stretch;gap:clamp(9px,2vw,32px);border-block:1px solid #b5ac9f;min-width:0;margin:0}
+body[data-edition=color] .rl-record .record-tabs button{padding:.75em .05em;border:0;font:575 1.06rem/1.25 var(--rl-sans);color:#545a68}
+body[data-edition=color] .rl-record .record-tabs button[aria-selected=true]{color:#252a3e;background:transparent;font-weight:700}
+body[data-edition=color] .rl-record [role=tabpanel]{padding-top:clamp(18px,2.2vw,34px)}
+.experience-desk{display:grid;grid-template-columns:minmax(0,.74fr) minmax(0,1.4fr);gap:clamp(20px,5vw,74px)}
+.experience-list{display:grid;align-content:start}
+.experience-list button{appearance:none;display:grid;gap:.2em;padding:.85em 1em .85em .8em;border:0;border-bottom:1px solid #c8c0b4;border-left:3px solid transparent;text-align:left;color:#252a3e;background:transparent;font:inherit}
+.experience-list button[aria-pressed=true]{background:#ebe1d1;border-left-color:#965433}
+.experience-list button span,.experience-sheet .desk-date{font:600 .86rem/1.3 var(--rl-sans);color:#784c35}
+.experience-list button strong{font:550 clamp(1.15rem,1.5vw,1.4rem)/1.23 var(--rl-sans)}
+.experience-sheet{display:grid;align-items:start;background:#ede7da;border-top:2px solid #9d6143;padding:clamp(19px,3.25vw,52px);min-width:0}
+.experience-sheet article{min-width:0}
+body[data-edition=color] .experience-sheet h3{font:450 clamp(2.15rem,3.8vw,4.5rem)/1.01 var(--rl-serif);letter-spacing:-.048em;margin:.32em 0 .15em;color:#252a3e}
+.experience-sheet .desk-employer{font-size:1rem;color:#4e5360}
+.experience-sheet .desk-highlight{max-width:49ch;margin-top:1em;font:450 clamp(1.15rem,1.55vw,1.45rem)/1.4 var(--rl-sans);color:#303646}
+body[data-edition=color] .experience-sheet details{border:0;border-top:1px solid #b9ae9d;margin-top:1.25rem;font-size:.99rem}
+body[data-edition=color] .experience-sheet summary{display:list-item;min-height:42px;padding:.7em 0 .25em;font-weight:600;cursor:pointer}body[data-edition=color] .experience-sheet details p{margin:.45em 0}
+body[data-edition=color] .education-record:not([hidden]){display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.35fr);gap:clamp(20px,4.2vw,60px);align-items:start}
+body[data-edition=color] .education-record>section{display:block;background:#2a3044;color:#f8efe0;padding:clamp(21px,3vw,46px);border:0}
+body[data-edition=color] .education-record>section .record-number{color:#ffca9d}body[data-edition=color] .education-record>section h2{font:450 clamp(2rem,3.5vw,3.75rem)/1.05 var(--rl-serif);margin:.4em 0;color:inherit}
+body[data-edition=color] .education-record>section p{color:#eee7db;margin:.5em 0}
+body[data-edition=color] .education-record>.training-record{display:grid;gap:0;padding:0;margin:0;grid-template-columns:1fr}
+body[data-edition=color] .training-record>div{display:block;padding:.7em 0 1.15em;border-top:1px solid #b8b0a2}
+body[data-edition=color] .training-record>div h3{font:500 clamp(1.45rem,2.1vw,2.15rem)/1.12 var(--rl-serif);margin:.23em 0}
+body[data-edition=color] .training-record p{max-width:65ch;margin:.25em 0;color:#494e5a}
+.capability-examples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.4vw,36px)}
+.capability-examples>a{color:inherit;text-decoration:none;min-width:0}
+.cap-screen{height:clamp(120px,13vw,190px);display:grid;place-items:center;background:#e2d6c8;overflow:hidden;margin-bottom:.7em}
+.cap-screen img{max-width:78%;max-height:86%;height:auto;box-shadow:1px 5px 12px #272a3737;object-fit:contain}
+.cap-invite{background:#363346}.cap-mobile-nav{background:#d4d2bb}
+.capability-examples a>span:not(.cap-screen){font-size:.83rem;font-weight:650;color:#774c35}
+.capability-examples strong{display:block;font:470 clamp(1.6rem,2.65vw,3rem)/1.05 var(--rl-serif);padding:.13em 0}
+.capability-examples p{font-size:1rem;line-height:1.4}.capability-examples a:hover strong{text-decoration:underline;text-underline-offset:.13em;text-decoration-thickness:1px}
+.tech-register{margin-top:1.55rem;border-block:1px solid #c2baab}.tech-register>summary{cursor:pointer;font-weight:620;padding:.9em 0}
+.rl-record .profile-contact{display:none}
+@media(prefers-reduced-motion:no-preference) and (forced-colors:none){
+ .experience-sheet article,.rl-record [role=tabpanel]:not([hidden]){animation:record-open .26s cubic-bezier(.18,.62,.26,1) both}
+ @keyframes record-open{from{opacity:.66;transform:translateY(6px)}to{opacity:1;transform:none}}
+}
+@media(max-width:860px){body[data-edition=color] .rl-hero{grid-template-columns:minmax(0,1fr) minmax(270px,.73fr);gap:1em 3.25vw}}
+@media(max-width:760px){
+ body[data-edition=color] .rl-hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"name" "bio" "portrait";gap:1rem;padding-block:1.55rem}
+ body[data-edition=color] .rl-name h1{font-size:clamp(2.85rem,10.3vw,4.4rem)}
+ body[data-edition=color] .rl-name .rl-role{margin-bottom:.65em}
+ body[data-edition=color] .rl-hero .rl-portrait{justify-self:start;width:min(100%,26rem);box-shadow:4px 4px 0 #373e54}
+ body[data-edition=color] .rl-bio .rl-details{gap:.3em 1em}
+ body[data-edition=color] .rl-record .record-tabs{gap:clamp(6px,2.8vw,20px)}
+ body[data-edition=color] .rl-record .record-tabs button{font-size:clamp(.86rem,3.5vw,1rem)}
+ .experience-desk,body[data-edition=color] .education-record:not([hidden]){grid-template-columns:1fr;gap:1rem}
+ .experience-list{grid-template-columns:1fr 1fr;gap:0 8px}.experience-list button{padding:.55em .48em;min-height:60px}
+ .experience-list button span{font-size:.74rem}.experience-list button strong{font-size:1.04rem}
+ .capability-examples{grid-template-columns:1fr;gap:13px}.capability-examples>a{display:grid;grid-template-columns:90px 1fr;column-gap:12px;align-content:center}.cap-screen{grid-row:1/4;height:100%;min-height:85px;margin:0}.capability-examples strong{font-size:1.55rem}
+}
+@media(forced-colors:active){.experience-list button[aria-pressed=true],.experience-sheet,.education-record>section{border:2px solid Highlight}}
+
+@media(min-width:1000px){body[data-edition=color] .rl-name h1{font-size:clamp(3.5rem,5.55vw,6.75rem);max-width:none}body[data-edition=color] .rl-name .rl-given{white-space:nowrap}}

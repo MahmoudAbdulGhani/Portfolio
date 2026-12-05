@@ -2,12 +2,14 @@ import { prisma } from './prisma.js';
 import { slugSchema } from './validation.js';
 import { isFeaturedShare, projectCard } from '../../../shared/share-cards.js';
 import { projectShell, renderShareDocument } from '../../../shared/share-document.js';
+import { approvedDocument } from '../../../shared/approved-documents.js';
+import { caseStudyFor } from '../../../shared/case-study-runtime.js';
 const lookup = slug => prisma.project.findFirst({
   where: { slug, published: true, showOnPortfolio: true },
   select: { slug: true, name: true, description: true, github: true },
 });
 
-export function projectShareHandler({ getProject = lookup, lookupTimeoutMs = 3500 } = {}) {
+export function projectShareHandler({ getProject = lookup, lookupTimeoutMs = 3500, getDocument = approvedDocument } = {}) {
   return async (req, res) => {
     res.setHeader('Cache-Control', 'no-store');
     if (!['GET', 'HEAD'].includes(req.method)) {
@@ -19,11 +21,11 @@ export function projectShareHandler({ getProject = lookup, lookupTimeoutMs = 350
     const selection = url.pathname === '/' ? url.searchParams.get('project') : null;
     const rewritten = /^\/api\/?$/.test(url.pathname) ? req.query?.shareProject : null;
     const slug = slugSchema.safeParse(pathSlug ?? (isFeaturedShare(selection) ? selection : rewritten));
-    let card = null, status = 404;
+    let card = null, row, status = 404;
     if (slug.success) {
       let timer;
       try {
-        const row = await Promise.race([getProject(slug.data), new Promise((_, reject) => {
+        row = await Promise.race([getProject(slug.data), new Promise((_, reject) => {
           timer = setTimeout(() => reject(new Error('Project lookup timed out')), lookupTimeoutMs);
         })]);
         card = projectCard(row);
@@ -36,7 +38,9 @@ export function projectShareHandler({ getProject = lookup, lookupTimeoutMs = 350
       res.setHeader('Vercel-CDN-Cache-Control', 'public, s-maxage=60');
     } else res.setHeader('X-Robots-Tag', 'noindex, nofollow');
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
-    res.status(status).end(req.method === 'HEAD' ? undefined : renderShareDocument(projectShell, card));
+    const selectedCollection = Boolean(isFeaturedShare(url.searchParams.get('project')) && !pathSlug);
+    const design = card && caseStudyFor(row) && getDocument(selectedCollection ? '/' : '/projects/' + slug.data);
+    res.status(status).end(req.method === 'HEAD' ? undefined : renderShareDocument(design || projectShell, card));
   };
 }
 

@@ -2,14 +2,15 @@ import { access, copyFile, mkdir, readFile, unlink, writeFile } from 'node:fs/pr
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { staticCard, staticPaths } from '../shared/share-cards.js';
+import { approvedDocument } from '../shared/approved-documents.js';
 import { projectEntry, renderShareDocument } from '../shared/share-document.js';
 
-export async function writeSharePages(dir) {
+export async function writeSharePages(dir, { useApproved = false } = {}) {
   const index = join(dir, 'index.html'), shell = await readFile(index, 'utf8'), target = join(dir, 'share-pages');
   await mkdir(target, { recursive: true });
   await writeFile(join(target, 'shell.html'), renderShareDocument(shell, null));
   for (const path of staticPaths) {
-    const html = renderShareDocument(shell, staticCard(path));
+    const html = renderShareDocument(useApproved ? approvedDocument(path) ?? shell : shell, staticCard(path));
     await writeFile(join(target, (path.slice(1) || 'home') + '.html'), html);
     if (path === '/') await writeFile(index, html);
   }
@@ -40,5 +41,9 @@ export async function prepareVercelRoot(dir) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url) && process.argv.includes('--vercel')) {
-  await prepareVercelRoot('dist');
+  const shell = await readFile(join('dist', 'share-pages', 'shell.html'), 'utf8');
+  const target = 'dist';
+  await writeFile(join(target, 'index.html'), shell);
+  await writeSharePages(target, { useApproved: true });
+  await prepareVercelRoot(target);
 }

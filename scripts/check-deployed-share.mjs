@@ -6,6 +6,7 @@ import { art, isFeaturedShare, origin, projectCard, socialTags, staticCard, stat
 import { projectEntry } from '../shared/share-document.js';
 
 const site = new URL(process.argv[2] || origin).origin;
+const requireApproved = process.argv.includes('--require-approved');
 const decode = s => s.replace(/&(amp|lt|gt|quot|#39);/g, (_, k) => ({amp:'&',lt:'<',gt:'>',quot:'"','#39':"'"})[k]);
 const get = (path, agent = 'Portfolio release check') => fetch(new URL(path, site), {
   headers: { 'user-agent': agent }, redirect: 'manual', signal: AbortSignal.timeout(18_000),
@@ -13,6 +14,9 @@ const get = (path, agent = 'Portfolio release check') => fetch(new URL(path, sit
 async function cardAt(path, card, agent) {
   const res = await get(path, agent); assert.equal(res.status, 200, `HTTP ${res.status}`);
   const head = (await res.text()).split('</head>')[0];
+  if (requireApproved && (!path.startsWith('/projects/') || Object.hasOwn(art, path.slice('/projects/'.length)))) {
+    assert.ok(head.includes('<meta name="portfolio-design" content="approved-motion-color-v72">'), 'Approved design not served');
+  }
   const tags = new Map(); const canon = [];
   for (const [tag] of head.matchAll(/<(?:meta|link)\b[^>]*>/gi)) {
     const attrs = Object.fromEntries([...tag.matchAll(/\b([\w:-]+)="([^"]*)"/g)].map(([,k,v]) => [k,decode(v)]));

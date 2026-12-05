@@ -1,0 +1,44 @@
+/* Keep the same central click point as the solid dot opens into a ring. */
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  html {
+    --portfolio-point: url("/approved-assets/assets/cursors/ink-dot.svg") 16 16, url("/approved-assets/assets/cursors/ink-dot.png") 16 16, default;
+    --portfolio-activate: url("/approved-assets/assets/cursors/copper-ring.svg") 16 16, url("/approved-assets/assets/cursors/copper-ring.png") 16 16, pointer;
+    cursor: var(--portfolio-point);
+  }
+  body { cursor: var(--portfolio-point); }
+  html body :is(a[href], button, summary, select, label:has(input[type="radio"]), [role="button"]):not(:disabled):not([aria-disabled="true"]):not(.rl-portrait *) { cursor: var(--portfolio-activate); }
+  html body :is(input:not([type]), input:is([type="text"],[type="email"],[type="search"],[type="url"],[type="password"]), textarea, [contenteditable="true"], .search-label) { cursor: text; }
+  html body :is(input[type="range"],[draggable="true"]) { cursor: grab; }
+  html body :is(input[type="range"],[draggable="true"]):active { cursor: grabbing; }
+  html body :is(button:disabled,[aria-disabled="true"]) { cursor: not-allowed; }
+  html body [aria-busy="true"] { cursor: progress; }
+  html body :is(.rl-portrait, .rl-portrait *, .rl-cv-paper, .rl-cv-paper iframe) { cursor: auto; }
+  html body .rl-portrait :is(button,summary) { cursor: pointer; }
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  html:not([data-calm="true"]) body[data-edition="color"] .rl-name { animation: portfolio-intro-rise 340ms cubic-bezier(.2,.75,.22,1) both; }
+  html:not([data-calm="true"]) body[data-edition="color"] .rl-bio { animation: portfolio-intro-rise 410ms cubic-bezier(.2,.75,.22,1) 40ms both; }
+  html:not([data-calm="true"]) body[data-edition="color"] .rl-record [role="tabpanel"]:not([hidden]) { animation: portfolio-record-in 180ms ease-out both; }
+  @keyframes portfolio-intro-rise {
+    from { transform: translateY(7px); opacity: .86; }
+    to { transform: none; opacity: 1; }
+  }
+  @keyframes portfolio-record-in {
+    from { opacity: .83; transform: translateY(3px); }
+    to { opacity: 1; transform: none; }
+  }
+  html:not([data-calm="true"]) :is(.lb-index nav a > span:nth-child(2), .lb-index nav a > i, body[data-view="gallery"] .work-copy) {
+    transition: transform 210ms cubic-bezier(.2,.72,.23,1);
+  }
+  html:not([data-calm="true"]) .lb-index nav a:is(:hover,:focus-visible) > span:nth-child(2),
+  html:not([data-calm="true"]) body[data-view="gallery"] .work:is(:hover,:focus-visible) .work-copy { transform: translateX(3px); }
+  html:not([data-calm="true"]) .lb-index nav a:is(:hover,:focus-visible) > i { transform: translate(2px,-2px); }
+  @supports (animation-timeline: scroll()) {
+    html:not([data-calm="true"]) body:has(.pr-reader, #reader:not([hidden]))::after {
+      position: fixed; content: ''; inset: 0 0 auto; height: 3px; z-index: 5; pointer-events: none;
+      background: #a65c38; transform: scaleX(0); transform-origin: left;
+      animation: portfolio-reading-progress 1s linear both; animation-timeline: scroll(root block);
+    }
+    @keyframes portfolio-reading-progress { to { transform: scaleX(1); } }
+  }
+}

@@ -41,7 +41,7 @@ test('all public static entries have a single canonical and a complete initial s
     assert.equal(property(html,'twitter:image'), property(html,'og:image'));
     assert.equal(property(html,'twitter:card'), 'summary_large_image');
     assert.equal(property(html,'robots'),'index, follow');
-    assert.match(html, /<script type="module"[^>]*src="\/assets\//);
+    assert.match(html, /<script type="module"[^>]*src="\/(?:approved-assets|assets)\//);
     assert.ok(html.includes('<link rel="canonical" href="' + origin + path + '">'));
   }
   const base = await file('share-pages/shell.html');
@@ -62,12 +62,15 @@ test('the shipped API queries only public projects; title, canonical and a uniqu
       for (const slug of Object.keys(art)) {
         const urls = ['/projects/' + slug + '?utm_source=feed&slug=wrong&shareProject=other', '/api?shareProject='+slug];
         if (['jobpilot-ai','lobby','construction-project-management-accounting-system'].includes(slug)) urls.push('/?other=1&project='+slug, '/api/share/'+slug+'?slug=wrong');
-        let baseline;
+        const baselines = new Map();
         for(const path of urls) for(const agent of bots) {
           const res = await fetch(host+path,{headers:{'user-agent':agent}});
           assert.equal(res.status,200); assert.match(res.headers.get('content-type'),/text\/html/);
           const html=await res.text(), url=origin+'/projects/'+slug, src=property(html,'og:image');
-          assert.ok(html.includes('src="'+projectEntry.js+'"') && html.includes('href="'+projectEntry.css+'"'));
+          const selection = path.startsWith('/?');
+          assert.match(html, /\/approved-assets\//);
+          if (selection) assert.match(html, /Featured Collection/);
+          else assert.ok(html.includes('<meta name="study-slug" content="'+slug+'"'));
           assert.equal(property(html,'og:title'),art[slug].lines.join(' ')+' | Mahmoud Hussein Abdul Ghani');
           assert.ok(property(html,'og:description').length>35);
           assert.equal(property(html,'og:description'),property(html,'twitter:description'));
@@ -78,7 +81,8 @@ test('the shipped API queries only public projects; title, canonical and a uniqu
           assert.equal(property(html,'og:image:width'),'1200'); assert.equal(property(html,'og:image:height'),'630');
           assert.equal(property(html,'og:image:alt'),property(html,'twitter:image:alt'));
           assert.ok(property(html,'og:image:alt').length>24); images.add(src);
-          if(baseline) assert.equal(html,baseline); baseline=html;
+          if(baselines.has(selection)) assert.equal(html,baselines.get(selection));
+          else baselines.set(selection,html);
         }
       }
       assert.equal(images.size,8); assert.equal(new Set(queries).size,8);

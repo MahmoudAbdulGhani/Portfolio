@@ -1,0 +1,156 @@
+<!doctype html><html lang="en"><head><meta name="study-slug" content="lobby"><meta name="portfolio-design" content="approved-motion-color-v72"><!--share:start--><!--share:end--><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>@font-face{font-family:N;src:url('/approved-assets/assets/Newsreader-official.woff2') format('woff2');font-display:swap;font-weight:200 800}@font-face{font-family:S;src:url('/approved-assets/assets/SourceSans3-official.woff2') format('woff2');font-display:swap;font-weight:200 900}
+:root{--night:#171e23;--slate:#222d2c;--warm:#f3efe4;--mint:#d1e1b8;--green:#3b5744;--ink:#202b29}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--warm);color:var(--ink);font:400 1.07rem/1.48 S,sans-serif}a{color:inherit;text-underline-offset:.24em}a:focus-visible,button:focus-visible,[tabindex="0"]:focus-visible{outline:2px solid currentColor;outline-offset:4px}button{font:inherit;cursor:pointer}img{display:block;width:100%;height:auto}h1,h2,h3,figure,p{margin:0}h1,h2,h3{font-family:N,Georgia,serif;font-weight:490;line-height:.99;letter-spacing:-.04em}.shell{width:min(100% - 2 * clamp(1rem,5vw,5rem),81rem);margin:auto}.skip{position:absolute;z-index:9;top:.65rem;left:1rem;padding:.5rem 1rem;background:#fff;transform:translateY(-180%)}.skip:focus{transform:none}
+.head{background:#161e22;color:#f5f1e8;border-bottom:1px solid #64716b}.mast{display:flex;justify-content:space-between;align-items:center;gap:.45rem 1rem;flex-wrap:wrap;min-height:65px;padding-block:.4rem}.brand{display:flex;align-items:center;gap:.6rem;min-height:44px;text-decoration:none}.brand strong{font-size:1rem;line-height:1.05}.brand small{display:block;color:#c7d0c9;font-weight:400;margin-top:.2rem;font-size:.79rem}.ma{display:grid;place-items:center;width:36px;height:36px;border:1px solid #7f8c7f;color:var(--mint);font-weight:700}.mast nav{display:flex;gap:clamp(.8rem,3vw,2rem);flex-wrap:wrap}.mast nav a,.mast>a:not(.brand){display:inline-flex;align-items:center;min-height:44px;font-weight:640}.mast nav a{text-decoration:none;position:relative}.mast a[aria-current]{color:var(--mint)}.mast a[aria-current]::after{content:'';position:absolute;left:0;right:0;bottom:.18rem;height:2px;background:currentColor}
+.hero{overflow:hidden;color:var(--warm);background:radial-gradient(ellipse at 76% 23%,#56684d 0%,#364942 27%,#263630 42%,#1b2426 67%,#191f25 100%)}.hero-inner{position:relative;display:grid;grid-template-columns:minmax(0,1.36fr) minmax(0,1fr);align-items:center;min-height:clamp(430px,40vw,620px);padding-block:clamp(2rem,4.6vw,4.75rem) 0}.hero-copy{position:relative;z-index:2}.kicker{letter-spacing:.115em;text-transform:uppercase;font-size:.81rem;line-height:1.3;font-weight:730;color:var(--green)}.hero .kicker{color:var(--mint);margin-bottom:1.15rem}.kicker i{display:inline-block;width:19px;height:1px;margin-right:.4rem;vertical-align:middle;background:currentColor}.hero h1{font-size:clamp(3rem,7.55vw,7.9rem);line-height:.84;letter-spacing:-.062em}.hero h1 em{color:var(--mint)}.lede{font-size:clamp(1.07rem,1.7vw,1.36rem);line-height:1.45;color:#e0e5d8;max-width:34ch;margin-top:1rem}.hero-cta{display:inline-flex;align-items:center;margin-top:1.1rem;min-height:46px;padding:.44rem .88rem;background:var(--mint);color:#24372a;font-weight:750;text-decoration:none}.hero-cta:hover{background:#e1ebd6}.art{position:relative;isolation:isolate;min-width:0;align-self:stretch;display:grid;place-items:center}.art-plane{position:absolute;inset:12% -13% 3% -9%;background:repeating-linear-gradient(156deg,transparent 0,transparent 36px,#d0e4c40e 37px,#d0e4c40e 38px);mask-image:radial-gradient(ellipse,#000 35%,transparent 79%)}.art img{position:relative;width:min(100%,510px);filter:drop-shadow(11px 24px 17px #131c16ba)}.role{grid-column:1/-1;z-index:1;border-top:1px solid #839081;margin-top:clamp(1.1rem,2.9vw,2.65rem);display:grid;grid-template-columns:1.5fr 1fr;gap:.65rem 2rem;padding:.82rem 0}.role p{display:flex;align-items:baseline;gap:.5rem 1rem;flex-wrap:wrap}.role b{color:var(--mint);font-size:.87rem}.role span{color:#ecede2}
+.record{padding-block:clamp(2.1rem,4.8vw,4.75rem);background:var(--warm)}.record-head{display:grid;grid-template-columns:1.25fr .75fr;gap:.65rem 2.5rem;align-items:end;margin-bottom:1.25rem}.record-head>p{max-width:42ch;color:#4d5851}.record h2,.support h2,.decision h2{font-size:clamp(2.45rem,4.7vw,4.95rem);max-width:22ch}.record .kicker,.support .kicker,.decision .kicker{margin-bottom:.75rem}.workbench{border:1px solid #586c5b;background:#dce5d2;box-shadow:0 15px 33px #3a4a382b}.toolbar{background:#24352c;color:#f7f5e9;display:flex;justify-content:space-between;align-items:center;gap:.35rem 1rem;flex-wrap:wrap;padding:.45rem .65rem}.toolbar>a{min-height:44px;display:inline-flex;align-items:center;color:#dbeabf;font-weight:675}.switcher{display:flex;gap:.3rem;flex-wrap:wrap}.switcher button{min-height:44px;border:1px solid transparent;background:transparent;color:#f3f3e6;padding:.2rem .65rem;font-weight:620}.switcher button:hover{border-color:#a4bf9b}.switcher button[aria-pressed=true]{border-color:var(--mint);background:#d4e4bd;color:#26392a}.plate{display:grid;grid-template-columns:minmax(0,2.18fr) minmax(13rem,.8fr);gap:clamp(.65rem,1.9vw,1.6rem);padding:clamp(.5rem,1.15vw,1rem)}.capture{position:relative;overflow:hidden;align-self:start;background:#b8cdbf;border:1px solid #728877}.capture img{aspect-ratio:1.86;object-fit:cover;object-position:top}.callout{position:absolute;border:2px solid #203f29;box-shadow:0 0 0 2px #fcfde6;pointer-events:none;background:#d4ebb129;opacity:0;transition:opacity .26s}.callout.finance{left:38.7%;top:39%;width:39.3%;height:24%}.callout.advisor{left:67.25%;top:65.5%;width:30.5%;height:31%}.workbench[data-mode=finance] .finance,.workbench[data-mode=advisor] .advisor{opacity:1}.annotation{align-self:start;min-width:0;padding:.8rem .85rem 1rem;background:#f7f5eb;border-left:3px solid #627e59}.annotation .tag{display:block;text-transform:uppercase;font-size:.8rem;letter-spacing:.09em;color:#3d6544;font-weight:730;margin-bottom:.65rem}.annotation h3{font-size:clamp(1.75rem,2.8vw,2.9rem);margin-bottom:.5rem}.annotation p{color:#465046}.annotation :is([data-note],[hidden])+[data-note]:not([hidden]){margin-top:.45rem}
+.decision{background:#263732;color:#fbf5e8;padding-block:clamp(2.3rem,5vw,4.8rem)}.decision-grid,.logic{display:grid;grid-template-columns:1.2fr .8fr;gap:1.45rem clamp(1.5rem,5vw,5rem);align-items:start}.decision .kicker{color:#d1e1b8}.rule-book{border-top:1px solid #8c9a8b}.rule-book p{border-bottom:1px solid #8c9a8b;padding:.65rem 0}.rule-book b{display:block;color:#d2e6c2}.rule-book span{color:#e6eee0}
+.support{padding-block:clamp(2.25rem,5vw,4.75rem)}.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-block:1.1rem .8rem}.gallery a{display:block;border:1px solid #a9b7a7;background:#e0e8d7;text-decoration:none}.gallery img{object-fit:contain;height:clamp(9rem,23vw,19rem);padding:.48rem}.gallery span{display:block;padding:.65rem .75rem;background:#fff9ee;font-weight:700}.gallery a:hover span{text-decoration:underline}.team{color:#505a53;font-size:.93rem}
+dialog{border:1px solid #8b9890;background:var(--night);color:#fffaee;padding:0;width:min(100% - 1rem,76rem);height:min(100dvh - 1rem,55rem);max-width:none;max-height:none}dialog::backdrop{background:#111921e9}dialog[open]{display:flex;flex-direction:column}.dialog-top{display:flex;align-items:center;gap:.35rem .65rem;flex-wrap:wrap;border-bottom:1px solid #78867c;padding:.5rem .65rem}.dialog-top strong{margin-right:auto}.dialog-top button{min-height:44px;color:inherit;background:transparent;border:1px solid #929d95;padding:0 .6rem}.screen{overflow:auto;min-height:0;flex:1;padding:.45rem;overscroll-behavior:contain}.screen img{height:auto;width:auto;max-height:100%;max-width:100%;margin:auto;object-fit:contain}.screen[data-actual] img{max-height:none;max-width:none}html:has(dialog[open]){overflow:hidden}
+@media(prefers-reduced-motion:no-preference){.art img{animation:stage .85s cubic-bezier(.2,.7,.2,1) both}.annotation [data-note]:not([hidden]){animation:read .25s ease-out both}@keyframes stage{from{opacity:.52;transform:translate(10px,16px) scale(.98)}to{opacity:1;transform:none}}@keyframes read{from{opacity:.62;transform:translateY(4px)}to{opacity:1;transform:none}}}@media(prefers-reduced-motion:reduce){.callout{transition:none}}
+@media(max-width:50rem){.hero-inner{grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);min-height:0}.hero h1{font-size:clamp(2.9rem,8.7vw,5rem)}.role p{display:block}.role b{display:block}.record-head,.logic{grid-template-columns:1fr}.plate{grid-template-columns:1fr}.annotation h3{font-size:2rem}}
+@media(max-width:37rem){.hero-inner{display:block;padding-block:1.35rem 0}.hero .kicker{margin-bottom:.75rem}.hero h1{font-size:clamp(3.1rem,12vw,4.5rem);line-height:.85}.hero .lede{margin-top:.7rem}.hero-cta{margin-top:.65rem}.art{position:absolute;right:-5%;bottom:4.25rem;width:32%;opacity:.57}.role{display:grid;grid-template-columns:1fr;margin-top:1.25rem;position:relative;max-width:100%;gap:.35rem;background:linear-gradient(90deg,#1f2a24d9 30%,transparent 90%)}.role p,.role b{display:block}.mast nav{width:100%;gap:.75rem}.mast{gap:0}.gallery{grid-template-columns:1fr}.switcher button{font-size:.91rem;padding:.2rem .42rem}.toolbar{gap:0}.dialog-top strong{flex:1 0 100%}}
+
+:root{--night:#151624;--warm:#f3efe8;--mint:#d9d7fb;--green:#4e467c;--ink:#25233c}
+.skip{color:#25233c}.head{background:#171929;border-color:#5c5974}.brand small{color:#cccce0}.ma{border-color:#777395}.hero{background:radial-gradient(ellipse at 76% 26%,#555477 0%,#41415e 27%,#2e304b 49%,#22263d 68%,#1c2033 100%)}.hero h1{font-size:clamp(5rem,10.7vw,10.5rem);letter-spacing:-.056em}.hero h1 em{font-style:normal}.hero .lede{color:#e7e5f5}.hero-cta{color:#2b2447}.hero-cta:hover{background:#edeaff}.art-plane{background:repeating-linear-gradient(151deg,transparent 0,transparent 36px,#dcddfa15 37px,#dcddfa15 38px)}.art img{filter:drop-shadow(11px 24px 17px #151628b0)}.role{border-top-color:#8a87a5}.role span{color:#edecf6}
+.record-head>p{color:#55516b}.workbench{border-color:#535373;background:#dcdcec;box-shadow:0 15px 33px #2b294424}.toolbar{padding:.42rem .54rem;background:#252638}.switcher button{color:#f4f2fc;display:inline-flex;align-items:center;gap:.4rem;white-space:nowrap}.switcher button span{opacity:.74;font-size:.77em;letter-spacing:.05em;font-variant-numeric:tabular-nums}.switcher button:hover{border-color:#a8a2ca}.switcher button[aria-pressed=true]{background:#d9d7fb;border-color:#d9d7fb;color:#2b2447}.plate{align-items:start}.capture{background:#1b1b2b;border-color:#737391;margin:0}.capture img{aspect-ratio:auto;object-fit:contain;height:auto}.capture.invite{display:grid;place-items:center;padding:clamp(.72rem,2vw,1.6rem);background:radial-gradient(ellipse at 50% 35%,#363550,#1d1d2c 76%)}.capture.invite img{max-height:365px;width:auto;max-width:100%;object-fit:contain;border:1px solid #636182;box-shadow:0 10px 25px #10101a90}.annotation{background:#faf7f2;border-left-color:#766fa4}.annotation .tag,.rule-book b{color:#5b4b82}.annotation p,.team{color:#55516a}.annotation .detail-link{margin-top:.8rem}.detail-link a{display:inline-flex;align-items:center;min-height:44px;font-weight:730;color:#4b3d78}
+.decision{background:#29293f}.decision .kicker,.rule-book b{color:#d9d7fb}.rule-book,.rule-book p{border-color:#807d9c}.rule-book span{color:#e7e6ef}.gallery a{border-color:#b6b0ce;background:#202134}.gallery span{background:#faf7f2}.screen img{display:block;width:auto;height:auto;max-height:100%;max-width:100%}
+@media(prefers-reduced-motion:no-preference){.plate:not([hidden]){animation:read .3s ease-out both}}
+@media(max-width:50rem){.hero h1{font-size:clamp(4.6rem,11vw,7rem)}.capture.invite img{max-height:310px}}
+@media(max-width:37rem){.role{background:linear-gradient(90deg,#222238eb 30%,transparent 95%)}.art{width:37%;right:-5%;bottom:5rem;opacity:.77}.mast nav{justify-content:space-between;gap:.25rem .6rem}.mast nav a{font-size:.97rem}.switcher{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.25rem}.switcher button{justify-content:center;gap:.22rem;min-width:0;white-space:normal;text-align:center;line-height:1.14;padding:.25rem .12rem}.switcher button span{display:none}}
+
+/* Keep the Signature cover's title–sculpture composition on narrow phones. */
+@media(max-width:37rem){
+  .hero .hero-inner{
+    --cover-gap:clamp(.4rem,2vw,.8rem);
+    display:grid;grid-template-columns:minmax(0,1.13fr) minmax(0,1fr);
+    grid-template-rows:auto auto auto auto auto;
+    gap:.68rem var(--cover-gap);align-items:center;container-type:inline-size;
+    padding-block:1.35rem 0;
+  }
+  .hero .hero-copy{display:contents}
+  .hero .hero-copy .kicker{grid-area:1/1/2/3;margin:0}
+  .hero .hero-copy h1{
+    grid-area:2/1/3/2;min-width:0;font-size:clamp(2.75rem,15.1vw,5.55rem);
+    line-height:.88;overflow-wrap:normal;margin:0
+  }
+  @supports(font-size:1cqi){
+    .hero .hero-copy h1{font-size:clamp(2.75rem,16.75cqi,5.55rem)}
+  }
+  .hero .art{
+    grid-area:2/2/3/3;position:relative;inset:auto;width:100%;margin:0;
+    opacity:1;align-self:center;justify-self:end;min-width:0;
+  }
+  .hero .art img{width:100%;height:auto;filter:drop-shadow(3px 6px 5px #131c1666)}
+  .hero .art-plane{inset:-20% -15% -20% -10%}
+  .hero .hero-copy .lede{grid-area:3/1/4/3;margin:0;max-width:40ch}
+  .hero .hero-copy .hero-cta{grid-area:4/1/5/3;margin:0;justify-self:start}
+  .hero .role{grid-area:5/1/6/3;background:none;margin-top:.45rem;min-width:0}
+}
+
+/* Original Collection wordmark, kept in the original portfolio colors. */
+@font-face{font-family:'Portfolio Manrope';src:url('/approved-assets/assets/header/manrope-latin-700-normal.woff2') format('woff2');font-weight:700;font-display:swap}
+.brand .portfolio-wordmark{display:inline-block;position:relative;flex:none;font:700 1.9375rem/1 'Portfolio Manrope',Manrope,Arial,sans-serif;color:#f5efe4;letter-spacing:-.375rem;padding-right:.3125rem;white-space:nowrap;text-transform:none}
+.brand .portfolio-wordmark-dot{position:absolute;top:1.0625rem;right:0;width:.25rem;height:.25rem;background:#e6a47e}
+@media(max-width:719px){.brand .portfolio-wordmark{font-size:1.8125rem}}
+@media(forced-colors:active){.brand .portfolio-wordmark-dot{background:LinkText;forced-color-adjust:none}}
+footer .all-projects-return{min-height:44px;display:inline-flex;align-items:center}footer .mast{flex-wrap:wrap}
+/* Case study: keep the CV route with the contribution, not in the project nav. */
+.hero .role .case-contribution{display:block;min-width:0}
+.hero .role .case-contribution-head{display:flex;align-items:center;gap:0 .85rem;flex-wrap:wrap;color:var(--mint)}
+.hero .role .case-cv-link{display:inline-flex;align-items:center;min-height:32px;padding-inline:4px;color:var(--mint);font-size:.87rem;font-weight:650;text-underline-offset:.22em;text-decoration-thickness:1px}
+.hero .role .case-cv-link:hover{text-decoration-thickness:2px}
+.hero .role .case-cv-link:focus-visible{outline-offset:2px}
+@media(pointer:coarse){.hero .role .case-cv-link{min-height:44px}}
+
+/* Fit all three full project names at 320px without making their targets smaller. */
+@media (max-width:360px){
+  .head .mast{width:calc(100% - 20px)}
+  .head .mast nav[aria-label="Signature case studies"]{column-gap:.25rem;row-gap:0;justify-content:space-between}
+  .head .mast nav[aria-label="Signature case studies"] a{white-space:nowrap;min-inline-size:44px;min-block-size:44px;justify-content:center}
+}
+</style><script type="module" src="/approved-assets/bridge/projects--lobby-1.mjs"></script></head>
+<body>
+<a href="#main" class="skip">Skip to case study</a>
+<header class="head">
+  <div class="shell mast">
+    <a class="brand" href="/"><span class="portfolio-wordmark" aria-hidden="true">MA<span class="portfolio-wordmark-dot"></span></span><strong>Mahmoud Abdul Ghani<small>Full-Stack Software Engineer</small></strong></a>
+    <nav aria-label="Signature case studies"><a href="/projects/jobpilot-ai">JobPilot AI</a><a href="/projects/construction-project-management-accounting-system">Cedar Construction</a><a href="/projects/lobby" aria-current="page">Lobby</a></nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <section class="hero">
+    <div class="shell hero-inner">
+      <div class="hero-copy">
+        <p class="kicker"><i aria-hidden="true"></i> Featured case study / Real-time collaboration</p>
+        <h1><em>Lobby</em></h1>
+        <p class="lede">Join with a link. Start a call when you’re ready.</p>
+        <a class="hero-cta" href="#record">Follow a guest through Lobby</a>
+      </div>
+      <figure class="art"><div class="art-plane"></div><img src="/approved-assets/collection/media/ribbons.webp" width="680" height="680" alt="The interwoven Lobby ribbon sculpture from the Collection"></figure>
+      <div class="role"><p class="case-contribution"><span class="case-contribution-head"><b>My contribution</b><a class="case-cv-link" href="/profile">Profile &amp; CV</a></span><span>Guest invitations, signed-in access, validation and Supabase-backed services</span></p><p><b>Built with</b><span>Angular · NestJS · Supabase · LiveKit</span></p></div>
+    </div>
+  </section>
+  <section class="record" id="record" aria-labelledby="record-heading">
+    <div class="shell">
+      <div class="record-head"><div><p class="kicker">The product / Guest room access</p><h2 id="record-heading">From invitation to call.</h2></div><p>Follow the same route a guest takes. The invitation gets someone to the room; permission to call is checked separately.</p></div>
+      <div class="workbench" data-mode="invite">
+        <div class="toolbar">
+          <div class="switcher" role="group" aria-label="Guest journey steps">
+            <button type="button" data-mode-button="invite" aria-pressed="true" aria-controls="journey-invite"><span aria-hidden="true">01</span> Invitation</button>
+            <button type="button" data-mode-button="enter" aria-pressed="false" aria-controls="journey-enter"><span aria-hidden="true">02</span> Room entry</button>
+            <button type="button" data-mode-button="call" aria-pressed="false" aria-controls="journey-call"><span aria-hidden="true">03</span> Audio call</button>
+          </div>
+        </div>
+        <article class="plate" data-step="invite" id="journey-invite">
+          <figure class="capture invite">
+            <img src="/approved-assets/projects/plates/invite.webp" width="670" height="790" alt="Lobby’s Share room dialog with a QR code and a copyable invitation link" decoding="async">
+          </figure>
+          <div class="annotation">
+            <span class="tag">01 / Captured example</span><h3>Share the way in.</h3>
+            <p>A host can copy a temporary room link or share the QR code. Neither option starts a call.</p>
+            <p class="detail-link"><a href="/approved-assets/projects/plates/invite.webp" data-screen="Lobby · Captured invitation dialog">Open full screen</a></p>
+          </div>
+        </article>
+        <article class="plate" data-step="enter" id="journey-enter">
+          <figure class="capture"><img src="/approved-assets/projects/gallery/lobby-5.webp" width="1920" height="873" alt="Lobby guest entrance with fields for joining by room code or creating a temporary room" loading="lazy" decoding="async"></figure>
+          <div class="annotation">
+            <span class="tag">02 / Guest room</span><h3>Validate room access.</h3>
+            <p>Guests can join with a room code. The Angular form and NestJS API share a Zod schema for the room name, capacity and expiry.</p>
+            <p class="detail-link"><a href="/approved-assets/projects/gallery/lobby-5.webp" data-screen="Lobby · Guest room entrance">Open full screen</a></p>
+          </div>
+        </article>
+        <article class="plate" data-step="call" id="journey-call">
+          <figure class="capture"><img src="/approved-assets/projects/gallery/lobby-2.webp" width="1919" height="863" alt="Lobby room interior with the Start audio call control and room chat" loading="lazy" decoding="async"></figure>
+          <div class="annotation">
+            <span class="tag">03 / Call access</span><h3>Request permission separately.</h3>
+            <p>Joining leaves the audio off. Once a guest chooses to start a call, the API grants permission separately.</p>
+            <p class="detail-link"><a href="/approved-assets/projects/gallery/lobby-2.webp" data-screen="Lobby · Audio controls and room chat">Open full screen</a></p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section class="decision">
+    <div class="shell logic">
+      <div><p class="kicker">The engineering decision</p><h2>A room invitation is not a call permission.</h2></div>
+      <div class="rule-book">
+        <p><b>Invitation</b><span>Take a guest to the entrance for a particular room.</span></p>
+        <p><b>Room access</b><span>Validate admission separately from the decision to start audio.</span></p>
+        <p><b>Call access</b><span>Request permission when the guest chooses the call action.</span></p>
+      </div>
+    </div>
+  </section>
+  <section class="support">
+    <div class="shell">
+      <p class="kicker">Product screenshots</p><h2>What guests can do inside.</h2>
+      <div class="gallery">
+        <a href="/approved-assets/projects/gallery/lobby-3.webp" data-screen="Lobby · Community chat"><img src="/approved-assets/projects/gallery/lobby-3-thumb.webp" width="420" height="190" alt="Lobby’s community chat with channels and messages" loading="lazy" decoding="async"><span>Community chat</span></a>
+        <a href="/approved-assets/projects/gallery/lobby-6.webp" data-screen="Lobby · Screen sharing"><img src="/approved-assets/projects/gallery/lobby-6-thumb.webp" width="420" height="191" alt="Lobby showing a team member presenting their screen" loading="lazy" decoding="async"><span>Screen sharing</span></a>
+      </div>
+      <p class="team">Team project. I helped build room access and invitations; the team delivered audio and screen sharing with LiveKit.</p>
+    </div>
+  </section>
+</main>
+<footer class="head"><div class="shell mast"><span>Lobby / Signature case study</span><a href="/">Back to the Collection</a><a class="all-projects-return" href="/projects#spot-lobby">Back to Projects</a></div></footer>
+<dialog aria-labelledby="screen-caption"><div class="dialog-top"><strong id="screen-caption"></strong><button type="button" class="zoom" aria-pressed="false">Actual size</button><form method="dialog"><button value="close">Close</button></form></div><div class="screen" tabindex="0" aria-label="Scrollable full product screenshot"><img alt=""></div></dialog>
+<script type="module" src="/approved-assets/portfolio-tools/site-assistant.mjs"></script></body></html>

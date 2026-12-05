@@ -7,7 +7,7 @@
     "dev": "node scripts/dev.mjs",
     "dev:client": "vite",
     "dev:server": "npm --prefix server run dev",
-    "build": "vite build",
+    "build": "node scripts/materialize-approved-assets.mjs && vite build",
     "build:portrait-review": "vite build --mode portrait-review",
     "postinstall": "prisma generate --schema=server/prisma/schema.prisma",
     "typecheck": "tsc --noEmit",
@@ -26,8 +26,8 @@
     "preview": "vite preview",
     "dev:full": "concurrently -k -n client,server -c cyan,green \"vite\" \"npm --prefix server run dev\"",
     "preview:content": "node scripts/preview-content.mjs",
-    "dev:motion": "vite --config vite.motion-preview.config.js",
-    "build:vercel": "vite build && node scripts/build-share-pages.mjs --vercel",
+    "dev:motion": "node scripts/materialize-approved-assets.mjs && vite --config vite.motion-preview.config.js",
+    "build:vercel": "node scripts/materialize-approved-assets.mjs && vite build && node scripts/build-share-pages.mjs --vercel",
     "images:share": "node scripts/render-share-cards.mjs"
   },
   "dependencies": {

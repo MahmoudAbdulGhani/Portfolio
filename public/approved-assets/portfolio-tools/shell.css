@@ -1,0 +1,9 @@
+@font-face{font-family:RT Newsreader;src:url('/approved-assets/assets/Newsreader-official.woff2') format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:RT Source;src:url('/approved-assets/assets/SourceSans3-official.woff2') format('woff2');font-weight:200 900;font-display:swap}
+.rt-tool-links,.rt-rail-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.35rem 1.5rem}
+.rt-tool-links :is(a,button),.rt-rail-actions button,.pr-rail [data-open-portfolio-ai]{display:inline-flex;align-items:center;min-height:44px;border:0;background:transparent;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:.23em;letter-spacing:inherit;padding:0}
+.rt-tool-links :is(a,button):hover,.rt-rail-actions button:hover,.pr-rail [data-open-portfolio-ai]:hover{text-decoration-thickness:2px}
+.rt-tool-links :focus-visible,.rt-rail-actions :focus-visible,.pr-rail [data-open-portfolio-ai]:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.rt-rail-actions{justify-content:flex-end}
+.rl-details .rt-tool-links{margin-top:.5rem;color:inherit;font:500 .94rem/1.4 'RT Source',Arial,sans-serif}
+@media(max-width:38rem){.rt-rail-actions{gap:0 .85rem}.pr-rail .rt-rail-actions,.band .rt-rail-actions,.shared-rail .rt-rail-actions{flex-wrap:wrap}.rt-tool-links{gap:.25rem 1rem}}

@@ -1,0 +1,8 @@
+/* The directory and its five standard readers can also carry the selected heading. */
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  ::view-transition-group(project-heading) { animation-duration: 260ms; animation-timing-function: cubic-bezier(.21,.78,.22,1); }
+  html:not([data-calm="true"]) #zoom-view[open] { animation: project-image-open 190ms cubic-bezier(.2,.76,.24,1); }
+  html:not([data-calm="true"]) #zoom-view[open]::backdrop { animation: project-image-backdrop 160ms ease-out; }
+  @keyframes project-image-open { from { opacity: .88; transform: translateY(5px) scale(.992); } to { opacity: 1; transform: none; } }
+  @keyframes project-image-backdrop { from { opacity: 0; } to { opacity: 1; } }
+}

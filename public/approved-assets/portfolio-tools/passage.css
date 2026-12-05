@@ -1,0 +1,6 @@
+/* The step of copper below the masthead is the only shared mark on general pages. */
+@view-transition { navigation:auto; }
+:root { view-transition-name:none; }
+.mat-seam { view-transition-name:portfolio-passage; }
+::view-transition { pointer-events:none; }
+::view-transition-group(portfolio-passage) { animation-duration:160ms; }

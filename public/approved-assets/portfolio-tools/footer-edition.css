@@ -1,0 +1,13 @@
+.folio-footer{border-top:0;background:#252a3e}
+.folio-footer .folio-footer-inner{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(110px,.55fr) minmax(125px,.6fr);align-items:start;gap:clamp(20px,5vw,82px);padding-block:clamp(35px,5.2vw,85px)}
+.folio-footer .folio-footer-inner:before{width:calc(100% - 2 * var(--footer-gutter));height:1px;background:#737386}
+.folio-footer .folio-signature,.folio-footer .folio-links{grid-column:auto;grid-row:auto}
+.folio-footer .folio-invitation{padding:0 0 .05em;font-size:clamp(3.25rem,6.1vw,6.7rem);line-height:.92;letter-spacing:-.06em}
+.folio-invitation span{background:linear-gradient(currentColor,currentColor) left bottom / 0 1px no-repeat;padding-bottom:.12em}
+.folio-footer .folio-byline{margin:.8rem 0 0}
+.folio-footer .folio-links{border-top:1px solid #6b6f80;padding:.7rem 0 0}
+.folio-footer .folio-links>span{color:#f7c09b;font-size:.78rem;letter-spacing:.065em}
+@media(prefers-reduced-motion:no-preference){.folio-invitation span{transition:background-size .22s ease-out}}
+.folio-invitation:is(:hover,:focus-visible) span{background-size:100% 1px}
+@container folio-end (max-width:44em){.folio-footer .folio-footer-inner{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 15px}.folio-footer .folio-signature{grid-column:1/-1;margin-bottom:3px}.folio-footer .folio-invitation{font-size:clamp(2.9rem,10vw,4.5rem)}}
+@container folio-end (max-width:18em){.folio-footer .folio-footer-inner{grid-template-columns:1fr}.folio-footer .folio-signature{grid-column:1}}

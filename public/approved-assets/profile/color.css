@@ -1,0 +1,128 @@
+/* This sheet is loaded only by the optional color study. */
+body[data-edition="color"] {
+  --rl-paper: var(--material-paper,#f5f0e6);
+  --rl-ink: #272c3d;
+  --rl-night: var(--material-night,#252a3e);
+  --rl-moss: #353d53;
+  --rl-copper: #8c452d;
+  --rl-rule: #cbbdab;
+  --study-indigo: var(--material-night,#252a3e);
+  --study-cream: #faf1de;
+  --study-copper: #ffc29a;
+  --study-silver: #d6dae5;
+}
+
+.rl-light {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(108deg, #343b52 9%, #7b8190 29%, #e5ab82 47%, #bc7755 56%, #525971 75%, #2a3045 94%);
+}
+.rl-profile { padding: 0 0 2rem; }
+.rl-hero {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: clamp(1.8rem,2.7vw,2.9rem) max(var(--rl-gutter),calc((100% - 87rem)/2)) clamp(1.1rem,1.4vw,1.35rem);
+  color: var(--study-cream);
+  border-bottom: 3px solid #bd8a68;
+  background-color: var(--study-indigo);
+  background-image: linear-gradient(119deg, #252a3e 0% 61%, #2c3249 61.07% 73%, #454a61 73.08% 73.22%, #33394f 73.29% 100%);
+}
+.rl-name .rl-role {
+  display: flex; align-items: center; gap: .65em;
+  color: var(--study-silver); font-weight: 570;
+}
+.rl-name .rl-role::before { content: ''; flex: none; width: 1.5em; height: 2px; background: currentColor; }
+.rl-name h1 { color: var(--study-cream); }
+.rl-name .rl-family { color: var(--study-copper); }
+.rl-bio .rl-intro { color: var(--study-cream); }
+.rl-bio .rl-project-link {
+  color: var(--study-silver); font-weight: 580;
+  text-decoration: underline; text-decoration-color: currentColor;
+  text-decoration-thickness: 1px; text-underline-offset: .17em;
+}
+.rl-bio .rl-project-link:is(:hover,:focus-visible) { color: #faf1de; text-decoration-thickness: 2px; }
+.rl-bio .rl-location { color: #d8dbe4; }
+.rl-hero .rl-portrait { color: #272c3d; background: var(--rl-frame); border-bottom-color: #c4845a; }
+.rl-bio .rl-details { border-color: #646b7f; color: #e8e7e5; }
+.rl-details .panel-links a { color: #e8e7e5; text-decoration-color: #bec3d1; }
+.rl-details .panel-links a:hover, .rl-bio .rl-text-link:hover { color: var(--study-copper); }
+.rl-shell .rl-download, .rl-cv .rl-download {
+  color: #252a3e; background: var(--study-copper); border-color: var(--study-copper);
+}
+/* Both actions share the same border box. Transparent fill reveals the local hero color. */
+.rl-shell .rl-actions { align-items: flex-start; column-gap: .65rem; }
+.rl-shell .rl-actions :is(.rl-download,#view-cv) {
+  box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center;
+  min-height: max(46px,2.875rem); padding: .5rem clamp(.55rem,2vw,.95rem);
+  border: 1px solid var(--study-copper); border-radius: 0;
+  font: 620 1rem/1.4 var(--rl-sans); text-decoration: none;
+}
+.rl-shell .rl-actions #view-cv { color: var(--study-cream); background-color: transparent; }
+.rl-shell .rl-actions .rl-download:is(:focus-visible,:active):not(:disabled),
+.rl-cv .rl-download:is(:focus-visible,:active):not(:disabled) { color: var(--study-copper); background: transparent; }
+.rl-shell .rl-actions #view-cv:is(:focus-visible,:active) { color: #252a3e; background: var(--study-copper); }
+@media (hover: hover) {
+  .rl-shell .rl-actions .rl-download:hover:not(:disabled), .rl-cv .rl-download:hover:not(:disabled) { color: var(--study-copper); background: transparent; }
+  .rl-shell .rl-actions #view-cv:hover { color: #252a3e; background: var(--study-copper); }
+}
+@media (forced-colors: active) {
+  .rl-shell .rl-actions :is(.rl-download,#view-cv) { border-color: ButtonText; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rl-shell .rl-actions #view-cv { transition: background-color 140ms ease-out, color 140ms ease-out; }
+}
+.rl-bio [role="alert"], .rl-cv-bar [role="alert"] { color: #ffe0c9; }
+.rl-shell .rl-bio :is(a,button):focus-visible, .rl-cv-bar :is(a,button):focus-visible {
+  outline-color: #fff1c9;
+}
+.rl-record { margin-top: clamp(1.35rem,1.75vw,1.65rem); }
+.rl-record, .rl-footer { box-sizing: border-box; width: min(87rem,calc(100% - 2 * var(--rl-gutter))); }
+.rl-record > h2 {
+  color: var(--rl-ink); font: 470 clamp(1.8rem,2.6vw,2.6rem)/1.08 var(--rl-serif);
+  letter-spacing: -.035em; margin-block-end: .85rem;
+}
+.rl-record .record-tabs { gap: .14rem clamp(.25rem,.9vw,1rem); }
+.rl-record .record-tabs button { padding-inline: clamp(.5rem,1.15vw,1.2rem); }
+.rl-record .record-tabs button[aria-selected="true"] { background: var(--rl-moss); color: var(--study-cream); }
+.rl-tab-line { background: #bb754f; }
+.rl-record .experience-record summary .disclosure-indicator { color: var(--rl-moss); }
+.rl-record .experience-record details[open] > summary .disclosure-indicator { transform: rotate(45deg); }
+.rl-cv { background: #3b4155; }
+.rl-cv-bar { color: var(--study-cream); background: var(--material-night,#252a3e); border-bottom: 2px solid #c49372; }
+.rl-cv-bar h1 { color: var(--study-cream); }
+.rl-cv .rl-cv-bar .rl-text-link { color: #d7dbe5; }
+.rl-cv .rl-cv-bar .rl-text-link:is(:hover,:focus-visible) { color: var(--study-copper); }
+.rl-cv .rl-cv-foot a { color: var(--study-cream); }
+
+@media (max-width: 719px) {
+  .rl-hero { padding-block: 1rem 1.45rem; }
+  .rl-record .record-tabs { column-gap: .2rem; }
+  .rl-record .record-tabs button { padding-inline: .5rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rl-light::after {
+    content: ''; position: absolute; inset: 0 auto 0 0; width: 32%;
+    background: linear-gradient(105deg, transparent 0%, #f8ca9b 52%, transparent 100%);
+    pointer-events: none; opacity: 0; animation: raking-light-cross 540ms ease-out 1 both;
+  }
+  @keyframes raking-light-cross {
+    0% { transform: translateX(-100%); opacity: 0; }
+    22% { opacity: .7; }
+    100% { transform: translateX(320%); opacity: 0; }
+  }
+  .rl-record .record-tabs button, .rl-shell .rl-download, .rl-cv .rl-download {
+    transition: background-color 140ms ease-out, color 140ms ease-out;
+  }
+  .rl-download > svg, .rl-record .experience-record .disclosure-indicator { transition: transform 160ms ease-out; }
+  .rl-download:active > svg { transform: translateY(2px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rl-tab-line, .rl-record .experience-record .disclosure-indicator { transition: none; }
+  .rl-download .animate-spin { animation: none; }
+}
+@media (forced-colors: active) {
+  .rl-hero, .rl-light, .rl-light::after { background-image: none; }
+  .rl-light::after { display: none; }
+  .rl-record .record-tabs button[aria-selected="true"] { outline: 2px solid Highlight; outline-offset: -3px; }
+}

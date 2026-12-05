@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en"><head><meta name="portfolio-design" content="approved-motion-color-v72"><!--share:start--><!--share:end-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:News;src:url('/approved-assets/assets/Newsreader-official.woff2') format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:Source;src:url('/approved-assets/assets/SourceSans3-official.woff2') format('woff2');font-weight:200 900;font-display:swap}
+@font-face{font-family:Manrope;src:url('/approved-assets/assets/header/manrope-latin-700-normal.woff2') format('woff2');font-weight:700;font-display:swap}
+:root{--indigo:#252a39;--paper:#f4efe5;--ink:#252b32;--muted:#504e4b;--rule:#c9bcac;--accent:#84442f;--peach:#f0b993;--light:#fff8ed}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:400 1.125rem/1.48 Source,system-ui,sans-serif}
+[hidden]{display:none!important}h1,h2,h3,p,figure{margin:0}a{color:inherit;text-underline-offset:.21em}button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid #a45936;outline-offset:4px}html{scroll-padding-top:1rem}
+.wrap{width:min(100% - 2 * clamp(1.05rem,5vw,5rem),76rem);margin-inline:auto}
+.skip{position:absolute;left:1rem;top:1rem;z-index:5;background:var(--light);color:var(--ink);padding:.5rem;transform:translateY(-180%)}.skip:focus{transform:none}
+.mast{background:var(--indigo);color:#f5efe4;border-bottom:1px solid #575560}
+.mast-inner{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:.55rem 1.25rem;flex-wrap:wrap;padding-block:.48rem}
+.brand{display:flex;align-items:center;gap:.75rem;color:#f5efe4;text-decoration:none;min-height:44px;font:700 1rem/1.12 Manrope,Arial,sans-serif}
+.brand small{display:block;color:#dad6de;font:400 .9rem/1.2 Source,sans-serif;margin-top:.17rem}
+.wordmark{display:inline-block;position:relative;flex:none;font:700 1.9375rem/1 Manrope,Arial,sans-serif;letter-spacing:-.375rem;padding-right:.3125rem}
+.wordmark i{position:absolute;top:1.0625rem;right:0;width:.25rem;height:.25rem;background:#e6a47e}
+.nav{display:flex;flex-wrap:wrap;gap:0 clamp(.45rem,1.6vw,1.4rem);align-items:center}
+.nav a{display:flex;align-items:center;min-height:44px;text-decoration:none;position:relative;font-weight:650;font-size:1.02rem;white-space:nowrap}
+.nav a[aria-current],.nav a:hover{color:var(--peach)}.nav a[aria-current]::after{content:"";position:absolute;inset:auto 0 .24rem;height:1px;background:var(--peach)}
+.kicker{display:block;text-transform:uppercase;letter-spacing:.115em;color:var(--accent);font-size:.82rem;font-weight:730}
+.hero{background:linear-gradient(112deg,#f8f3e9 18%,var(--paper) 70%,#eee6d7 100%);border-bottom:1px solid var(--rule)}
+.hero-layout{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(18rem,.82fr);gap:clamp(1.8rem,6.2vw,6.3rem);align-items:center;padding-block:clamp(2rem,5.5vw,5.25rem) clamp(2.2rem,4.9vw,4.6rem)}
+.intro h1{font:470 clamp(3.75rem,6.33vw,5.45rem)/.86 News,Georgia,serif;letter-spacing:-.064em;margin:.82rem 0 1.05rem;text-wrap:balance}
+.intro h1 span{display:block;color:var(--accent)}
+.lead{max-width:33ch;font-size:clamp(1.13rem,1.6vw,1.35rem);line-height:1.42;color:#373c44}
+.meta{display:flex;gap:.28rem .72rem;flex-wrap:wrap;margin-top:1rem;color:var(--muted);font-size:.95rem}
+.meta span+span:before{content:"·";margin-right:.72rem;color:#8f5843}
+.ctas{display:flex;gap:.55rem;flex-wrap:wrap;margin-top:1.28rem}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:.4rem 1rem;border:1px solid #6d6159;font-weight:690;text-decoration:none}
+.cta.primary{background:var(--indigo);border-color:var(--indigo);color:var(--light)}
+.cta.primary:hover{background:#3a4054}.cta.secondary:hover{background:#e6dccd}
+.profile-links{display:flex;gap:.9rem;align-items:center;margin-top:.55rem;flex-wrap:wrap}
+.profile-links a{display:inline-flex;align-items:center;min-height:44px;color:#4f4948;font-size:.92rem}
+.portrait{min-width:0;align-self:center}.portrait-stage{display:grid;place-items:center;position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1.07;
+ background:radial-gradient(ellipse at 48% 29%,#eee4d0,#e1dacb 64%);border:1px solid #aa9d8a}
+.portrait-stage:after{content:"";position:absolute;inset:.55rem;border:1px solid #8a7d6666;pointer-events:none}
+.portrait-still,.intro-video{display:block;height:100%;max-width:100%;object-fit:contain;position:absolute;inset:0;margin:auto}
+.portrait-still{height:96%;inset:auto 0 0;width:auto}
+.intro-video{width:100%;z-index:1}
+.portrait-tools{display:flex;align-items:center;justify-content:space-between;gap:.3rem .6rem;min-height:57px;padding:.45rem .65rem;border:1px solid #aa9d8a;border-top:0;background:#eee5d6}
+.portrait-tools button{min-height:44px;padding:.32rem .62rem;display:inline-flex;align-items:center;gap:.48rem;background:var(--indigo);border:1px solid var(--indigo);color:var(--light);font-weight:680;font-size:.94rem}
+.portrait-tools button:hover{background:#41485b}
+.portrait-tools button svg{width:1rem;height:1rem;fill:currentColor}
+.portrait-tools small{font-weight:640;font-size:.84rem;color:#504841}
+.transcript{margin-top:.25rem;border-bottom:1px solid var(--rule);font-size:.95rem}
+.transcript summary{display:flex;align-items:center;min-height:44px;cursor:pointer;color:#514641;font-weight:680;text-decoration:underline;text-underline-offset:.2em;list-style:none}
+.transcript summary::-webkit-details-marker{display:none}.transcript p{padding:0 0 .75rem;max-width:48ch}
+.chapter{padding-block:clamp(2.35rem,5.7vw,5rem);border-bottom:1px solid var(--rule)}
+.section-head{display:flex;gap:.5rem 1.55rem;align-items:end;justify-content:space-between;margin-bottom:clamp(1rem,2.3vw,2rem)}
+.section-head h2,.education h2,.contact h2{font:470 clamp(2.75rem,5.4vw,5.3rem)/.94 News,Georgia,serif;letter-spacing:-.05em}
+.section-head p{max-width:32ch;color:var(--muted);padding-bottom:.14em}
+.record{position:relative;list-style:none;padding:0 0 0 1.45rem;margin:0}
+.track{position:absolute;pointer-events:none;top:0;bottom:0;width:1px;left:.22rem;background:#b5a89b}
+.track span{display:block;height:100%;width:2px;background:#a1553b;transform:scaleY(.08);transform-origin:top}
+.entry{display:grid;grid-template-columns:minmax(9rem,.58fr) minmax(0,1.45fr);gap:.35rem clamp(1rem,3.5vw,3.25rem);position:relative;border-top:1px solid var(--rule);padding:1.1rem 0 1.22rem}
+.entry:last-child{border-bottom:1px solid var(--rule)}
+.entry:before{content:"";position:absolute;width:.51rem;height:.51rem;border-radius:50%;top:1.38rem;left:-1.48rem;background:var(--paper);border:1px solid #966a54}
+.entry.current:before{background:#a1553b}
+.entry time{font-size:.96rem;color:var(--accent);font-weight:650}
+.entry h3{font-size:1.4rem;line-height:1.13}
+.org{color:#4c4851;font-weight:640;margin:.23rem 0 .46rem}
+.entry .summary{color:var(--muted);max-width:58ch}
+.evidence{background:#efe8dc}.proof-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.9rem,2vw,1.45rem)}
+.proof{display:grid;grid-template-rows:auto 1fr;min-width:0;border:1px solid var(--border,#b5a995);text-decoration:none;background:#fbf6eb;color:var(--ink)}
+.proof:nth-child(1){--border:#b99c89;--tile:#e8c8b3}.proof:nth-child(2){--border:#9ca48d;--tile:#d4ddc5}.proof:nth-child(3){--border:#9c9db5;--tile:#d9d9ea}
+.proof-visual{padding:.58rem;background:var(--tile);overflow:hidden}
+.proof-visual img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border:1px solid var(--border)}
+.proof-copy{display:flex;flex-direction:column;padding:clamp(.82rem,1.4vw,1.2rem)}
+.proof h3{font:520 clamp(1.7rem,2.9vw,2.7rem)/1.02 News,Georgia,serif;letter-spacing:-.035em;margin:.2rem 0 .45rem}
+.proof p{font-size:1rem;color:var(--muted);line-height:1.42;margin-bottom:.6rem}
+.read{color:#554038;font-weight:730;font-size:.95rem;text-decoration:underline;margin-top:auto;align-self:flex-start}
+.proof:is(:hover,:focus-visible){border-color:#755846}
+.education{display:grid;grid-template-columns:1fr 1.45fr;gap:clamp(1rem,4vw,3rem)}
+.education h2{font-size:clamp(2.5rem,4.8vw,4rem)}.education h3{font-size:1.35rem}.education p{color:var(--muted);margin-top:.24rem}.study+.study{border-top:1px solid var(--rule);padding-top:.75rem;margin-top:.75rem}
+.contact{background:var(--indigo);color:var(--light);padding-block:2rem 2.35rem}.contact .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1rem}
+.contact h2{font-size:clamp(2.3rem,4vw,3.8rem)}.contact .kicker{color:var(--peach);margin-bottom:.38rem}.footer-links{display:flex;flex-wrap:wrap;gap:.5rem 1rem}.footer-links a{min-height:44px;display:inline-flex;align-items:center;color:var(--light)}
+@media(prefers-reduced-motion:no-preference){
+ .intro{animation:settle .45s cubic-bezier(.23,.78,.25,1) both}
+ .portrait-stage{animation:settle .48s .075s cubic-bezier(.23,.78,.25,1) both}
+ @keyframes settle{from{opacity:.56;transform:translateY(9px)}to{opacity:1;transform:none}}
+ .proof-visual img{transition:transform .28s cubic-bezier(.23,.78,.25,1)}
+ .proof:is(:hover,:focus-visible) img{transform:scale(1.025)}
+}
+@media(prefers-reduced-motion:reduce){.track span{transform:none}}
+@media(max-width:49rem){
+ .hero-layout{grid-template-columns:minmax(0,1.08fr) minmax(15rem,.82fr);gap:1rem}
+ .intro h1{font-size:clamp(3rem,8.5vw,5rem)}
+ .proof-grid{grid-template-columns:1fr}
+ .proof{grid-template-columns:minmax(0,.95fr) minmax(0,1fr);grid-template-rows:1fr}
+ .proof-visual{align-content:center}
+}
+@media(max-width:37.5rem){
+ .mast-inner{gap:.05rem;align-content:center;padding-bottom:.27rem}.nav{width:100%;justify-content:space-between}
+ .nav a{font-size:.91rem}.brand{font-size:.91rem;min-height:38px}.brand small{font-size:.79rem}
+ .hero-layout{grid-template-columns:minmax(0,1fr);gap:1rem;padding-block:1.35rem 1.5rem}.intro h1{font-size:clamp(2.03rem,10.4vw,4.35rem);line-height:.93;margin:.52rem 0 .68rem}
+ .lead{font-size:1.08rem;line-height:1.38}.meta{margin-top:.58rem;font-size:.9rem}.ctas{margin-top:.78rem}
+ .portrait-stage{aspect-ratio:1.36;max-height:365px}.portrait-still{height:98%}
+ .profile-links{margin-top:.2rem;gap:.75rem}.profile-links a{min-height:40px}
+ .section-head{display:block}.section-head p{margin-top:.5rem}
+ .entry{grid-template-columns:1fr;gap:.3rem;padding:.82rem 0 1rem}.entry h3{font-size:1.25rem}.entry .summary{font-size:1.02rem}
+ .education{grid-template-columns:1fr}
+ .proof{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+ .proof-visual img{aspect-ratio:16/9}
+}
+@media(max-width:23rem){.nav a{font-size:.85rem}.nav{gap:.26rem}.wrap{width:calc(100% - 1.65rem)}.meta span+span:before{margin-right:.38rem}}
+.colophon-inner{position:relative;max-width:1600px;padding:22px var(--lb-g,clamp(20px,6vw,80px));margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:12px 25px}
+.colophon-inner::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,#b97d57,#8b6a59 40%,#56606b);transform-origin:left}
+
+.quiet-folio.quiet-folio{background:#18212a}
+.quiet-folio .colophon-inner{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(18px,4vw,62px);padding-block:clamp(22px,3vw,37px);align-items:start}
+.quiet-start{min-width:0;align-self:center}
+.quiet-kicker,.quiet-directory h3{margin:0;font:600 .74rem/1.5 system-ui,sans-serif;letter-spacing:.11em;text-transform:uppercase;color:#e2ad8c}
+.quiet-kicker{display:flex;align-items:center;gap:8px;margin:0 0 .48rem}
+.quiet-kicker span{width:14px;height:1px;background:#dc9f79}
+.quiet-start h2{margin:0;color:#f4eee4;font:450 clamp(2.32rem,3.65vw,4.3rem)/.96 News,Georgia,serif;letter-spacing:-.048em}
+.quiet-start h2 span{color:#e2ad8c}
+.quiet-byline{margin:.8rem 0 0;color:#ededea;font:550 .88rem/1.35 system-ui,sans-serif}
+.quiet-byline small{display:block;margin-top:.25rem;color:#bfc8d1;font-size:.8rem;font-weight:400}
+.quiet-directory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2.5vw,36px);min-width:0}
+.quiet-folio .quiet-directory nav{display:block}
+.quiet-directory ul{list-style:none;padding:0;margin:.5rem 0 0;border-top:1px solid #586572}
+.quiet-directory li{border-bottom:1px solid #44505d}
+.quiet-folio .quiet-directory a{display:flex;align-items:center;justify-content:space-between;gap:.4rem;color:#eae9e6;min-height:44px;font:550 .9rem/1.3 system-ui,sans-serif;text-decoration:none;padding:.1rem 0}
+.quiet-folio .quiet-directory a:is(:hover,:focus-visible){color:#ffd1b0}
+@media(max-width:840px){.quiet-folio .colophon-inner{grid-template-columns:1fr;gap:19px}}
+@media(prefers-reduced-motion:no-preference) and (forced-colors:none){
+ .quiet-folio .quiet-directory a{transition:color 160ms ease-out,text-decoration-color 160ms ease-out}
+}
+.quiet-folio .quiet-directory a{text-decoration:underline;text-decoration-color:transparent;text-underline-offset:.26em}
+.quiet-folio .quiet-directory a:is(:hover,:focus-visible){text-decoration-color:currentColor}
+@media(forced-colors:active){.quiet-folio .quiet-directory a{text-decoration-color:LinkText}}
+
+.quiet-folio{color:#f5eee1;border:0;box-shadow:none}
+.quiet-folio:focus-visible,.quiet-folio a:focus-visible{outline-color:#ffd1b0}
+@media(prefers-reduced-motion:no-preference) and (forced-colors:none){
+ .quiet-folio .colophon-inner.is-playing::before{animation:folio-ink 650ms cubic-bezier(.26,.72,.25,1) both}
+ @keyframes folio-ink{from{transform:scaleX(0)}to{transform:none}}
+}
+.intern-stack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem 1.2rem;margin:.78rem 0 .08rem;padding:0;max-width:43rem}
+.intern-stack div{padding-top:.44rem;border-top:1px solid #d7c9ba}
+.intern-stack dt{margin:0;font-size:.93rem;font-weight:720;color:#754b38}
+.intern-stack dd{margin:.12rem 0 0;color:#514d49;font-size:.96rem;line-height:1.38}
+@media(max-width:37.5rem){.intern-stack{grid-template-columns:minmax(0,1fr);gap:.45rem}}
+</style>
+<script type="module" src="/approved-assets/bridge/profile-1.mjs"></script>
+</head><body>
+<a class="skip" href="#main">Skip to Profile</a>
+<header class="mast"><div class="wrap mast-inner"><a class="brand" href="/"><span class="wordmark" aria-hidden="true">MA<i></i></span><span>Mahmoud Hussein Abdul Ghani<small>Full-Stack Software Engineer</small></span></a>
+<nav class="nav" aria-label="Main navigation"><a href="/">Collection</a><a href="/projects">Projects</a><a href="/profile" aria-current="page">Profile</a><a href="/contact">Contact</a><a href="/job-match">AI Job Match</a></nav></div></header>
+<main id="main">
+<section class="hero" aria-labelledby="profile-heading"><div class="wrap hero-layout">
+<div class="intro"><p class="kicker">Profile · Mahmoud Hussein Abdul Ghani</p><h1 id="profile-heading">Full-Stack <span>Software Engineer</span></h1>
+<p class="lead">I build web applications that connect clear interfaces with dependable backend workflows.</p>
+<div class="meta"><span>Tripoli, Lebanon</span><span>Arabic &amp; English</span></div>
+<div class="ctas"><a class="cta primary" href="/api/cv.pdf" download="Mahmoud-Abdul-Ghani-CV.pdf">Download CV</a><a class="cta secondary" href="/cv">View CV</a></div>
+<div class="profile-links"><a href="https://www.linkedin.com/in/MahmoudAbdulGhani">LinkedIn</a><a href="https://github.com/MahmoudAbdulGhani">GitHub</a></div></div>
+<figure class="portrait">
+ <div class="portrait-stage" aria-label="Mahmoud’s portrait and introduction">
+ <img class="portrait-still" width="768" height="1259" src="/approved-assets/landscape/portrait-striped-finished-640w.webp" alt="Mahmoud Hussein Abdul Ghani">
+ <video class="intro-video" id="intro-film" controls playsinline preload="none" hidden aria-label="Mahmoud’s original video introduction">
+ <source src="/approved-assets/media/profile/mahmoud-introduction-compatible.mp4" type="video/mp4">
+ <source src="/approved-assets/media/profile/mahmoud-introduction-720.webm" type="video/webm">
+ <track kind="captions" src="/approved-assets/media/profile/mahmoud-introduction.en.vtt" srclang="en" label="English">
+ </video></div>
+ <figcaption class="portrait-tools"><button type="button" id="intro-trigger" aria-controls="intro-film" aria-expanded="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg><span>Play introduction</span></button><small id="film-note" aria-live="polite">12 seconds</small></figcaption>
+ <details class="transcript"><summary>Read transcript</summary><p>Hi, I am Mahmoud, a full-stack developer. I build clear interfaces and dependable back-end systems. Explore my projects, or download my CV.</p></details>
+</figure>
+</div></section>
+<section class="chapter" id="experience" aria-labelledby="experience-title"><div class="wrap">
+<div class="section-head"><h2 id="experience-title">Experience</h2><p>What I worked on in development, QA, and teaching.</p></div>
+<div class="record" role="list"><div class="track" aria-hidden="true"><span></span></div>
+<article class="entry" id="digital-hub" role="listitem"><time>Jun 2026 – Sep 2026</time><div><h3>Full-Stack Developer Intern</h3><p class="org">The Digital Hub · UNRWA</p><p class="summary">Built full-stack applications in Agile teams, from type-safe interfaces and REST APIs to authentication, data, testing, and deployment.</p>
+<dl class="intern-stack"><div><dt>Frontend &amp; APIs</dt><dd>TypeScript, React, Next.js, Node.js, Express.js, FastAPI, and Django REST Framework.</dd></div><div><dt>Data &amp; access</dt><dd>SQL, MongoDB with Mongoose, JWT authentication, role-based access, and input validation.</dd></div><div><dt>Testing &amp; deployment</dt><dd>Unit tests with Vitest; deployed applications on Vercel and Render.</dd></div><div><dt>AI integration</dt><dd>Integrated large language models, retrieval-augmented generation (RAG), and AI APIs into web applications.</dd></div></dl></div></article>
+<article class="entry" role="listitem"><time>May 2026 – Aug 2026</time><div><h3>QA Intern</h3><p class="org">Oigetit</p><p class="summary">Tested Android app workflows and documented issues in daily QA reports.</p></div></article>
+<article class="entry" role="listitem"><time>Dec 2025 – Jan 2026</time><div><h3>Backend Developer</h3><p class="org">Ishtari Group · Tripoli</p><p class="summary">Worked on PHP and MySQL admin tools, including permissions, order filters, and order previews.</p></div></article>
+<article class="entry" role="listitem"><time>Apr 2025 – Jun 2025</time><div><h3>Web Development Trainer</h3><p class="org">FALA Association · KfW &amp; EU Graduate Support Program</p><p class="summary">Taught HTML, CSS, and JavaScript fundamentals through responsive web exercises.</p></div></article>
+</div></div></section>
+<section class="chapter evidence" id="selected-work" aria-labelledby="proof-title"><div class="wrap">
+<div class="section-head"><h2 id="proof-title">Skills in practice</h2><p>Three real screens, each linked to the engineering decisions behind it.</p></div>
+<div class="proof-grid">
+<a class="proof" href="/projects/jobpilot-ai"><div class="proof-visual"><img src="/approved-assets/projects/covers/jobpilot-ai-960.webp" width="960" height="600" loading="lazy" alt=""></div><div class="proof-copy"><span class="kicker">AI-assisted workflows</span><h3>JobPilot AI</h3><p>Candidates review suggested CV changes before anything is saved.</p><span class="read">Read case study</span></div></a>
+<a class="proof" href="/projects/construction-project-management-accounting-system"><div class="proof-visual"><img src="/approved-assets/projects/covers/construction-project-management-accounting-system-960.webp" width="960" height="600" loading="lazy" alt=""></div><div class="proof-copy"><span class="kicker">Project accounting</span><h3>Cedar Construction</h3><p>The project record puts estimates and actual spending side by side.</p><span class="read">Read case study</span></div></a>
+<a class="proof" href="/projects/lobby"><div class="proof-visual"><img src="/approved-assets/projects/covers/lobby-960.webp" width="960" height="600" loading="lazy" alt=""></div><div class="proof-copy"><span class="kicker">Real-time collaboration</span><h3>Lobby</h3><p>Guests can enter a room by invitation, with a separate permission for calls.</p><span class="read">Read case study</span></div></a>
+</div></div></section>
+<section class="chapter"><div class="wrap education"><h2>Education<br>&amp; training</h2><div>
+<div class="study"><h3>BSc in Computer Science</h3><p>Lebanese International University · Graduated June 2025</p></div>
+<div class="study"><h3>Full-Stack and AI Program</h3><p>The Digital Hub · UNRWA</p></div>
+</div></div></section>
+</main>
+<footer class="folio-footer collection-colophon colophon-edition quiet-folio" id="portfolio-footer" aria-labelledby="keep-in-touch-title">
+<div class="colophon-inner">
+  <div class="quiet-start">
+    <div><p class="quiet-kicker"><span aria-hidden="true"></span> Contact</p><h2 id="keep-in-touch-title">Keep in touch<span>.</span></h2><p class="quiet-byline">Mahmoud Hussein Abdul Ghani <small>Full-Stack Software Engineer · Tripoli, Lebanon</small></p></div>
+
+  </div>
+  <div class="quiet-directory">
+    <section aria-labelledby="reach-heading"><h3 id="reach-heading">Reach me</h3><ul>
+      <li><a class="quiet-mail" href="mailto:Mahmoud.Abdulghani@outlook.com"><span>Email</span></a></li>
+      <li><a href="tel:+96176364340"><span dir="ltr">+961 76 364 340</span></a></li>
+    </ul></section>
+    <nav aria-labelledby="online-heading"><h3 id="online-heading">Find me online</h3><ul>
+      <li><a href="https://linkedin.com/in/MahmoudAbdulGhani"><span>LinkedIn</span></a></li>
+      <li><a href="https://github.com/MahmoudAbdulGhani"><span>GitHub</span></a></li>
+      <li><a href="https://www.instagram.com/builtbymahmoud/"><span>Instagram</span></a></li>
+      <li><a href="/profile"><span>Profile &amp; CV</span></a></li>
+    </ul></nav>
+  </div>
+</div></footer>
+<script type="module" src="/approved-assets/portfolio-tools/site-assistant.mjs"></script></body></html>
