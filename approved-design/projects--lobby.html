@@ -68,7 +68,7 @@ footer .all-projects-return{min-height:44px;display:inline-flex;align-items:cent
   .head .mast nav[aria-label="Signature case studies"]{column-gap:.25rem;row-gap:0;justify-content:space-between}
   .head .mast nav[aria-label="Signature case studies"] a{white-space:nowrap;min-inline-size:44px;min-block-size:44px;justify-content:center}
 }
-</style><script type="module" src="/approved-assets/bridge/projects--lobby-1.mjs"></script></head>
+</style><script type="module" src="/approved-assets/bridge/projects--lobby-1.mjs"></script><link rel="stylesheet" href="/approved-assets/phase2/signature-stories.css"></head>
 <body>
 <a href="#main" class="skip">Skip to case study</a>
 <header class="head">
@@ -93,15 +93,15 @@ footer .all-projects-return{min-height:44px;display:inline-flex;align-items:cent
   <section class="record" id="record" aria-labelledby="record-heading">
     <div class="shell">
       <div class="record-head"><div><p class="kicker">The product / Guest room access</p><h2 id="record-heading">From invitation to call.</h2></div><p>Follow the same route a guest takes. The invitation gets someone to the room; permission to call is checked separately.</p></div>
-      <div class="workbench" data-mode="invite">
+      <div class="workbench" data-signature-story="lobby" data-mode="invite">
         <div class="toolbar">
           <div class="switcher" role="group" aria-label="Guest journey steps">
-            <button type="button" data-mode-button="invite" aria-pressed="true" aria-controls="journey-invite"><span aria-hidden="true">01</span> Invitation</button>
-            <button type="button" data-mode-button="enter" aria-pressed="false" aria-controls="journey-enter"><span aria-hidden="true">02</span> Room entry</button>
-            <button type="button" data-mode-button="call" aria-pressed="false" aria-controls="journey-call"><span aria-hidden="true">03</span> Audio call</button>
+            <button type="button" data-mode-button="invite" aria-pressed="true" aria-controls="journey-invite" data-step-label="Invitation"><span class="sig-step-no" aria-hidden="true">01</span><span class="sig-step-label">Invitation</span></button>
+            <button type="button" data-mode-button="enter" aria-pressed="false" aria-controls="journey-enter" data-step-label="Room entry"><span class="sig-step-no" aria-hidden="true">02</span><span class="sig-step-label">Room entry</span></button>
+            <button type="button" data-mode-button="call" aria-pressed="false" aria-controls="journey-call" data-step-label="Audio call"><span class="sig-step-no" aria-hidden="true">03</span><span class="sig-step-label">Audio call</span></button>
           </div>
         </div>
-        <article class="plate" data-step="invite" id="journey-invite">
+        <article class="plate" data-step="invite" id="journey-invite" data-sig-panel>
           <figure class="capture invite">
             <img src="/approved-assets/projects/plates/invite.webp" width="670" height="790" alt="Lobby’s Share room dialog with a QR code and a copyable invitation link" decoding="async">
           </figure>
@@ -111,7 +111,7 @@ footer .all-projects-return{min-height:44px;display:inline-flex;align-items:cent
             <p class="detail-link"><a href="/approved-assets/projects/plates/invite.webp" data-screen="Lobby · Captured invitation dialog">Open full screen</a></p>
           </div>
         </article>
-        <article class="plate" data-step="enter" id="journey-enter">
+        <article class="plate" data-step="enter" id="journey-enter" data-sig-panel>
           <figure class="capture"><img src="/approved-assets/projects/gallery/lobby-5.webp" width="1920" height="873" alt="Lobby guest entrance with fields for joining by room code or creating a temporary room" loading="lazy" decoding="async"></figure>
           <div class="annotation">
             <span class="tag">02 / Guest room</span><h3>Validate room access.</h3>
@@ -119,7 +119,7 @@ footer .all-projects-return{min-height:44px;display:inline-flex;align-items:cent
             <p class="detail-link"><a href="/approved-assets/projects/gallery/lobby-5.webp" data-screen="Lobby · Guest room entrance">Open full screen</a></p>
           </div>
         </article>
-        <article class="plate" data-step="call" id="journey-call">
+        <article class="plate" data-step="call" id="journey-call" data-sig-panel>
           <figure class="capture"><img src="/approved-assets/projects/gallery/lobby-2.webp" width="1919" height="863" alt="Lobby room interior with the Start audio call control and room chat" loading="lazy" decoding="async"></figure>
           <div class="annotation">
             <span class="tag">03 / Call access</span><h3>Request permission separately.</h3>
@@ -127,6 +127,7 @@ footer .all-projects-return{min-height:44px;display:inline-flex;align-items:cent
             <p class="detail-link"><a href="/approved-assets/projects/gallery/lobby-2.webp" data-screen="Lobby · Audio controls and room chat">Open full screen</a></p>
           </div>
         </article>
+        <div class="sig-story-nav" hidden><p class="sig-story-position" role="status" aria-atomic="true"></p><div class="sig-story-actions"><button type="button" data-sig-prev>Previous</button><button type="button" data-sig-next>Next step</button></div></div>
       </div>
     </div>
   </section>
@@ -153,4 +154,4 @@ footer .all-projects-return{min-height:44px;display:inline-flex;align-items:cent
 </main>
 <footer class="head"><div class="shell mast"><span>Lobby / Signature case study</span><a href="/">Back to the Collection</a><a class="all-projects-return" href="/projects#spot-lobby">Back to Projects</a></div></footer>
 <dialog aria-labelledby="screen-caption"><div class="dialog-top"><strong id="screen-caption"></strong><button type="button" class="zoom" aria-pressed="false">Actual size</button><form method="dialog"><button value="close">Close</button></form></div><div class="screen" tabindex="0" aria-label="Scrollable full product screenshot"><img alt=""></div></dialog>
-<script type="module" src="/approved-assets/portfolio-tools/site-assistant.mjs"></script></body></html>
+<script type="module" src="/approved-assets/portfolio-tools/site-assistant.mjs"></script><script type="module" src="/approved-assets/phase2/signature-stories.mjs"></script></body></html>

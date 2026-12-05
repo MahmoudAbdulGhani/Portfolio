@@ -1,20 +1,3 @@
-/* Keep the same central click point as the solid dot opens into a ring. */
-@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
-  html {
-    --portfolio-point: url("/approved-assets/assets/cursors/ink-dot.svg") 16 16, url("/approved-assets/assets/cursors/ink-dot.png") 16 16, default;
-    --portfolio-activate: url("/approved-assets/assets/cursors/copper-ring.svg") 16 16, url("/approved-assets/assets/cursors/copper-ring.png") 16 16, pointer;
-    cursor: var(--portfolio-point);
-  }
-  body { cursor: var(--portfolio-point); }
-  html body :is(a[href], button, summary, select, label:has(input[type="radio"]), [role="button"]):not(:disabled):not([aria-disabled="true"]):not(.rl-portrait *) { cursor: var(--portfolio-activate); }
-  html body :is(input:not([type]), input:is([type="text"],[type="email"],[type="search"],[type="url"],[type="password"]), textarea, [contenteditable="true"], .search-label) { cursor: text; }
-  html body :is(input[type="range"],[draggable="true"]) { cursor: grab; }
-  html body :is(input[type="range"],[draggable="true"]):active { cursor: grabbing; }
-  html body :is(button:disabled,[aria-disabled="true"]) { cursor: not-allowed; }
-  html body [aria-busy="true"] { cursor: progress; }
-  html body :is(.rl-portrait, .rl-portrait *, .rl-cv-paper, .rl-cv-paper iframe) { cursor: auto; }
-  html body .rl-portrait :is(button,summary) { cursor: pointer; }
-}
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
   html:not([data-calm="true"]) body[data-edition="color"] .rl-name { animation: portfolio-intro-rise 340ms cubic-bezier(.2,.75,.22,1) both; }
   html:not([data-calm="true"]) body[data-edition="color"] .rl-bio { animation: portfolio-intro-rise 410ms cubic-bezier(.2,.75,.22,1) 40ms both; }

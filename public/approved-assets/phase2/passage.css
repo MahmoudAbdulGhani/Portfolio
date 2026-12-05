@@ -1,0 +1,64 @@
+/* One reactive pool of light per sculpture. The photograph and hit geometry stay fixed. */
+.phase2-gallery-lights,.phase2-gallery-lights i {
+  position:absolute;inset:0;display:block;pointer-events:none;
+}
+.phase2-gallery-lights{mix-blend-mode:screen}
+#collection .scene-inner :is(.plate,.lb-hit){touch-action:manipulation}
+.phase2-gallery-lights i{opacity:0}
+.phase2-gallery-lights i:nth-child(1){background:radial-gradient(ellipse 28% 34% at 34% 41%,#f5b57c56 0%,#db94642c 40%,transparent 91%)}
+.phase2-gallery-lights i:nth-child(2){background:radial-gradient(ellipse 17% 19% at 78% 65%,#c6d7b954 0%,#9aa79226 43%,transparent 91%)}
+.phase2-gallery-lights i:nth-child(3){background:radial-gradient(ellipse 16% 18% at 72% 27%,#d9e6b75c 0%,#a5b58c2a 43%,transparent 92%)}
+
+#collection .scene-inner:has(:is(.plate-job,.lb-hit.job):is(:focus-visible,:active)){--phase2-job-on:1}
+#collection .scene-inner:has(:is(.plate-lobby,.lb-hit.lobby):is(:focus-visible,:active)){--phase2-lobby-on:1}
+#collection .scene-inner:has(:is(.plate-cedar,.lb-hit.cedar):is(:focus-visible,:active)){--phase2-cedar-on:1}
+@media (hover:hover) and (pointer:fine){
+  #collection .scene-inner:has(:is(.plate-job,.lb-hit.job):hover){--phase2-job-on:1}
+  #collection .scene-inner:has(:is(.plate-lobby,.lb-hit.lobby):hover){--phase2-lobby-on:1}
+  #collection .scene-inner:has(:is(.plate-cedar,.lb-hit.cedar):hover){--phase2-cedar-on:1}
+}
+.phase2-gallery-lights i:nth-child(1){opacity:var(--phase2-job-on,0)}
+.phase2-gallery-lights i:nth-child(2){opacity:var(--phase2-lobby-on,0)}
+.phase2-gallery-lights i:nth-child(3){opacity:var(--phase2-cedar-on,0)}
+#collection .scene-inner :is(.plate-job,.plate-lobby,.plate-cedar) .plate-body {
+  --phase2-plate-on:0;
+  text-decoration:underline;
+  text-decoration-thickness:1px;
+  text-decoration-color:transparent;
+  text-underline-offset:.22em;
+}
+#collection .scene-inner .plate-job .plate-body {--phase2-plate-on:var(--phase2-job-on,0)}
+#collection .scene-inner .plate-lobby .plate-body {--phase2-plate-on:var(--phase2-lobby-on,0)}
+#collection .scene-inner .plate-cedar .plate-body {--phase2-plate-on:var(--phase2-cedar-on,0)}
+@supports (color:color-mix(in srgb,white,black)){
+  #collection .scene-inner .plate .plate-body {
+    text-decoration-color:color-mix(in srgb,transparent,currentColor calc(var(--phase2-plate-on)*74%));
+  }
+}
+#collection .scene-inner .plate:focus-visible {outline:2px solid #ffe0b8;outline-offset:2px}
+@media (forced-colors:active){
+  .phase2-gallery-lights{display:none}
+  #collection .scene-inner .plate:focus-visible{outline-color:Highlight}
+}
+
+.phase2-source-art{
+  position:absolute;left:11.9%;top:8.25%;width:46.5%;height:auto;
+  display:block;pointer-events:none;visibility:hidden;
+}
+@media (prefers-reduced-motion:no-preference) and (forced-colors:none){
+  .phase2-gallery-lights i{transition:opacity 225ms cubic-bezier(.22,.7,.28,1)}
+  #collection .scene-inner .plate .plate-body{transition:text-decoration-color 180ms ease-out}
+  :root:is([data-phase2-job-passage="out"],[data-phase2-job-passage="in"]){view-transition-name:root}
+  :root:is([data-phase2-job-passage="out"],[data-phase2-job-passage="in"]) [data-phase2-job-art]{view-transition-name:phase2-job-art}
+  :root:is([data-phase2-job-passage="out"],[data-phase2-job-passage="in"]) [data-phase2-job-title]{view-transition-name:phase2-job-title}
+  :root:is([data-phase2-job-passage="out"],[data-phase2-job-passage="in"]) .phase2-source-art{visibility:visible;z-index:2}
+  :root:is([data-phase2-job-passage="out"],[data-phase2-job-passage="in"]) .mat-seam{view-transition-name:none}
+  :root[data-phase2-job-passage="arrival"] [data-phase2-job-art] {animation:phase2-job-arrive 300ms cubic-bezier(.25,.72,.18,1) both}
+  :root[data-phase2-job-passage="arrival"] [data-phase2-job-title] {animation:phase2-job-title-arrive 230ms cubic-bezier(.25,.72,.18,1) both}
+  @keyframes phase2-job-arrive {from{opacity:.72;transform:translateX(-10px) scale(.98)} to{opacity:1;transform:none}}
+  @keyframes phase2-job-title-arrive {from{opacity:.83;transform:translateY(5px)} to{opacity:1;transform:none}}
+  ::view-transition {pointer-events:none}
+  ::view-transition-group(phase2-job-art){animation-duration:390ms;animation-timing-function:cubic-bezier(.25,.72,.18,1)}
+  ::view-transition-group(phase2-job-title){animation-duration:295ms;animation-timing-function:cubic-bezier(.25,.72,.18,1)}
+  ::view-transition-group(root){animation-duration:225ms}
+}

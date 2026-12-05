@@ -1,0 +1,117 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { createServer } from 'node:http';
+import { extname, resolve, sep } from 'node:path';
+import { after, before, test } from 'node:test';
+import { chromium, expect } from '@playwright/test';
+import { approvedDocument } from '../shared/approved-documents.js';
+
+const paths = {
+  unihub: '/projects/unihub',
+  userManagement: '/projects/full-stack-user-management-system',
+};
+const staticRoot = resolve('public');
+let browser;
+let server;
+let baseUrl = process.env.PLAYWRIGHT_BASE_URL;
+const fileTypes = new Map([
+  ['.css', 'text/css'], ['.mjs', 'text/javascript'], ['.js', 'text/javascript'],
+  ['.svg', 'image/svg+xml'], ['.webp', 'image/webp'], ['.woff2', 'font/woff2'],
+]);
+
+// The fixture serves the release's real approved documents at their public paths.
+// Set PLAYWRIGHT_BASE_URL to exercise those same paths on an actual deployment.
+before(async () => {
+  if (!baseUrl) {
+    server = createServer(async (request, response) => {
+      const path = new URL(request.url, 'http://localhost').pathname;
+      const document = approvedDocument(path);
+      if (document != null) {
+        response.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+        response.end(document);
+        return;
+      }
+      const asset = resolve(staticRoot, '.' + path);
+      if (asset.startsWith(staticRoot + sep) && path.startsWith('/approved-assets/')) {
+        try {
+          const data = await readFile(asset);
+          response.writeHead(200, { 'Content-Type': fileTypes.get(extname(path)) ?? 'application/octet-stream' });
+          response.end(data);
+          return;
+        } catch { /* Not a public asset. */ }
+      }
+      response.writeHead(404).end();
+    });
+    await new Promise(resolveListening => server.listen(0, '127.0.0.1', resolveListening));
+    baseUrl = 'http://127.0.0.1:' + server.address().port;
+  }
+  browser = await chromium.launch({ executablePath: process.env.REVIEW_CHROMIUM || undefined, args: ['--no-sandbox'] });
+});
+
+after(async () => {
+  await browser?.close();
+  await new Promise(resolveClose => server ? server.close(resolveClose) : resolveClose());
+});
+
+test('UniHub evidence can be opened, advanced by keyboard, and zoomed', async () => {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 960 } });
+  try {
+    await page.goto(baseUrl + paths.unihub);
+    await page.getByRole('link', { name: 'Explore the student journey' }).click();
+    await expect(page).toHaveURL(/#walkthrough$/);
+    await expect(page.getByRole('heading', { name: 'Find the right course.' })).toBeVisible();
+    await page.getByRole('tab', { name: 'Courses' }).focus();
+    await page.keyboard.press('ArrowRight');
+    await expect(page.getByRole('tab', { name: 'Coursework' })).toBeFocused();
+    await expect(page.getByRole('tab', { name: 'Coursework' })).toHaveAttribute('aria-selected', 'true');
+    await expect(page.getByRole('heading', { name: 'See which work is due.' })).toBeVisible();
+    await page.keyboard.press('End');
+    const panel = page.getByRole('tabpanel', { name: 'Grades' });
+    await expect(panel.getByRole('heading')).toHaveText('Check the academic record.');
+    const link = panel.getByRole('link', { name: /Enlarge screenshot/ });
+    await link.click();
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await expect.poll(() => page.locator('#large-image').evaluate(img => img.naturalWidth)).toBe(960);
+    await page.keyboard.press('Escape');
+    await expect(link).toBeFocused();
+  } finally {
+    await page.close();
+  }
+});
+
+for (const width of [320, 390, 768]) {
+  test('User Management keeps real account evidence usable at ' + width + 'px', async () => {
+    const page = await browser.newPage({ viewport: { width, height: 840 }, reducedMotion: 'reduce', hasTouch: true });
+    try {
+      await page.goto(baseUrl + paths.userManagement);
+      await page.getByRole('link', { name: 'Explore the account journey' }).click();
+      await page.getByRole('tab', { name: 'Sign-up' }).tap();
+      const signUp = page.getByRole('tabpanel', { name: 'Sign-up' });
+      await expect(signUp.getByRole('heading')).toHaveText('Keep role selection off the form.');
+      await expect.poll(() => signUp.locator('img').evaluate(img => img.naturalWidth)).toBe(960);
+      assert.equal(await signUp.evaluate(panel => getComputedStyle(panel).animationName), 'none');
+      await page.getByRole('tab', { name: 'Role check' }).tap();
+      const roleCheck = page.getByRole('tabpanel', { name: 'Role check' });
+      await expect(roleCheck.getByText('Admin action denied')).toBeVisible();
+      await expect(roleCheck.getByText('Admin action allowed')).toBeVisible();
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
+      const right = await roleCheck.evaluate(panel => panel.getBoundingClientRect().right);
+      assert.ok(right <= width, "the panel stays within the visible viewport");
+    } finally {
+      await page.close();
+    }
+  });
+}
+
+test('all case evidence remains discoverable without JavaScript', async () => {
+  const page = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 390, height: 840 } });
+  try {
+    await page.goto(baseUrl + paths.unihub + '#walkthrough');
+    await expect(page.getByRole('tablist')).toHaveCount(0);
+    for (const title of ['Find the right course.', 'See which work is due.', 'Check the academic record.']) {
+      await expect(page.getByRole('heading', { name: title })).toBeVisible();
+    }
+  } finally {
+    await page.close();
+  }
+});
