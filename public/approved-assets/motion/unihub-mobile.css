@@ -1,0 +1,46 @@
+/* UniHub only: a legible student-screen excerpt on narrow viewports. */
+.unihub-mobile-evidence,
+.unihub-mobile-role { display:none; }
+
+@media (max-width:540px) {
+  [data-folio="unihub"] .story-head {
+    gap:.7rem; padding-bottom:0;
+  }
+  [data-folio="unihub"] .story-head .unihub-desktop-intro,
+  [data-folio="unihub"] #overview { display:none; }
+  .unihub-mobile-role {
+    display:block;
+    max-width:39ch;
+    margin-top:.05rem;
+    font-size:clamp(.99rem,4.3vw,1.12rem);
+    line-height:1.42;
+    text-wrap:pretty;
+  }
+  .unihub-mobile-evidence { display:block; margin:1.12rem 0 0; }
+  .unihub-mobile-screen {
+    display:block; border:1px solid #aaa0bc;
+    text-decoration:none; color:#29243f; background:#ece7f1;
+    box-shadow:0 6px 20px #29243f12;
+  }
+  .unihub-mobile-screen:focus-visible {
+    outline:3px solid #403477; outline-offset:3px;
+  }
+  .unihub-mobile-screen img { display:block; width:100%; height:auto; }
+  .unihub-mobile-screen-footer {
+    min-height:44px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
+    column-gap:.75rem; row-gap:.2rem; padding:.55rem .66rem; border-top:1px solid #bbb2ca;
+    font:650 .74rem/1.35 var(--sans);
+  }
+  .unihub-mobile-screen-footer span:first-child { letter-spacing:.065em; text-transform:uppercase; }
+  .unihub-mobile-screen-footer span:last-child { text-decoration:underline; text-underline-offset:.2em; }
+  .unihub-mobile-evidence figcaption {
+    margin-top:.5rem; color:#555162; font-size:.82rem; line-height:1.35;
+    text-wrap:pretty;
+  }
+  .unihub-mobile-evidence .step-start { margin-top:.85rem; }
+  [data-folio="unihub"] .project-destinations--case { margin-top:.78rem; }
+}
+
+@media (forced-colors:active) {
+  .unihub-mobile-screen { border-color:CanvasText; }
+}

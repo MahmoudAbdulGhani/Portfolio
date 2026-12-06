@@ -115,3 +115,49 @@ test('all case evidence remains discoverable without JavaScript', async () => {
     await page.close();
   }
 });
+
+for (const width of [320, 390, 430]) {
+  test('UniHub shows readable evidence before outbound links at ' + width + 'px', async () => {
+    const page = await browser.newPage({ viewport:{width,height:850}, hasTouch:true, isMobile:true, reducedMotion:'reduce' });
+    try {
+      await page.goto(baseUrl + paths.unihub);
+      const preview = page.getByRole('link',{name:'Enlarge UniHub student dashboard screenshot'});
+      const signIn = page.getByRole('link',{name:'Open sign-in: UniHub',exact:true});
+      await expect(preview).toBeVisible();
+      await expect(preview.locator('img')).toHaveJSProperty('naturalWidth',776);
+      await expect(page.locator('#overview')).toBeHidden();
+      const box = await preview.boundingBox(), link = await signIn.boundingBox();
+      assert.ok(box.y < 500 && box.y + box.height < link.y, 'evidence before outbound actions');
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+      await preview.tap();
+      await expect(page.getByRole('dialog')).toBeVisible();
+      await expect(page.locator('#large-image')).toHaveJSProperty('naturalWidth',776);
+      await page.keyboard.press('Escape');
+      await expect(preview).toBeFocused();
+    } finally { await page.close(); }
+  });
+}
+
+test('UniHub opens its actual walkthrough from Projects and has three distinct project screens', async () => {
+  const page = await browser.newPage({ viewport:{width:1440,height:900} });
+  try {
+    await page.goto(baseUrl + '/projects');
+    const shortcut = page.getByRole('link',{name:'View UniHub walkthrough',exact:true});
+    await expect(shortcut).toHaveAttribute('href','/projects/unihub#walkthrough');
+    await shortcut.click();
+    await expect(page).toHaveURL(/\/projects\/unihub#walkthrough$/);
+    await expect(page.locator('#overview')).toBeVisible();
+    await expect(page.locator('.unihub-mobile-evidence')).toBeHidden();
+    const assets=await page.locator('#walkthrough article[data-study-panel] img').evaluateAll(els=>els.map(el=>el.getAttribute('src')));
+    assert.equal(assets.length,3);
+    assert.equal(new Set(assets).size,3);
+    await page.getByRole('tab',{name:'Coursework',exact:true}).click();
+    const shot=page.getByRole('tabpanel',{name:'Coursework',exact:true}).getByRole('link',{name:/Enlarge screenshot/});
+    await expect(shot).toHaveAttribute('href','/approved-assets/phase2/unihub-assignments.webp');
+    await shot.click();
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await expect(page.locator('#large-image')).toHaveJSProperty('naturalWidth',1524);
+    await page.keyboard.press('Escape');
+    await expect(shot).toBeFocused();
+  } finally { await page.close(); }
+});

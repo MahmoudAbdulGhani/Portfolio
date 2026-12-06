@@ -4,7 +4,7 @@ const releases = {
   lobby: ['Lobby', 'Ahmad-khalaf517/lobby', 'Open app', 'https://lobby-hub.vercel.app/'],
   'gamezone-arena': ['GameZone Arena', 'MahmoudAbdulGhani/Gaming-Arena-Reservation-System', 'Live demo', 'https://gaming-arena-reservation-system.vercel.app/'],
   'construction-project-management-accounting-system': ['Cedar Construction', 'MahmoudAbdulGhani/Construction-Project-Management-Accounting-System', null, null, '#record'],
-  unihub: ['UniHub', 'MahmoudAbdulGhani/university-management-system', 'Open sign-in', 'https://university-management-system-three-fawn.vercel.app/login', '#engineering'],
+  unihub: ['UniHub', 'MahmoudAbdulGhani/university-management-system', 'Open sign-in', 'https://university-management-system-three-fawn.vercel.app/login', '#walkthrough'],
   'full-stack-user-management-system': ['User Management', 'MahmoudAbdulGhani/fastapi-user-management', 'Open app', 'https://fastapi-user-management.vercel.app/'],
   'medicare-hub': ['Medicare Hub', 'MahmoudAbdulGhani/Clinic-management-system', null, null, '#engineering'],
   'home-services': ['Home Services', 'MahmoudAbdulGhani/home-services', 'Live demo', 'https://home-services-coral.vercel.app/'],
@@ -41,6 +41,9 @@ export function addProjectDestinations(html, key) {
   const slug = key.startsWith('projects--') ? key.slice(10) : null;
   if (!slug || !Object.hasOwn(releases, slug)) return html;
   const extra = actions(slug, false);
+  if (slug === 'unihub' && html.includes('<!--unihub-project-destinations-->')) {
+    return html.replace('<!--unihub-project-destinations-->', extra);
+  }
   // Signature cases keep their in-page primary CTA. Supporting cases have a
   // separate heading block so outbound links never sit inside a figure/link.
   if (html.includes('class="hero-cta"')) {

@@ -88,7 +88,9 @@ function run() {
 
   if (!jobPassage) copy(main.querySelector('h1'), 0);
   if (cases[family]) {
-    if (!jobPassage) art(main.querySelector('.hero .art, .hero-proof'), cases[family], 40);
+    const unihubCompact = family === 'unihub' && matchMedia('(max-width:540px)').matches;
+    if (!jobPassage) art(main.querySelector(unihubCompact ? '.unihub-mobile-screen' : '.hero .art, .hero-proof'),
+      unihubCompact ? ['0px', '12px'] : cases[family], 40);
     revealSections('.record, .decision, .support, .step-walkthrough, .story-evidence');
     queueProgress();
     window.addEventListener('scroll', queueProgress, { passive: true });
