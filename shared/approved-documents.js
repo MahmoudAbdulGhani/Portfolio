@@ -17,7 +17,14 @@ export function approvedDocument(path) {
     const source = readFileSync(new URL('../approved-design/' + safe + '.html', import.meta.url), 'utf8');
     const styles = '<link rel="stylesheet" href="/approved-assets/phase2/cursor.css">' +
       (safe.startsWith('projects') ? '<link rel="stylesheet" href="/approved-assets/phase2/project-destinations.css">' : '');
-    docs.set(safe, addProjectDestinations(source, safe).replace('</head>', styles + '</head>'));
+    const hasMotion = safe !== 'cv' && safe !== 'terminal';
+    const motionAssets = hasMotion ? '<link rel="stylesheet" href="/approved-assets/motion/folio.css">' +
+      '<script type="module" src="/approved-assets/motion/folio.mjs"></script>' : '';
+    const compiled = addProjectDestinations(source, safe).replace('</head>', styles + motionAssets + '</head>');
+    const reader = slug ? '<div class="folio-reading-trace" aria-hidden="true"></div>' : '';
+    docs.set(safe, hasMotion ? compiled
+      .replace(/<html(?=[ >])/, '<html data-folio="' + (slug || safe) + '"')
+      .replace(/<body[^>]*>/, tag => tag + reader) : compiled);
   }
   return docs.get(safe);
 }

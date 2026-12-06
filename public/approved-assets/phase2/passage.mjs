@@ -35,38 +35,46 @@ window.addEventListener('pageswap', event => {
 
 function arrivedFromCollection() {
   const activation = window.navigation?.activation;
-  if (activation) {
-    return activation.navigationType === 'push' &&
-      previewRoutes.has(pathname(activation.from)) &&
-      caseRoutes.has(pathname(activation.entry));
-  }
-  return performance.getEntriesByType('navigation')[0]?.type === 'navigate' &&
-    previewRoutes.has(pathname({ url: document.referrer })) &&
-    caseRoutes.has(pathname({ url: window.location.href }));
+  const type = performance.getEntriesByType('navigation')[0]?.type;
+  if (type && type !== 'navigate') return false;
+  if (activation && activation.navigationType !== 'push') return false;
+  return previewRoutes.has(pathname(activation?.from || { url: document.referrer })) &&
+    caseRoutes.has(pathname(activation?.entry || { url: window.location.href }));
 }
 
+let handled = false;
 function arrival() {
+  if (!canMove.matches) { clear(); return; }
   root.dataset.phase2JobPassage = 'arrival';
   window.setTimeout(clear, 340);
 }
 
-window.addEventListener('pagereveal', event => {
-  clear();
-  if (source || !canMove.matches) return;
-  if (!arrivedFromCollection()) {
-    event.viewTransition?.skipTransition();
+function reveal(transition) {
+  if (source || handled) return;
+  handled = true;
+  if (!canMove.matches || !arrivedFromCollection()) {
+    transition?.skipTransition();
     return;
   }
-  // Some browsers skip a compositor handoff after a touch or viewport change.
-  if (!event.viewTransition) {
+  // A browser can skip the compositor handoff after a touch, a slow
+  // navigation, or a viewport change. Keep the link normal either way.
+  if (!transition) {
     arrival();
     return;
   }
   root.dataset.phase2JobPassage = 'in';
-  event.viewTransition.finished.then(clear, clear);
-});
+  transition.ready.then(() => {
+    transition.finished.then(clear, clear);
+  }, arrival);
+}
 
+window.addEventListener('pagereveal', event => reveal(event.viewTransition));
 window.addEventListener('pageshow', event => {
-  if (event.persisted) clear();
-  else if (!source && !('onpagereveal' in window) && canMove.matches && arrivedFromCollection()) arrival();
+  if (event.persisted) { handled = true; clear(); }
+  else if (!('onpagereveal' in window)) reveal();
+  // If the head module attached after the first reveal, do not silently
+  // lose the fallback on a browser that does support pagereveal.
+  else if (!handled) window.requestAnimationFrame(() => window.requestAnimationFrame(() => {
+    if (!handled && document.visibilityState === 'visible') reveal();
+  }));
 });

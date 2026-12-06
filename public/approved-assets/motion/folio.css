@@ -1,0 +1,46 @@
+/* Small motion layer: no hidden content, extra loaders, or scroll takeover. */
+:root {
+  --folio-metal:#b76e49;
+  --folio-read:0;
+}
+[data-folio="unihub"],[data-folio="gamezone-arena"] { --folio-metal:#9a809d }
+[data-folio="construction-project-management-accounting-system"],[data-folio="lobby"] { --folio-metal:#788960 }
+[data-folio="full-stack-user-management-system"],[data-folio="medicare-hub"],[data-folio="home-services"] { --folio-metal:#597991 }
+
+@media (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+  .folio-reading-trace {
+    position:fixed; inset:0 0 auto; height:3px; z-index:995; pointer-events:none;
+    background:var(--folio-metal); transform:scaleX(var(--folio-read)); transform-origin:left;
+  }
+
+  [data-folio="home"] #collection [data-folio-light]::after {
+    content:""; position:absolute; inset:0; z-index:4; pointer-events:none;
+    background:linear-gradient(107deg,transparent 24%,rgba(255,205,157,.28) 48%,transparent 65%);
+    mix-blend-mode:screen;
+    animation:folio-raking-light 1.25s cubic-bezier(.18,.65,.22,1) both;
+  }
+  @keyframes folio-raking-light {
+    0% { opacity:0; clip-path:inset(0 85% 0 0) }
+    22% { opacity:.8 }
+    70% { opacity:.52 }
+    100% { opacity:0; clip-path:inset(0 0 0 84%) }
+  }
+
+  [data-folio="projects"] .featured-section article .featured img,
+  [data-folio="projects"] .additional article.project img,
+  [data-folio="profile"] .proof img {
+    transition:scale 280ms cubic-bezier(.22,.72,.19,1), filter 240ms ease;
+  }
+  :is([data-folio="projects"] .featured-section article, [data-folio="projects"] .additional article.project, [data-folio="profile"] .proof):focus-within img {
+    filter:contrast(1.08);
+  }
+  @media (hover:hover) and (pointer:fine) {
+    :is([data-folio="projects"] .featured-section article, [data-folio="projects"] .additional article.project, [data-folio="profile"] .proof):hover img {
+      scale:1.025; filter:contrast(1.08);
+    }
+  }
+}
+
+@media (prefers-reduced-motion:reduce), (forced-colors:active) {
+  .folio-reading-trace { display:none }
+}
