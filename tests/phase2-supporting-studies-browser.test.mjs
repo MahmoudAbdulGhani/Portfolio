@@ -192,3 +192,36 @@ for (const width of [320, 390, 430, 768, 1440]) {
     } finally { await page.close(); }
   });
 }
+
+for (const width of [320, 390, 768, 1440]) {
+  test('User Management keeps the Collection navigation and contact footer at ' + width + 'px', async () => {
+    const page = await browser.newPage({ viewport:{width,height:850}, reducedMotion:'reduce', hasTouch:width<769 });
+    try {
+      await page.goto(baseUrl + paths.userManagement);
+      const nav = page.getByRole('navigation',{name:'Main navigation'});
+      await expect(nav.getByRole('link',{name:'Projects',exact:true})).toHaveAttribute('aria-current','page');
+      await expect(nav.locator('[aria-current]')).toHaveCount(1);
+      for (const [name, url] of [['Collection','/'],['Projects','/projects'],['Profile','/profile'],['Contact','/contact'],['AI Job Match','/job-match']]) {
+        const link=nav.getByRole('link',{name,exact:true});
+        await expect(link).toHaveAttribute('href',url);
+        const box=await link.boundingBox();
+        assert.ok(box.x>=0 && box.x+box.width<=width && box.height>=44, name + ' fits');
+      }
+      const header=page.locator('body > .collection-masthead');
+      await expect(header).toHaveCSS('background-image',/rgb\(37, 43, 57\)/);
+      await expect(header).toHaveCSS('position',width>=901?'sticky':'relative');
+      const footer=page.getByRole('contentinfo');
+      await expect(footer.getByRole('heading',{name:'Keep in touch.'})).toBeVisible();
+      await expect(footer).toHaveCSS("background-color","rgb(25, 33, 43)");
+      await expect(footer.getByRole('link',{name:'Email',exact:true})).toHaveAttribute('href',/^mailto:/);
+      await expect(footer.getByRole('link',{name:'LinkedIn',exact:true})).toHaveAttribute('href',/^https:\/\/linkedin\.com/);
+      for(const name of ['GitHub','Instagram','Profile & CV']) await expect(footer.getByRole('link',{name,exact:true})).toBeVisible();
+      await expect(footer.getByRole('link',{name:'Write to me'})).toHaveCount(0);
+      const profile = footer.getByRole("link",{name:"Profile & CV",exact:true});
+      await profile.scrollIntoViewIfNeeded();
+      await profile.click({ trial:true });
+      await expect(page.getByRole('button',{name:'Ask Portfolio AI',exact:true}).first()).toBeVisible();
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    } finally { await page.close(); }
+  });
+}

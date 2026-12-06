@@ -1,0 +1,106 @@
+/* Collection chrome for this case study. Keep the reader's own layout isolated. */
+.user-study>.collection-masthead{
+ --header-accent:#954427;--header-ink:#262b32;--masthead-gutter:clamp(16px,5.5vw,88px);
+ padding:.5rem max(var(--masthead-gutter),calc((100% - 89rem) / 2));
+ min-height:4.6rem;background:#f2ede3;border-bottom:1px solid #cdbfb0;gap:.15rem 1.4rem;
+}
+.user-study .collection-masthead .portfolio-identity{min-height:44px;gap:clamp(.7rem,1.4vw,1.15rem)}
+.user-study .collection-masthead .portfolio-person{font-weight:700}
+.user-study .collection-masthead .portfolio-person small{color:#49515a;letter-spacing:.008em}
+.user-study .collection-masthead nav{gap:0 clamp(.8rem,2vw,2rem)}
+.user-study .collection-masthead nav a{font-weight:550;color:#393b3e}
+.user-study .collection-masthead nav a[aria-current]{font-weight:700;color:#6b3623}
+.user-study .collection-masthead nav a::after{bottom:.27rem;height:1.5px}
+.user-study .collection-masthead nav a.masthead-tool{color:#75412c}
+.user-study .collection-masthead .masthead-tool::before{content:"";position:absolute;inset:.62rem auto .62rem calc(-1 * clamp(.4rem,1vw,1rem));width:1px;background:#cab8a8}
+@media(max-width:800px){
+ .user-study>.collection-masthead{flex-direction:column;align-items:stretch;min-height:0;padding-top:.45rem;padding-bottom:.12rem}
+ .user-study .collection-masthead nav{margin:0;justify-content:flex-start;width:100%;gap:0 clamp(.62rem,2.6vw,1.7rem)}
+ .user-study .collection-masthead nav a{font-size:.875rem}
+}
+@media(max-width:420px){
+ .user-study>.collection-masthead{--masthead-gutter:12px}
+ .user-study .collection-masthead nav{gap:0 .35rem;justify-content:space-between}
+ .user-study .collection-masthead nav a{font-size:.81rem}
+ .user-study .collection-masthead .masthead-tool::before{display:none}
+}
+@media(forced-colors:active){.user-study .collection-masthead .masthead-tool::before{background:CanvasText}}
+/* A dark masthead that belongs to the same room as the three sculptures. */
+.user-study>.collection-masthead{
+ --header-accent:#edb087;--header-ink:#f5efe4;
+ background:linear-gradient(102deg,#252b39 0%,#242a39 55%,#292e3d 100%);
+ border-bottom:1px solid #555261;
+}
+.user-study .collection-masthead .portfolio-wordmark-dot{background:#e6a47e}
+.user-study .collection-masthead .portfolio-person{letter-spacing:.005em}
+.user-study .collection-masthead .portfolio-person small{color:#cacbd5}
+.user-study .collection-masthead nav a{color:#e6e1db}
+.user-study .collection-masthead nav a[aria-current]{color:#ffd1b1}
+.user-study .collection-masthead nav a::after{height:1.5px;background:#edb087;bottom:.25rem}
+.user-study .collection-masthead nav a.masthead-tool{color:#f2c6ac}
+.user-study .collection-masthead .masthead-tool::before{background:#69606a}
+.user-study .collection-masthead a:focus-visible{outline-color:#f3bc96}
+@media(min-width:801px){
+ .user-study .collection-masthead nav a.masthead-tool{
+  padding-inline:.7rem;box-shadow:inset 0 0 0 1px #806c69;border-radius:2px;color:#f6d7c3
+ }
+ .user-study .collection-masthead nav a.masthead-tool::after{inset-inline:.7rem}
+ .user-study .collection-masthead nav a.masthead-tool:is(:hover,:focus-visible){background:#3d3540;box-shadow:inset 0 0 0 1px #be947f}
+}
+@media(prefers-reduced-motion:no-preference){
+ .user-study .collection-masthead nav a{transition:color 180ms ease,background-color 180ms ease,box-shadow 180ms ease}
+}
+@media(forced-colors:active){
+ .user-study .collection-masthead .portfolio-wordmark-dot{background:LinkText}
+ .user-study .collection-masthead nav a.masthead-tool{outline:1px solid LinkText}
+}
+
+@media (min-width: 901px) {
+  .user-study > .collection-masthead { position: sticky; top: 0; z-index: 20; box-shadow: 0 4px 12px #11151d45; }
+}
+
+.user-study .quiet-folio.quiet-folio{background:#19212b}
+.user-study .quiet-folio .colophon-inner{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(18px,4vw,62px);padding-block:clamp(22px,3vw,37px);align-items:start}
+.quiet-start{min-width:0;align-self:center}
+.quiet-kicker,.quiet-directory h3{margin:0;font:600 .74rem/1.5 system-ui,sans-serif;letter-spacing:.11em;text-transform:uppercase;color:#e2ad8c}
+.quiet-kicker{display:flex;align-items:center;gap:8px;margin:0 0 .48rem}
+.quiet-kicker span{width:14px;height:1px;background:#dc9f79}
+.quiet-start h2{margin:0;color:#f4eee4;font:450 clamp(2.32rem,3.65vw,4.3rem)/.96 var(--serif);letter-spacing:-.048em}
+.quiet-start h2 span{color:#e2ad8c}
+.quiet-byline{margin:.8rem 0 0;color:#ededea;font:550 .88rem/1.35 system-ui,sans-serif}
+.quiet-byline small{display:block;margin-top:.25rem;color:#bfc8d1;font-size:.8rem;font-weight:400}
+.quiet-directory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2.5vw,36px);min-width:0}
+.user-study .quiet-folio .quiet-directory nav{display:block}
+.quiet-directory ul{list-style:none;padding:0;margin:.5rem 0 0;border-top:1px solid #586572}
+.quiet-directory li{border-bottom:1px solid #44505d}
+.user-study .quiet-folio .quiet-directory a{display:flex;align-items:center;justify-content:space-between;gap:.4rem;color:#eae9e6;min-height:44px;font:550 .9rem/1.3 system-ui,sans-serif;text-decoration:none;padding:.1rem 0}
+.user-study .quiet-folio .quiet-directory a:is(:hover,:focus-visible){color:#ffd1b0}
+@media(max-width:840px){.user-study .quiet-folio .colophon-inner{grid-template-columns:1fr;gap:19px}}
+@media(prefers-reduced-motion:no-preference) and (forced-colors:none){
+ .user-study .quiet-folio .quiet-directory a{transition:color 160ms ease-out,text-decoration-color 160ms ease-out}
+}
+.user-study .quiet-folio .quiet-directory a{text-decoration:underline;text-decoration-color:transparent;text-underline-offset:.26em}
+.user-study .quiet-folio .quiet-directory a:is(:hover,:focus-visible){text-decoration-color:currentColor}
+@media(forced-colors:active){.user-study .quiet-folio .quiet-directory a{text-decoration-color:LinkText}}
+
+.user-study .quiet-folio { color: #f5eee1; border: 0; box-shadow: none; }
+.user-study .quiet-folio .colophon-inner {
+  position: relative;
+  max-width: 1600px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 5.8vw, 80px);
+  padding-bottom: max(60px, calc(env(safe-area-inset-bottom) + 55px));
+}
+.user-study .quiet-folio .colophon-inner::before {
+  content: ""; position: absolute; inset: 0 0 auto; height: 1px;
+  background: linear-gradient(90deg, #b97d57, #8b6a59 40%, #56606b);
+}
+.user-study .quiet-folio a:focus-visible { outline: 2px solid #ffd1b0; outline-offset: 2px; }
+@media (min-width: 1000px) {
+  .user-study .quiet-folio .colophon-inner {
+    padding-inline-end: max(clamp(20px, 5.8vw, 80px), calc(12.2rem - max(0px, (100vw - 1600px)/2)));
+  }
+}
+@media (max-width: 420px) {
+  .user-study .quiet-folio .colophon-inner { padding-inline: 1rem; }
+}
