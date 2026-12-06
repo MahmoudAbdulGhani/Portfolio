@@ -161,3 +161,34 @@ test('UniHub opens its actual walkthrough from Projects and has three distinct p
     await expect(shot).toBeFocused();
   } finally { await page.close(); }
 });
+
+for (const width of [320, 390, 430, 768, 1440]) {
+  test('User Management opens with uncropped evidence at ' + width + 'px', async () => {
+    const page = await browser.newPage({ viewport:{width,height:850}, reducedMotion:'reduce', hasTouch:width<769 });
+    try {
+      await page.goto(baseUrl + paths.userManagement);
+      await expect(page.getByRole('heading',{level:1})).toHaveText('User Management');
+      const screenshot = page.getByRole('link',{name:'Enlarge Public platform statistics'});
+      const app = page.getByRole('link',{name:'Open app: User Management',exact:true});
+      const img = screenshot.locator('img');
+      await expect(img).toHaveJSProperty('naturalWidth',1920);
+      const view = await img.boundingBox();
+      assert.ok(view.y < 680 && view.width > 230, JSON.stringify(view));
+      assert.ok(Math.abs(view.width / view.height - 1920/877) < .015);
+      assert.ok(view.y + view.height < (await app.boundingBox()).y);
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+      if(width<769) await screenshot.tap(); else await screenshot.click();
+      const dialog=page.getByRole('dialog');
+      await expect(dialog).toBeVisible();
+      await expect(dialog.locator('#large-image')).toHaveJSProperty('naturalWidth',1920);
+      const close=dialog.getByRole('button',{name:'Close',exact:true});
+      await expect(close).toBeVisible();
+      await close.click();
+      await expect(screenshot).toBeFocused();
+      await page.getByRole('link',{name:'Try the email check',exact:true}).click();
+      await expect(page).toHaveURL(/#email-check$/);
+      await expect(page.getByRole('heading',{name:'Why didn’t this create a second account?'})).toBeVisible();
+      await expect(page.getByRole('link',{name:'View the PostgreSQL test'})).toHaveAttribute('href', /test_integration_db\.py#L229-L243$/);
+    } finally { await page.close(); }
+  });
+}

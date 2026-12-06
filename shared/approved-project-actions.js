@@ -41,6 +41,9 @@ export function addProjectDestinations(html, key) {
   const slug = key.startsWith('projects--') ? key.slice(10) : null;
   if (!slug || !Object.hasOwn(releases, slug)) return html;
   const extra = actions(slug, false);
+  if (slug === 'full-stack-user-management-system' && html.includes('<!--user-study-project-destinations-->')) {
+    return html.replace('<!--user-study-project-destinations-->', extra);
+  }
   if (slug === 'unihub' && html.includes('<!--unihub-project-destinations-->')) {
     return html.replace('<!--unihub-project-destinations-->', extra);
   }
