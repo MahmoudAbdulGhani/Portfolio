@@ -1,0 +1,64 @@
+.email-check {
+  color:#203631; margin-block:clamp(2.7rem,7vw,6.7rem) clamp(2.4rem,5vw,5.2rem);
+  scroll-margin-top:7rem; display:grid; grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);
+  gap:clamp(1rem,4vw,3.5rem); border-top:1px solid #94a49b; padding-top:clamp(1rem,3vw,2.3rem);
+}
+.email-check-copy { min-width:0; }
+.email-check-tag {
+  color:#31564a; text-transform:uppercase; letter-spacing:.12em; font-size:.76rem; font-weight:750;
+}
+.email-check h2 {
+  color:#203631; font:455 clamp(2.05rem,4.6vw,4.25rem)/.99 var(--serif);
+  letter-spacing:-.042em; margin:.45rem 0 .85rem; max-width:14ch; text-wrap:balance;
+}
+.email-check-copy>p:not(.email-check-tag) { max-width:40ch; font-size:1.045rem; line-height:1.53; }
+.email-check-source {
+  display:inline-flex; align-items:center; min-height:44px; margin-top:.5rem;
+  font-weight:750; color:#254c41; text-underline-offset:.22em;
+}
+.email-ledger, .email-static {
+  min-width:0; padding:clamp(.85rem,2.3vw,1.45rem); background:#203532; color:#f7f6ed;
+  border:1px solid #3e5b55; box-shadow:0 7px 21px #172b2020; align-self:start;
+}
+.email-ledger[hidden], .email-static[hidden] { display:none; }
+.email-ledger-head { display:flex; flex-wrap:wrap; gap:.45rem .85rem; align-items:center; justify-content:space-between; }
+.email-ledger-title { font-weight:780; font-size:1.08rem; }
+.email-ledger-badge {
+  padding:.3rem .5rem; text-transform:uppercase; letter-spacing:.105em; border:1px solid #77938a;
+  color:#e2eee2; font-size:.67rem; font-weight:750;
+}
+.email-ledger-actions {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.42rem;
+  margin:.9rem 0 .85rem;
+}
+.email-ledger button {
+  min-height:44px; border:1px solid #829c90; border-radius:2px; background:#294741;
+  color:#fffdf7; font:700 .83rem/1.22 var(--sans);
+  padding:.52rem .43rem; overflow-wrap:anywhere; text-align:center;
+}
+.email-ledger button[data-email-reset] { padding:.45rem .7rem; background:transparent; font-size:.8rem; }
+.email-check :is(a,button):focus-visible { outline:2px solid #a3613a; outline-offset:3px; }
+.email-ledger button:focus-visible { outline-color:#ffe0b8; }
+@media (hover:hover) and (pointer:fine) {
+  .email-ledger button:hover { background:#3a5f55; }
+}
+.email-events { margin:0; border-top:1px solid #607d73; }
+.email-events div {
+  display:grid; grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr); gap:.4rem .7rem; align-items:baseline;
+  border-bottom:1px solid #607d73; padding:.48rem .1rem;
+}
+.email-events dt { color:#e1ebe2; font-size:.85rem; }
+.email-events dd { margin:0; min-width:0; overflow-wrap:anywhere; font:600 .85rem/1.3 ui-monospace,monospace; }
+.email-ledger-status { margin:.75rem 0 .45rem; min-height:4.2rem; }
+.email-ledger-status strong { display:inline-block; color:#e6eee5; font-weight:800; }
+.email-ledger[data-result="created"] .email-ledger-status strong { color:#c9edc9; }
+.email-ledger[data-result="duplicate"] .email-ledger-status strong { color:#ffd0a9; }
+.email-ledger-status p { margin:.18rem 0 0; font-size:.91rem; line-height:1.39; }
+.email-ledger-note { color:#dbe8de; font-size:.78rem; line-height:1.4; margin:.67rem 0 0; }
+.email-static p { margin:.45rem 0 0; line-height:1.45; }
+@media (max-width:760px) {
+  .email-check { grid-template-columns:minmax(0,1fr); gap:.65rem; }
+}
+@media (forced-colors:active) {
+  .email-ledger :is(button,dt,dd), .email-check :is(a,button):focus-visible { color:CanvasText; }
+}
