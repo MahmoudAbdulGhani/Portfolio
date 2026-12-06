@@ -59,8 +59,8 @@
   .user-study > .collection-masthead { position: sticky; top: 0; z-index: 20; box-shadow: 0 4px 12px #11151d45; }
 }
 
-.user-study .quiet-folio.quiet-folio{background:#19212b}
-.user-study .quiet-folio .colophon-inner{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(18px,4vw,62px);padding-block:clamp(22px,3vw,37px);align-items:start}
+:is(.user-study, [data-folio="projects"]) .quiet-folio.quiet-folio{background:#19212b}
+:is(.user-study, [data-folio="projects"]) .quiet-folio .colophon-inner{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(18px,4vw,62px);padding-block:clamp(22px,3vw,37px);align-items:start}
 .quiet-start{min-width:0;align-self:center}
 .quiet-kicker,.quiet-directory h3{margin:0;font:600 .74rem/1.5 system-ui,sans-serif;letter-spacing:.11em;text-transform:uppercase;color:#e2ad8c}
 .quiet-kicker{display:flex;align-items:center;gap:8px;margin:0 0 .48rem}
@@ -70,37 +70,39 @@
 .quiet-byline{margin:.8rem 0 0;color:#ededea;font:550 .88rem/1.35 system-ui,sans-serif}
 .quiet-byline small{display:block;margin-top:.25rem;color:#bfc8d1;font-size:.8rem;font-weight:400}
 .quiet-directory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2.5vw,36px);min-width:0}
-.user-study .quiet-folio .quiet-directory nav{display:block}
+:is(.user-study, [data-folio="projects"]) .quiet-folio .quiet-directory nav{display:block}
 .quiet-directory ul{list-style:none;padding:0;margin:.5rem 0 0;border-top:1px solid #586572}
 .quiet-directory li{border-bottom:1px solid #44505d}
-.user-study .quiet-folio .quiet-directory a{display:flex;align-items:center;justify-content:space-between;gap:.4rem;color:#eae9e6;min-height:44px;font:550 .9rem/1.3 system-ui,sans-serif;text-decoration:none;padding:.1rem 0}
-.user-study .quiet-folio .quiet-directory a:is(:hover,:focus-visible){color:#ffd1b0}
-@media(max-width:840px){.user-study .quiet-folio .colophon-inner{grid-template-columns:1fr;gap:19px}}
+:is(.user-study, [data-folio="projects"]) .quiet-folio .quiet-directory a{display:flex;align-items:center;justify-content:space-between;gap:.4rem;color:#eae9e6;min-height:44px;font:550 .9rem/1.3 system-ui,sans-serif;text-decoration:none;padding:.1rem 0}
+:is(.user-study, [data-folio="projects"]) .quiet-folio .quiet-directory a:is(:hover,:focus-visible){color:#ffd1b0}
+@media(max-width:840px){:is(.user-study, [data-folio="projects"]) .quiet-folio .colophon-inner{grid-template-columns:1fr;gap:19px}}
 @media(prefers-reduced-motion:no-preference) and (forced-colors:none){
- .user-study .quiet-folio .quiet-directory a{transition:color 160ms ease-out,text-decoration-color 160ms ease-out}
+ :is(.user-study, [data-folio="projects"]) .quiet-folio .quiet-directory a{transition:color 160ms ease-out,text-decoration-color 160ms ease-out}
 }
-.user-study .quiet-folio .quiet-directory a{text-decoration:underline;text-decoration-color:transparent;text-underline-offset:.26em}
-.user-study .quiet-folio .quiet-directory a:is(:hover,:focus-visible){text-decoration-color:currentColor}
-@media(forced-colors:active){.user-study .quiet-folio .quiet-directory a{text-decoration-color:LinkText}}
+:is(.user-study, [data-folio="projects"]) .quiet-folio .quiet-directory a{text-decoration:underline;text-decoration-color:transparent;text-underline-offset:.26em}
+:is(.user-study, [data-folio="projects"]) .quiet-folio .quiet-directory a:is(:hover,:focus-visible){text-decoration-color:currentColor}
+@media(forced-colors:active){:is(.user-study, [data-folio="projects"]) .quiet-folio .quiet-directory a{text-decoration-color:LinkText}}
 
-.user-study .quiet-folio { color: #f5eee1; border: 0; box-shadow: none; }
-.user-study .quiet-folio .colophon-inner {
+:is(.user-study, [data-folio="projects"]) .quiet-folio { color: #f5eee1; border: 0; box-shadow: none; }
+:is(.user-study, [data-folio="projects"]) .quiet-folio .colophon-inner {
   position: relative;
   max-width: 1600px;
   margin-inline: auto;
   padding-inline: clamp(20px, 5.8vw, 80px);
   padding-bottom: max(60px, calc(env(safe-area-inset-bottom) + 55px));
 }
-.user-study .quiet-folio .colophon-inner::before {
+:is(.user-study, [data-folio="projects"]) .quiet-folio .colophon-inner::before {
   content: ""; position: absolute; inset: 0 0 auto; height: 1px;
   background: linear-gradient(90deg, #b97d57, #8b6a59 40%, #56606b);
 }
-.user-study .quiet-folio a:focus-visible { outline: 2px solid #ffd1b0; outline-offset: 2px; }
+:is(.user-study, [data-folio="projects"]) .quiet-folio a:focus-visible { outline: 2px solid #ffd1b0; outline-offset: 2px; }
 @media (min-width: 1000px) {
-  .user-study .quiet-folio .colophon-inner {
+  :is(.user-study, [data-folio="projects"]) .quiet-folio .colophon-inner {
     padding-inline-end: max(clamp(20px, 5.8vw, 80px), calc(12.2rem - max(0px, (100vw - 1600px)/2)));
   }
 }
 @media (max-width: 420px) {
-  .user-study .quiet-folio .colophon-inner { padding-inline: 1rem; }
+  :is(.user-study, [data-folio="projects"]) .quiet-folio .colophon-inner { padding-inline: 1rem; }
 }
+
+[data-folio="projects"] .quiet-folio { --serif: N, Georgia, serif; }

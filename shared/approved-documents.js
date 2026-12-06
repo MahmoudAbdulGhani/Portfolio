@@ -7,6 +7,14 @@ const slugs = new Set([
   'gamezone-arena', 'unihub', 'full-stack-user-management-system', 'medicare-hub', 'home-services',
 ]);
 const docs = new Map();
+const projectsFooter = '<footer class="foot"><div class="wrap foot-inner"><a href="/">Back to Collection</a></div></footer>';
+
+function addProjectsContactFooter(source) {
+  const collection = readFileSync(new URL('../approved-design/home.html', import.meta.url), 'utf8');
+  const contact = collection.match(/<footer class="folio-footer collection-colophon[^"]*"[^>]*>[\s\S]*?<\/footer>/)?.[0];
+  if (!contact || !source.includes(projectsFooter)) throw new Error('Missing approved Projects or Collection footer');
+  return source.replace(projectsFooter, () => contact);
+}
 
 export function approvedDocument(path) {
   const key = path === '/' ? 'home' : path.replace(/^\//, '');
@@ -20,7 +28,9 @@ export function approvedDocument(path) {
     const hasMotion = safe !== 'cv' && safe !== 'terminal';
     const motionAssets = hasMotion ? '<link rel="stylesheet" href="/approved-assets/motion/folio.css">' +
       '<script type="module" src="/approved-assets/motion/folio.mjs"></script>' : '';
-    const compiled = addProjectDestinations(source, safe).replace('</head>', styles + motionAssets + '</head>');
+    const page = safe === 'projects' ? addProjectsContactFooter(source) : source;
+    const contactStyles = safe === 'projects' ? '<link rel="stylesheet" href="/approved-assets/motion/user-study-shell.css">' : '';
+    const compiled = addProjectDestinations(page, safe).replace('</head>', styles + motionAssets + contactStyles + '</head>');
     const reader = slug ? '<div class="folio-reading-trace" aria-hidden="true"></div>' : '';
     docs.set(safe, hasMotion ? compiled
       .replace(/<html(?=[ >])/, '<html data-folio="' + (slug || safe) + '"')
