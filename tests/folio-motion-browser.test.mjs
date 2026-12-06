@@ -19,6 +19,11 @@ test('visible motion runs on the approved layouts and never gates content', {tim
     await page.route('**/*', route => new URL(route.request().url()).origin===base.origin && route.request().method()==='GET' ? route.continue() : route.abort());
     await page.addInitScript(() => {
       const seen = window.folioSeen = new Set();
+      document.addEventListener('animationstart', event => {
+        if (event.animationName === 'users-evidence-arrival' && event.target.matches('.users-evidence')) {
+          seen.add('users-evidence-arrival');
+        }
+      }, true);
       new MutationObserver(entries => {
         for (const entry of entries) {
           if (entry.attributeName === 'data-folio-playing') {
@@ -29,7 +34,7 @@ test('visible motion runs on the approved layouts and never gates content', {tim
         }
       }).observe(document,{attributeFilter:['data-folio-light','data-folio-playing'],subtree:true});
     });
-    for (const route of js&&!reduced ? routes : ['/', '/projects/jobpilot-ai','/projects/unihub']) {
+    for (const route of js&&!reduced ? routes : ['/', '/projects/jobpilot-ai','/projects/unihub','/projects/full-stack-user-management-system']) {
       const response = await page.goto(new URL(route,base).href,{waitUntil:'load'});
       assert.equal(response.status(),200,route);
       assert.equal(await page.locator('main h1').first().count(),1,route);
@@ -37,7 +42,10 @@ test('visible motion runs on the approved layouts and never gates content', {tim
         const desired = route==='/'?'light':'type';
         await page.waitForFunction(flag => window.folioSeen.has(flag), desired);
         if(route.startsWith('/projects/')){
-          await page.waitForFunction(() => window.folioSeen.has('media'));
+          // The redesigned User Management reader uses its own CSS entrance.
+          // Every other reader uses the shared media animation.
+          const media = route.endsWith('/full-stack-user-management-system') ? 'users-evidence-arrival' : 'media';
+          await page.waitForFunction(flag => window.folioSeen.has(flag), media, { timeout: 7000 });
           await page.evaluate(() => scrollTo(0,document.documentElement.scrollHeight));
           await page.waitForFunction(() => Number(document.documentElement.style.getPropertyValue('--folio-read'))>.5);
         }
