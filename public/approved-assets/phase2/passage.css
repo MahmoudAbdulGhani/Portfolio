@@ -62,3 +62,13 @@
   ::view-transition-group(phase2-job-title){animation-duration:295ms;animation-timing-function:cubic-bezier(.25,.72,.18,1)}
   ::view-transition-group(root){animation-duration:225ms}
 }
+
+@media (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+  /* The direct-entry animation must not stack with either cross-page treatment. */
+  :root:is([data-phase2-job-passage="in"],[data-phase2-job-passage="guided"],[data-phase2-job-passage="waiting"]) .hero [data-phase2-job-art] {
+    animation:none; transform:none; opacity:1;
+  }
+  :root[data-phase2-job-passage="guided"] .hero .hero-copy h1 {
+    position:relative; z-index:2;
+  }
+}
